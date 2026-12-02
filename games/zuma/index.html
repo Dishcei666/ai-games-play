@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9dfbb">
+  <meta name="description" content="祖玛三关试玩：瞄准发射、同色三消、吸合连锁、免费换球与本机最佳记录。">
+  <title>祖玛 · 三关试玩 · AI 游戏集</title><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="css/style.css"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/shared/new-game.css">
+</head>
+<body data-page="zuma"><div id="siteHeader"></div>
+<main class="play-layout zuma-layout" aria-label="祖玛三关试玩">
+  <section class="play-stage zuma-stage" aria-label="石庭祖玛场地">
+    <div class="board-wrap game-pause-region" id="boardWrap">
+      <canvas data-pause-blur id="gameCanvas" width="960" height="640" tabindex="0" aria-label="祖玛石庭。鼠标瞄准，点击发射；触屏拖动瞄准，松手发射；左右键转向，回车发射，空格换球。" aria-describedby="boardInstructions">此游戏需要支持 Canvas 的浏览器。请使用新版 Edge、Chrome、Firefox 或 Safari。</canvas>
+      <div class="board-cover ready-cover" id="readyCover"><div class="cover-card"><span class="cover-emblem" aria-hidden="true">✧</span><p class="cover-overline">石庭祖玛 · 三关试玩</p><h2 id="readyTitle">第一关</h2><p id="readyDescription">瞄准同色珠，让三颗或更多相遇。</p><button class="button primary" id="startButton" type="button">开始本关 <small>Enter</small></button><span class="cover-note">开始后逐颗进场，珠链入洞前清空所有珠子。</span></div></div>
+      <div class="board-cover pause-cover game-pause-cover" id="pauseCover" role="region" aria-label="游戏已暂停" hidden><div class="game-pause-card"><span class="game-pause-symbol" aria-hidden="true">Ⅱ</span><h2>游戏已暂停</h2><p>珠链与用时都已暂停。</p><button class="button primary" id="resumeButton" type="button">继续本关</button></div></div>
+      <div class="board-cover result-cover" id="resultCover" hidden><div class="cover-card"><span class="cover-emblem" id="resultEmblem" aria-hidden="true">✦</span><p class="cover-overline" id="resultOverline">珠链已清空</p><h2 id="resultTitle">这一关，理顺了。</h2><p id="resultDescription"></p><div class="result-numbers"><div><b id="resultScore">0</b><span>分数</span></div><div><b id="resultCombo">×1</b><span>最高连锁</span></div><div><b id="resultTime">00:00</b><span>用时</span></div></div><div class="result-actions"><button class="button primary" id="nextButton" type="button">下一关</button><button class="button" id="resultRetryButton" type="button">再试本关</button></div><button class="text-button" id="inspectButton" type="button">查看场地 / 选择其他关卡</button></div></div>
+    </div>
+    <p class="board-instructions" id="boardInstructions">鼠标瞄准、点击发射 · 触屏拖动瞄准、松手发射 · 空格 / 右键免费换球</p>
+  </section>
+  <aside class="play-sidebar zuma-sidebar" aria-label="祖玛关卡与控制">
+    <section class="sidebar-section">
+      <div class="section-title"><h1>祖玛</h1><span class="quiet-badge">三关试玩</span></div><p class="intro-copy">在石庭之间，接起一串彩色回响。</p>
+      <div class="level-heading"><span id="levelNumber">第 1 关</span><h2 id="levelName">林间初试</h2></div><p class="settings-note" id="levelDescription"></p>
+      <div class="score-row"><div><span>分数</span><b id="scoreValue">0</b></div><div><span>最高连锁</span><b id="comboValue">×1</b></div></div>
+      <div class="round-detail"><span id="remainingValue">剩余 0 颗</span><span id="elapsedValue">00:00</span></div>
+      <div class="action-row"><button class="button primary" id="pauseButton" type="button" aria-pressed="false">暂停 <small>P</small></button><button class="button" id="retryButton" type="button">重试 <small>R</small></button></div>
+      <p class="game-message" id="gameMessage" role="status" aria-live="polite">点击“开始本关”，珠链才会前进。</p>
+    </section>
+    <section class="sidebar-section"><h2>装填</h2><div class="ammo-panel"><div><span>当前弹</span><b class="ammo-bead red" id="currentBall" aria-label="当前红色弹">❀</b></div><button class="swap-button" id="swapButton" type="button" aria-label="交换当前与备用弹，空格快捷键">⇄<small>免费换球</small></button><div><span>备用弹</span><b class="ammo-bead blue" id="nextBall" aria-label="备用蓝色弹">❋</b></div></div><p class="settings-note">同色三个起消。消掉夹心，等两端回缩相接，尝试打出连锁。已装填的球只会在发射或换球时更换。</p></section>
+    <section class="sidebar-section"><div class="section-title"><h2>关卡</h2><span class="settings-note">均可直接试玩</span></div><div class="level-grid" aria-label="三关选择"><button type="button" data-level="1" aria-pressed="true"><b>01</b><span>林间初试</span><small id="levelRecord1">尚未通关</small></button><button type="button" data-level="2" aria-pressed="false"><b>02</b><span>曲径回环</span><small id="levelRecord2">尚未通关</small></button><button type="button" data-level="3" aria-pressed="false"><b>03</b><span>石庭深处</span><small id="levelRecord3">尚未通关</small></button></div></section>
+    <details class="sidebar-section sidebar-details" id="recordsDetails"><summary>本关记录</summary><div class="sidebar-details-body"><div class="best-row"><span>本关最高分 <b id="bestScoreValue">—</b></span><span>最佳连锁 <b id="bestComboValue">—</b></span></div><p class="storage-note" id="storageNotice">刷新会重开本关，最佳记录仅存此浏览器。</p></div></details>
+    <details class="sidebar-section sidebar-details" id="settingsDetails"><summary>声音、瞄准与快捷键</summary><div class="sidebar-details-body"><label class="setting-toggle"><span>声音<small>发射、消除与过关反馈</small></span><input type="checkbox" id="soundSetting" checked></label><label class="setting-toggle"><span>瞄准指示线<small>显示当前发射方向</small></span><input type="checkbox" id="aimSetting" checked></label><p class="settings-note">← → 转向 · Enter 发射 · Space 换球<br>P 暂停 · R 重试 · Esc 取消触屏瞄准</p></div></details>
+    <footer class="sidebar-footer"><button class="text-button" id="rulesButton" type="button">规则与玩法</button><span>先玩三关，慢慢磨手感。</span></footer>
+  </aside>
+</main>
+<dialog class="zuma-dialog new-game-confirm" id="confirmDialog" aria-labelledby="confirmTitle"><div class="dialog-heading"><h2 id="confirmTitle">重试这一关？</h2><button class="dialog-close" type="button" data-close="confirmDialog" aria-label="关闭">×</button></div><p id="confirmDescription">当前局会结束，已取得的最高分会保留。</p><div class="dialog-actions"><button class="button" type="button" data-close="confirmDialog" autofocus>取消，继续当前局</button><button class="button primary" id="confirmButton" type="button">确认开始</button></div><p class="confirm-note">确认期间暂停本局。按 Esc 可取消。</p></dialog>
+<dialog class="zuma-dialog rules-dialog" id="rulesDialog" aria-labelledby="rulesTitle"><div class="dialog-heading"><h2 id="rulesTitle">祖玛 · 规则与玩法</h2><button class="dialog-close" type="button" data-close="rulesDialog" aria-label="关闭规则">×</button></div><p>转动石蛙，向轨道上的珠链发射彩珠。连成三个或更多相接的同色珠，即可消除；清空本关所有珠子即可过关。</p><ul><li>鼠标移动瞄准，点击发射；触屏在场地上按住拖动瞄准，松手发射。拖回石蛙附近、松手至场地外或按 Esc 可取消这一发。</li><li>空格、右键或“免费换球”按钮可交换当前与备用弹。左右方向键也能转向，Enter 发射。连续射击有短暂装填间隔。</li><li>消除后珠链会留下空隙。同色两端会回缩吸合，接触后再次凑够三个同色珠，会触发自动连锁；没有相接的珠子不会隔空消除。</li><li>任意珠子抵达终点洞口，本关失败；可用相同开局重试。试玩包含三个不同轨道，均可直接选择，没有后续关卡占位。</li><li>开局彩珠会从入口逐颗进入，待出球全部进入并清空后才过关。入场完成后恢复常规推进速度。暂停、规则、确认弹窗、全部游戏菜单和后台期间不推进，离线时间不补计。</li><li>保存每关最佳分数、最佳连锁、通关标记与设置；不保存进行中的珠链。刷新会重开本关，记录仅在当前浏览器。</li><li>这是基础玩法试玩版，暂未加入特殊道具、完整关卡战役或在线排名。随机珠链用于试手感，不承诺每种开局都能通关。</li></ul><button class="button primary" type="button" data-close="rulesDialog">明白了，开始瞄准</button></dialog>
+<noscript><p>请启用 JavaScript 以游玩祖玛。游戏无需联网。</p></noscript><script src="js/levels.js"></script><script src="js/engine.js"></script><script src="js/renderer.js"></script><script src="js/app.js"></script><script src="../../assets/catalog.js"></script><script src="../../assets/site.js"></script>
+</body>
+</html>

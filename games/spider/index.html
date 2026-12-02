@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#294d32">
+  <meta name="description" content="离线蜘蛛纸牌：一、二、四花色，十列牌桌，拖动和键盘操作，撤销、公开信息提示与本机存档。">
+  <title>蜘蛛纸牌 · AI 游戏集</title><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="css/style.css"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/shared/new-game.css">
+</head>
+<body data-page="spider"><div id="siteHeader"></div>
+<main class="play-layout spider-layout" aria-label="蜘蛛纸牌游戏">
+  <section class="play-stage spider-stage" aria-label="蜘蛛纸牌桌">
+    <div class="game-pause-region spider-pause-region">
+    <div class="table-scroll" data-pause-blur id="tableScroll" tabindex="0" role="region" aria-label="可滚动的十列牌桌"><div class="table-surface" id="tableSurface">
+      <div class="table-top"><button class="stock-card card-back" id="stockButton" type="button" aria-label="发一轮新牌"><span id="stockCount">50</span><small>发新牌</small></button><div id="foundations" class="foundations" aria-label="已完成的八组同花顺"></div></div>
+      <div class="tableau" id="tableau" tabindex="0" role="group" aria-label="十列蜘蛛纸牌，方向键移动光标，回车选牌或落牌" aria-describedby="tableInstructions"></div>
+      <div class="table-caption"><span id="completedValue">已收集 0 / 8 组</span><span>同花 K → A · 八组归位即胜利</span></div>
+    </div></div>
+    <div class="pause-cover game-pause-cover" id="pauseCover" role="region" aria-label="牌局已暂停" hidden><div class="game-pause-card"><span class="game-pause-symbol" aria-hidden="true">Ⅱ</span><h2>牌局已暂停</h2><p>计时已暂停，继续后从当前牌面接着玩。</p><button class="button primary" id="resumeButton" type="button">继续牌局</button></div></div>
+    </div>
+    <p class="table-instructions" id="tableInstructions">点击选牌，再点目标列 · 拖动同花降序牌组 · 靠近边缘自动滚动</p>
+  </section>
+  <aside class="play-sidebar spider-sidebar" aria-label="蜘蛛纸牌操作面板">
+    <section class="sidebar-section">
+      <div class="heading-row"><h1>蜘蛛纸牌</h1><span class="suit-badge" id="suitsBadge">一门花色</span></div><p class="intro">收齐八组同花顺，让整副牌归位。</p>
+      <div class="round-metrics"><div><span>用时</span><b id="elapsedValue">00:00</b></div><div><span>步数</span><b id="movesValue">0</b></div><div><span>可移动</span><b id="legalValue">0</b></div><div><span>分数</span><b id="scoreValue">500</b></div></div>
+      <p class="deal-id">牌局 <span id="seedValue">#0</span><span id="assistedBadge" class="suit-badge" hidden>辅助对局</span></p>
+      <button class="button primary full-width" id="dealButton" type="button">发一轮新牌 <small>D</small></button>
+      <div class="action-row"><button class="button" id="restartButton" type="button">重开</button><button class="button" id="undoButton" type="button">撤销 <small>U</small></button><button class="button" id="hintButton" type="button">提示 <small>H</small></button></div>
+      <div class="minor-actions"><button class="text-button" id="newGameButton" type="button">换一副新牌</button><button class="text-button" id="pauseButton" type="button" aria-pressed="false">Ⅱ 暂停</button></div>
+      <p id="gameMessage" class="game-message" role="status" aria-live="polite">移动一组牌或发牌，开始这一局。</p>
+    </section>
+    <section class="sidebar-section"><h2>玩法</h2><p class="settings-note">花色越少越容易。只有同花降序的连续牌组能一起移动。</p><div class="segment" aria-label="花色难度"><button type="button" data-suits="1" aria-pressed="true">一门花色</button><button type="button" data-suits="2" aria-pressed="false">两门花色</button><button type="button" data-suits="4" aria-pressed="false">四门花色</button></div><p class="settings-note">确认后才会按所选花色发新牌。随机发牌，不保证每一局都有解。</p></section>
+    <details class="sidebar-section sidebar-details" id="tablePreferences"><summary>设置与完整快捷键</summary><div class="sidebar-details-body"><label class="setting-toggle"><span>双击自动移牌<small>双击可移动牌组，优先移到合适的同花列</small></span><input id="autoMoveSetting" type="checkbox" checked></label><label class="setting-toggle"><span>牌桌动画<small>牌面出现与选牌过渡</small></span><input id="animationSetting" type="checkbox" checked></label><p class="settings-note">方向键移动光标，↑↓选择列内牌；Enter / 空格选牌或落牌。U 撤销 · H 提示 · D 发牌 · P 暂停 · N 新局 · Esc 取消选择。拖牌靠近牌桌边缘可自动滚动长列。</p></div></details>
+    <details class="sidebar-section sidebar-details" id="recordDetails"><summary>你的记录 · 仅此浏览器</summary><div class="sidebar-details-body"><div class="record-summary"><span>本难度完成 <b id="winsValue">0</b> 局</span><span>独立最少 <b id="bestMovesValue">—</b> 步</span><span>独立最快 <b id="bestTimeValue">—</b></span></div><p class="settings-note" id="statsNotice">提示与撤销局会标为辅助，不计独立最佳。</p><div id="recordsList" class="records-list"></div><p class="settings-note" id="saveStatus">进度只保存在当前浏览器。</p></div></details>
+    <footer class="sidebar-footer"><button class="text-button" id="rulesButton" type="button">规则与玩法</button><span class="settings-note">不急，理顺下一组。</span></footer>
+  </aside>
+</main>
+<dialog id="confirmDialog" class="spider-dialog new-game-confirm" aria-labelledby="confirmTitle"><div class="dialog-heading"><h2 id="confirmTitle">换一副新牌？</h2><button type="button" class="dialog-close" data-close="confirmDialog" aria-label="关闭">×</button></div><p id="confirmDescription">当前进度将被替换。</p><div class="dialog-actions"><button class="button" type="button" data-close="confirmDialog" autofocus>取消，继续当前局</button><button class="button primary" id="confirmButton" type="button">确认开始</button></div><p class="confirm-note">确认期间暂停本局。按 Esc 可取消。</p></dialog>
+<dialog id="winDialog" class="spider-dialog win-dialog" aria-labelledby="winTitle"><span class="win-symbol" aria-hidden="true">♠</span><p class="win-overline">八组归位</p><h2 id="winTitle">整副牌，都理顺了。</h2><div class="win-metrics"><div><b id="resultMoves">0</b><span>步数</span></div><div><b id="resultTime">00:00</b><span>用时</span></div><div><b id="resultScore">0</b><span>分数</span></div></div><p id="winDescription"></p><div class="dialog-actions"><button type="button" class="button" data-close="winDialog">查看牌桌</button><button type="button" class="button primary" id="winNewButton">再来一局</button></div></dialog>
+<dialog id="rulesDialog" class="spider-dialog rules-dialog" aria-labelledby="rulesTitle"><div class="dialog-heading"><h2 id="rulesTitle">蜘蛛纸牌 · 规则与玩法</h2><button type="button" class="dialog-close" data-close="rulesDialog" aria-label="关闭规则">×</button></div><p>用两副牌共 104 张，在十列中整理出八组同花色的 K、Q、J、10……2、A。每整理好一组，就自动移出牌桌；八组全部收齐即获胜。</p><ul><li>初始发出 54 张，前四列各六张、后六列各五张，每列只翻开最上面一张；余下 50 张分五轮发出。</li><li>单张明牌或同花色降序的连续牌组可移动。可放在任意花色大一点的明牌上，或任意空列；异花色降序可以相接，但不能作为整组一起移动。</li><li>移走顶牌后，自动翻开下方暗牌。同花完整 K 到 A 自动收走；同一次动作可能收走多组。</li><li>发一轮新牌会向每列发一张。十列都必须有牌；有空列时先用牌填好。牌库用完后不能再发。</li><li>每次成功移动一组或发一轮计一步。分数为 max(0, 500 − 步数 + 已收组数 × 100)。撤销会恢复前一步的牌面和步数，但用时不回退。</li><li>提示只根据明牌和牌库数量给出合法建议，不读取暗牌、未来牌或种子，不保证最佳解。提示及撤销会标为辅助；双击自动移牌也属于辅助。</li><li>移动或发牌后开始计时。暂停、规则、确认、全部游戏菜单及后台期间停表；离线时间不补计。记录与进度只保存在当前浏览器。</li><li>随机牌局不保证可解。没有可用动作时可以撤销、重开原牌局或换一副；重开保留相同牌局编号。</li></ul><button type="button" class="button primary" data-close="rulesDialog">明白了，开始理牌</button></dialog>
+<noscript><p>请启用 JavaScript 以游玩蜘蛛纸牌。游戏无需联网。</p></noscript><script src="js/engine.js"></script><script src="js/hints.js"></script><script src="js/app.js"></script><script src="../../assets/catalog.js"></script><script src="../../assets/site.js"></script>
+</body>
+</html>

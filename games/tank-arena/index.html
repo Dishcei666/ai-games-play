@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1efe7">
+  <meta name="description" content="在随机迷宫中驾驶坦克，借助反弹炮弹取得胜利。支持离线人机、同屏双人和三方混战。">
+  <title>坦克动荡 · AI 游戏集</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/shared/new-game.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="tank-arena">
+<div id="siteHeader"></div>
+<main class="play-layout tank-layout">
+  <section class="play-stage tank-stage" aria-label="坦克对战区">
+    <div class="tank-workspace">
+      <div class="tank-board-heading">
+        <span id="roundValue">第 1 回合</span>
+        <span id="modeBadge">单人对战</span>
+        <time id="roundTime" aria-label="回合剩余时间">01:00</time>
+      </div>
+      <div class="tank-arena game-pause-region">
+        <canvas id="tankBoard" width="864" height="570" tabindex="0" data-pause-blur aria-label="坦克迷宫" aria-describedby="boardInstructions">请使用支持 Canvas 的浏览器游玩。</canvas>
+        <div id="readyCover" class="tank-cover tank-ready">
+          <div class="tank-cover-card">
+            <h2>坦克动荡</h2>
+            <p>借墙反弹，抢先击中对手。驶过补给箱可拾取道具。</p>
+            <button type="button" class="button primary" id="startButton">开始对战</button>
+            <small id="readyKeys">按 Q 开始</small>
+          </div>
+        </div>
+        <div id="roundCover" class="tank-cover tank-round" hidden>
+          <div class="tank-cover-card">
+            <h2 id="roundTitle">回合结束</h2>
+            <p id="roundDescription">即将开启下一回合</p>
+            <button type="button" class="button" id="nextRoundButton">下一回合</button>
+          </div>
+        </div>
+        <div id="resultCover" class="tank-cover tank-result" hidden>
+          <div class="tank-cover-card">
+            <h2 id="resultTitle">对战结束</h2>
+            <p id="resultSummary"></p>
+            <p id="resultReason"></p>
+            <button type="button" class="button primary" id="playAgainButton">再来一局</button>
+            <button type="button" class="button subtle" id="inspectButton">查看战场</button>
+          </div>
+        </div>
+        <div id="pauseCover" class="game-pause-cover" role="region" aria-label="游戏已暂停" hidden>
+          <div class="game-pause-card">
+            <span class="game-pause-symbol" aria-hidden="true">Ⅱ</span>
+            <h2>游戏已暂停</h2>
+            <p>坦克、炮弹、补给和回合计时均已暂停。</p>
+            <button type="button" class="button primary" id="resumeButton">继续对战</button>
+            <small>P / Esc 暂停与继续</small>
+          </div>
+        </div>
+      </div>
+      <section class="tank-scoreboard" id="scoreboard" aria-label="本局比分">
+        <svg class="tank-score-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <symbol id="tank-score-unit" viewBox="0 0 152 85">
+            <ellipse cx="75" cy="76" rx="64" ry="5" fill="#292e22" opacity=".13"/>
+            <path d="M49 45L108 45L136 53L130 69L118 75L53 75L42 64Z" fill="var(--score-shade)" stroke="#242624" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M96 50L133 54L127 63L99 66L80 59Z" fill="#242624" opacity=".58"/>
+            <path d="M18 48L69 49L88 56L83 68L73 77L18 77L9 70L7 59Z" fill="#262825" stroke="#202421" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M17 55L70 56L81 61L74 71L19 71L12 66L12 61Z" fill="#383a33" stroke="var(--score-shade)" stroke-width="2"/>
+            <g fill="var(--score-light)" stroke="#242624" stroke-width="2">
+              <circle cx="21" cy="64" r="5"/><circle cx="34" cy="64" r="5"/><circle cx="47" cy="64" r="5"/><circle cx="60" cy="64" r="5"/><circle cx="73" cy="64" r="5"/>
+            </g>
+            <path d="M13 49L54 40L111 42L137 51L121 58L66 59L52 54L13 55Z" fill="var(--score-paint)" stroke="#242624" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M22 48L59 42L98 43L122 47L108 50L64 50Z" fill="var(--score-light)"/>
+            <path d="M44 40L53 30L72 24L91 28L105 38L101 47L65 50L49 46Z" fill="var(--score-paint)" stroke="#242624" stroke-width="2.7" stroke-linejoin="round"/>
+            <path d="M53 38L63 29L75 28L91 31L81 36Z" fill="var(--score-light)"/>
+            <path d="M86 34L129 21L136 26L133 34L90 43Z" fill="var(--score-shade)" stroke="#232624" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M91 35L132 24" fill="none" stroke="var(--score-light)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M126 21L140 17L145 21L146 29L141 33L128 36L124 30Z" fill="var(--score-paint)" stroke="#242624" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="142" cy="25" rx="2.7" ry="5.2" transform="rotate(-17 142 25)" fill="#242624"/>
+            <path d="M15 49L47 44M112 44L123 47" stroke="var(--score-light)" stroke-width="2" stroke-linecap="round"/>
+          </symbol>
+          <symbol id="tank-score-computer" viewBox="0 0 152 85">
+            <ellipse cx="76" cy="76" rx="64" ry="5" fill="#292e22" opacity=".13"/>
+            <path d="M22 53L49 43L108 48L133 56L136 68L127 77L36 77L19 71L16 63Z" fill="#2d322f" stroke="#202522" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M22 55L83 55L106 62L103 71L94 77L33 77L18 69L17 61Z" fill="#3d4440" stroke="#202522" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M27 61L80 61L97 65L93 71L35 71L25 66Z" fill="#222824"/>
+            <g fill="#747c75" stroke="#161b18" stroke-width="1.7">
+              <circle cx="34" cy="66" r="4.5"/><circle cx="47" cy="66" r="4.5"/><circle cx="60" cy="66" r="4.5"/><circle cx="73" cy="66" r="4.5"/><circle cx="86" cy="66" r="4.5"/>
+            </g>
+            <path d="M28 54L43 45L94 44L119 51L128 57L109 61L83 56L42 58Z" fill="#626963" stroke="#222824" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M48 49L55 41L64 35L86 35L96 43L112 47L109 53L81 58L49 55Z" fill="#53665f" stroke="#202927" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M63 37L70 42L80 43L87 37M57 48L67 50L84 51L102 48" fill="none" stroke="#a4b3a4" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M53 33L52 22C51 13 60 7 70 5L87 7L97 15L99 28L93 38L73 41L61 38Z" fill="#485d58" stroke="#202927" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M54 21C56 13 63 9 71 9L85 11L94 17L90 20L69 16Z" fill="#9fb0a4"/>
+            <path d="M52 23L63 21L79 23L80 32L72 35L57 32Z" fill="#222c2b" stroke="#192321" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M56 26L64 25L73 27" fill="none" stroke="#e9b87b" stroke-width="2.7" stroke-linecap="round"/>
+            <circle cx="88" cy="28" r="4.1" fill="#748c7e" stroke="#273733" stroke-width="1.7"/>
+            <path d="M91 23L104 11" stroke="#344740" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="105" cy="10" r="2.8" fill="#c9d9ad" stroke="#344740" stroke-width="1.7"/>
+            <path d="M110 66L129 65" stroke="#141a16" stroke-width="2" stroke-linecap="round"/>
+          </symbol>
+        </svg>
+        <button type="button" class="tank-board-sound" id="boardSoundToggle" aria-label="静音" aria-pressed="false" title="静音">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+            <path class="tank-sound-waves" d="M15 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path class="tank-sound-muted" d="m16 10 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="tank-score-row">
+          <div class="tank-score" data-slot="0">
+            <div class="tank-score-figure">
+              <svg class="tank-score-art tank-score-human" viewBox="0 0 152 85" aria-hidden="true"><use href="#tank-score-unit"/></svg>
+              <svg class="tank-score-art tank-score-computer" viewBox="0 0 152 85" aria-hidden="true"><use href="#tank-score-computer"/></svg>
+              <span class="tank-score-value"><strong id="playerScore0" aria-label="玩家 1得分">0</strong></span>
+            </div>
+            <div class="tank-score-copy"><b id="playerLabel0">玩家 1 · 你</b><small id="playerInfo0">弹药 5/5</small></div>
+          </div>
+          <div class="tank-score" data-slot="1">
+            <div class="tank-score-figure">
+              <svg class="tank-score-art tank-score-human" viewBox="0 0 152 85" aria-hidden="true"><use href="#tank-score-unit"/></svg>
+              <svg class="tank-score-art tank-score-computer" viewBox="0 0 152 85" aria-hidden="true"><use href="#tank-score-computer"/></svg>
+              <span class="tank-score-value"><strong id="playerScore1" aria-label="AI 对手得分">0</strong></span>
+            </div>
+            <div class="tank-score-copy"><b id="playerLabel1">AI 对手</b><small id="playerInfo1">弹药 5/5</small></div>
+          </div>
+          <div class="tank-score" data-slot="2" hidden>
+            <div class="tank-score-figure">
+              <svg class="tank-score-art tank-score-human" viewBox="0 0 152 85" aria-hidden="true"><use href="#tank-score-unit"/></svg>
+              <svg class="tank-score-art tank-score-computer" viewBox="0 0 152 85" aria-hidden="true"><use href="#tank-score-computer"/></svg>
+              <span class="tank-score-value"><strong id="playerScore2" aria-label="玩家 3得分">0</strong></span>
+            </div>
+            <div class="tank-score-copy"><b id="playerLabel2">玩家 3</b><small id="playerInfo2">弹药 5/5</small></div>
+          </div>
+        </div>
+      </section>
+      <p class="tank-board-note" id="boardInstructions">EDSF 驾驶 · Q 开火 · P / Esc 暂停</p>
+    </div>
+  </section>
+  <aside class="play-sidebar tank-sidebar" aria-label="对战状态与设置">
+    <section class="sidebar-section tank-main">
+      <h1>坦克动荡</h1>
+      <p class="game-message" id="gameMessage" role="status" aria-live="polite">准备对战，先到 5 分获胜。</p>
+      <div class="tank-action-row">
+        <button type="button" class="button primary" id="newGameButton">新对局</button>
+        <button type="button" class="button" id="pauseButton" aria-pressed="false" disabled>Ⅱ 暂停</button>
+      </div>
+    </section>
+    <section class="sidebar-section tank-settings">
+      <h2>对战方式</h2>
+      <div class="segment tank-modes" aria-label="对战方式">
+        <button type="button" id="modeAi" data-mode="ai" aria-pressed="true">单人对战</button>
+        <button type="button" id="modeLocal" data-mode="local" aria-pressed="false">双人对战</button>
+        <button type="button" id="modeMixed" data-mode="mixed" aria-pressed="false">双人 + 电脑</button>
+        <button type="button" id="modeThree" data-mode="three" aria-pressed="false">三人对战</button>
+      </div>
+      <div id="controlGroup" class="tank-setting-group">
+        <h2>操作方式</h2>
+        <div class="segment" role="group" aria-label="单人对战操作方式">
+          <button type="button" id="controlP1" data-control="0" aria-pressed="true">玩家 1 键位</button>
+          <button type="button" id="controlP2" data-control="1" aria-pressed="false">玩家 2 键位</button>
+          <button type="button" id="controlMouse" data-control="mouse" aria-pressed="false">鼠标</button>
+        </div>
+      </div>
+    </section>
+    <section class="sidebar-section tank-controls">
+      <h2>操作</h2>
+      <div class="tank-key-row" data-control-help="0">
+        <strong>玩家 1</strong><span><kbd>E</kbd><kbd>D</kbd><kbd>S</kbd><kbd>F</kbd><kbd data-fire-key="0">Q</kbd></span>
+      </div>
+      <div class="tank-key-row" data-control-help="1" hidden>
+        <strong>玩家 2</strong><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd><kbd data-fire-key="1">M</kbd></span>
+      </div>
+      <div class="tank-key-row" data-control-help="mouse" hidden>
+        <strong id="mouseHelpLabel">玩家 3</strong><span>鼠标引路 · 左键开火</span>
+      </div>
+      <p class="settings-note" id="keySequenceHint">依次为前进、倒车、左转、右转、开火。</p>
+      <button type="button" class="button tank-fire-settings" id="fireKeySettingsButton" aria-haspopup="dialog">修改开火键</button>
+    </section>
+    <details class="sidebar-section sidebar-details">
+      <summary>本机战绩与音效</summary>
+      <div class="sidebar-details-body">
+        <p id="tankRecord">人机战绩 0 胜 · 0 负</p>
+        <label class="tank-toggle" for="soundToggle"><span>炮弹与命中音效</span><input type="checkbox" id="soundToggle" checked></label>
+        <p class="settings-note">战绩与设置仅保存在当前浏览器。</p>
+      </div>
+    </details>
+    <footer class="sidebar-footer">
+      <button type="button" class="button subtle" id="rulesButton">规则与玩法</button>
+    </footer>
+  </aside>
+</main>
+<dialog id="confirmDialog" class="new-game-confirm" aria-labelledby="confirmTitle" aria-describedby="confirmDescription">
+  <h2 id="confirmTitle">开始新的对局？</h2>
+  <p id="confirmDescription">当前进度会被替换。本机战绩会保留。</p>
+  <div class="dialog-actions">
+    <button type="button" class="button" id="cancelConfirmButton" autofocus>取消，继续当前局</button>
+    <button type="button" class="button primary" id="confirmActionButton">确认开始</button>
+  </div>
+  <p class="confirm-note">确认期间暂停本局。按 Esc 可以取消。</p>
+</dialog>
+<dialog id="fireKeyDialog" class="new-game-confirm" aria-labelledby="fireKeyTitle" aria-describedby="fireKeyDescription">
+  <h2 id="fireKeyTitle">修改开火键</h2>
+  <p id="fireKeyDescription">两套开火键分别保存在此浏览器，下次打开时会自动沿用。</p>
+  <div class="tank-fire-key-options">
+    <button type="button" class="button" data-player="0" aria-pressed="false" autofocus>
+      <span>玩家 1 开火键</span><kbd data-fire-key="0">Q</kbd>
+    </button>
+    <button type="button" class="button" data-player="1" aria-pressed="false">
+      <span>玩家 2 开火键</span><kbd data-fire-key="1">M</kbd>
+    </button>
+  </div>
+  <p id="fireKeyStatus" class="settings-note" role="status" aria-live="polite"></p>
+  <div class="dialog-actions">
+    <button type="button" id="resetFireKeysButton" class="button">恢复默认</button>
+    <button type="button" id="closeFireKeyButton" class="button primary">完成</button>
+  </div>
+</dialog>
+<dialog id="rulesDialog" class="new-game-confirm" aria-labelledby="rulesTitle">
+  <h2 id="rulesTitle">坦克动荡 · 规则与玩法</h2>
+  <ul class="tank-rule-list">
+    <li>每回合换一张迷宫。坦克一旦中弹就会被淘汰，最后存活的坦克得 1 分。先到 5 分赢得整场。</li>
+    <li>炮弹会反弹，也能击中自己。发出炮弹后会占用弹药槽，直到炮弹命中或消失。</li>
+    <li>迷宫会在对战中随机出现补给箱。10×8 和 12×10 大图最多同时出现三个，其余地图最多两个。驾车拾取后，用开火键或鼠标左键发动。每辆坦克同时只能持有一种道具。</li>
+    <li><strong>激光</strong>：虚线预示反弹轨迹，按一次发射。反弹后也可能击中自己。</li>
+    <li><strong>地雷</strong>：共三枚，逐次按键布在车后。地雷会隐去，坦克踩上后显形。最后一辆坦克驶离雷盘后，地雷才开始引爆。</li>
+    <li><strong>碎片炸弹</strong>：按一次发射，再按一次引爆。命中坦克或引信到时也会炸开。墙能挡住碎片，附近的自己也可能被击中。</li>
+    <li>只剩一辆坦克时，场上的炮弹和已触发的地雷还会短暂生效。全被击毁，或回合计时结束时仍有多辆坦克，均不计分。</li>
+    <li>玩家 1 用 E、D 前进和倒车，S、F 转向，默认 Q 开火。玩家 2 用方向键驾驶，默认 M 开火。两套开火键可分别修改并保存在此浏览器。单人可在对局中切换两套键位和鼠标。使用鼠标时，坦克朝迷宫内的指针行驶，左键开火。同屏三人时，玩家 3 使用鼠标。</li>
+    <li>准备时按开火键开始，使用鼠标的玩家可点击场地开始。P / Esc 暂停或继续。打开游戏菜单、规则、对话框或切到后台都会暂停时间推进.</li>
+  </ul>
+  <button type="button" class="button primary" id="closeRulesButton">回到战场</button>
+</dialog>
+<noscript><p>请启用 JavaScript 游玩坦克动荡。游戏无需联网。</p></noscript>
+<script src="engine.js"></script>
+<script src="ai.js"></script>
+<script src="renderer.js"></script>
+<script src="score-fx.js"></script>
+<script src="app.js"></script>
+<script src="../../assets/catalog.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

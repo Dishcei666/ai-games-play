@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="824" height="300" viewBox="0 0 824 300">
+  <title>中国跳棋</title>
+  <desc>浅木色六边形棋盘，红蓝双方各十枚棋珠位于相对两营。</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#faf8ef"/><stop offset="1" stop-color="#ece9dd"/></linearGradient>
+    <linearGradient id="wood" x2="1" y2="1"><stop stop-color="#e9cea0"/><stop offset=".6" stop-color="#d9b783"/><stop offset="1" stop-color="#c6a071"/></linearGradient>
+    <pattern id="grain" width="800" height="86" patternUnits="userSpaceOnUse"><path d="M0 11Q198 3 400 15T800 17M0 36Q200 28 400 41T800 43M0 65Q220 51 414 68T800 65" fill="none" stroke="#84603b" stroke-width="3" opacity=".16"/><path d="M0 24Q170 11 390 26T800 29M0 74Q193 68 400 79T800 78" fill="none" stroke="#fff4cc" stroke-width="4" opacity=".32"/></pattern>
+    <radialGradient id="recess" cx=".57" cy=".65" r=".65"><stop stop-color="#60452d"/><stop offset=".65" stop-color="#503522"/><stop offset="1" stop-color="#2a1a13"/></radialGradient>
+    <radialGradient id="coral" cx=".3" cy=".25" r=".78"><stop stop-color="#ffe9cf"/><stop offset=".25" stop-color="#ed8f7b"/><stop offset=".65" stop-color="#cf6357"/><stop offset="1" stop-color="#80352d"/></radialGradient>
+    <radialGradient id="blue" cx=".3" cy=".25" r=".78"><stop stop-color="#dcf8ff"/><stop offset=".25" stop-color="#69b1de"/><stop offset=".65" stop-color="#3785b8"/><stop offset="1" stop-color="#174264"/></radialGradient>
+    <circle id="hole" r="17.5" fill="url(#recess)" stroke="#4e3425" stroke-width="1.5"/>
+    <g id="coralPiece"><circle r="17.5" fill="url(#coral)" stroke="#823f36" stroke-width="1.5"/><ellipse cx="6" cy="6" rx="4.5" ry="3" fill="#fff5e7" opacity=".65"/></g>
+    <g id="bluePiece"><circle r="17.5" fill="url(#blue)" stroke="#244e6e" stroke-width="1.5"/><ellipse cx="6" cy="6" rx="4.5" ry="3" fill="#f2fcff" opacity=".7"/></g>
+  </defs>
+  <rect width="824" height="300" fill="url(#paper)"/>
+  <rect x="28" y="25" width="768" height="250" rx="16" fill="#f8f6ed" stroke="#d7d1be" stroke-width="2"/>
+  <path d="M177 110H239M177 150H251M177 190H239M585 110H647M573 150H647M585 190H647" stroke="#d7d1be" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(280 13) scale(.33)">
+    <polygon points="400,18 744,217 744,615 400,814 56,615 56,217" fill="#493225" stroke="#39291d" stroke-width="10" stroke-linejoin="round"/>
+    <polygon points="400,18 744,217 744,615 400,814 56,615 56,217" transform="translate(13 13) scale(.9675)" fill="url(#wood)" stroke="#bd9869" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="400,18 744,217 744,615 400,814 56,615 56,217" transform="translate(13 13) scale(.9675)" fill="url(#grain)"/>
+    <g>
+      <use href="#hole" x="88" y="236"/><use href="#hole" x="140" y="236"/><use href="#hole" x="192" y="236"/><use href="#hole" x="244" y="236"/><use href="#hole" x="296" y="236"/><use href="#hole" x="348" y="236"/><use href="#hole" x="400" y="236"/><use href="#hole" x="452" y="236"/><use href="#hole" x="504" y="236"/><use href="#hole" x="556" y="236"/><use href="#hole" x="608" y="236"/><use href="#hole" x="660" y="236"/><use href="#hole" x="712" y="236"/>
+      <use href="#hole" x="114" y="281"/><use href="#hole" x="166" y="281"/><use href="#hole" x="218" y="281"/><use href="#hole" x="270" y="281"/><use href="#hole" x="322" y="281"/><use href="#hole" x="374" y="281"/><use href="#hole" x="426" y="281"/><use href="#hole" x="478" y="281"/><use href="#hole" x="530" y="281"/><use href="#hole" x="582" y="281"/><use href="#hole" x="634" y="281"/><use href="#hole" x="686" y="281"/>
+      <use href="#hole" x="140" y="326"/><use href="#hole" x="192" y="326"/><use href="#hole" x="244" y="326"/><use href="#hole" x="296" y="326"/><use href="#hole" x="348" y="326"/><use href="#hole" x="400" y="326"/><use href="#hole" x="452" y="326"/><use href="#hole" x="504" y="326"/><use href="#hole" x="556" y="326"/><use href="#hole" x="608" y="326"/><use href="#hole" x="660" y="326"/>
+      <use href="#hole" x="166" y="371"/><use href="#hole" x="218" y="371"/><use href="#hole" x="270" y="371"/><use href="#hole" x="322" y="371"/><use href="#hole" x="374" y="371"/><use href="#hole" x="426" y="371"/><use href="#hole" x="478" y="371"/><use href="#hole" x="530" y="371"/><use href="#hole" x="582" y="371"/><use href="#hole" x="634" y="371"/>
+      <use href="#hole" x="192" y="416"/><use href="#hole" x="244" y="416"/><use href="#hole" x="296" y="416"/><use href="#hole" x="348" y="416"/><use href="#hole" x="400" y="416"/><use href="#hole" x="452" y="416"/><use href="#hole" x="504" y="416"/><use href="#hole" x="556" y="416"/><use href="#hole" x="608" y="416"/>
+      <use href="#hole" x="166" y="461"/><use href="#hole" x="218" y="461"/><use href="#hole" x="270" y="461"/><use href="#hole" x="322" y="461"/><use href="#hole" x="374" y="461"/><use href="#hole" x="426" y="461"/><use href="#hole" x="478" y="461"/><use href="#hole" x="530" y="461"/><use href="#hole" x="582" y="461"/><use href="#hole" x="634" y="461"/>
+      <use href="#hole" x="140" y="506"/><use href="#hole" x="192" y="506"/><use href="#hole" x="244" y="506"/><use href="#hole" x="296" y="506"/><use href="#hole" x="348" y="506"/><use href="#hole" x="400" y="506"/><use href="#hole" x="452" y="506"/><use href="#hole" x="504" y="506"/><use href="#hole" x="556" y="506"/><use href="#hole" x="608" y="506"/><use href="#hole" x="660" y="506"/>
+      <use href="#hole" x="114" y="551"/><use href="#hole" x="166" y="551"/><use href="#hole" x="218" y="551"/><use href="#hole" x="270" y="551"/><use href="#hole" x="322" y="551"/><use href="#hole" x="374" y="551"/><use href="#hole" x="426" y="551"/><use href="#hole" x="478" y="551"/><use href="#hole" x="530" y="551"/><use href="#hole" x="582" y="551"/><use href="#hole" x="634" y="551"/><use href="#hole" x="686" y="551"/>
+      <use href="#hole" x="88" y="596"/><use href="#hole" x="140" y="596"/><use href="#hole" x="192" y="596"/><use href="#hole" x="244" y="596"/><use href="#hole" x="296" y="596"/><use href="#hole" x="348" y="596"/><use href="#hole" x="400" y="596"/><use href="#hole" x="452" y="596"/><use href="#hole" x="504" y="596"/><use href="#hole" x="556" y="596"/><use href="#hole" x="608" y="596"/><use href="#hole" x="660" y="596"/><use href="#hole" x="712" y="596"/>
+    </g>
+    <g>
+      <use href="#coralPiece" x="400" y="56"/>
+      <use href="#coralPiece" x="374" y="101"/><use href="#coralPiece" x="426" y="101"/>
+      <use href="#coralPiece" x="348" y="146"/><use href="#coralPiece" x="400" y="146"/><use href="#coralPiece" x="452" y="146"/>
+      <use href="#coralPiece" x="322" y="191"/><use href="#coralPiece" x="374" y="191"/><use href="#coralPiece" x="426" y="191"/><use href="#coralPiece" x="478" y="191"/>
+    </g>
+    <g>
+      <use href="#bluePiece" x="322" y="641"/><use href="#bluePiece" x="374" y="641"/><use href="#bluePiece" x="426" y="641"/><use href="#bluePiece" x="478" y="641"/>
+      <use href="#bluePiece" x="348" y="686"/><use href="#bluePiece" x="400" y="686"/><use href="#bluePiece" x="452" y="686"/>
+      <use href="#bluePiece" x="374" y="731"/><use href="#bluePiece" x="426" y="731"/>
+      <use href="#bluePiece" x="400" y="776"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f1efe7">
+  <title>五子棋 · AI 游戏集</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../../assets/shared/new-game.css">
+</head>
+<body data-page="gomoku">
+  <div id="siteHeader"></div>
+  <main class="play-layout" aria-label="五子棋对战">
+    <section class="play-stage gomoku-stage" aria-label="五子棋棋盘区域">
+      <div class="board-surface">
+        <div class="board-caption"><span>五子棋</span><span id="boardThinking" class="board-thinking" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><span id="boardThinkingText">AI Thinking...</span></span><span id="boardSizeLabel">19 × 19</span></div>
+        <div class="board-area game-pause-region"><div class="board-wrap" id="boardFrame" data-pause-blur><div id="board" class="board" role="grid" aria-label="15乘15五子棋棋盘"></div></div><div id="pauseCover" class="board-pause game-pause-cover" role="region" aria-label="棋局已暂停" hidden><div class="pause-card game-pause-card"><span class="pause-symbol game-pause-symbol" aria-hidden="true">Ⅱ</span><h2>棋局已暂停</h2><p>计时与电脑思考均已暂停。</p><button id="resumeBtn" class="button primary" type="button">继续对局</button><small>P / Esc 继续</small></div></div></div>
+        <div class="board-legend"><span><i class="mini-stone black"></i><span id="blackLabel">你 · 黑子</span></span><span><i class="mini-stone white"></i><span id="whiteLabel">Nova · 白子</span></span><span class="board-instruction">点击交叉点落子</span></div>
+      </div>
+    </section>
+    <aside class="play-sidebar" aria-label="对局工具">
+      <section class="sidebar-section match-status" aria-live="polite">
+        <div class="match-caption"><h1>五子棋</h1><span class="round-badge" id="roundBadge">第 01 局</span></div>
+        <div class="turn-line"><span id="turnOrb" class="turn-orb" aria-hidden="true"></span><div><p id="turnHeading" class="turn-heading">轮到你落子</p><p id="turnSubheading" class="muted">你 · 黑子</p></div><strong id="timerText" class="match-timer">00:00</strong></div>
+        <p class="status-text" id="statusText">你的回合</p><p class="status-detail" id="statusDetail">黑子先行，连续五子即可获胜。</p>
+        <div class="player-clock" id="playerClock" hidden><div><span class="player-clock-title">你的本手倒计时</span><span id="playerClockStatus" class="player-clock-status">每手 15 秒 · 首次超时警告</span></div><strong id="playerTimeLeft" role="timer" aria-live="off" aria-label="本手剩余时间">15.0<span> 秒</span></strong></div>
+        <p class="timeout-warning" id="playerTimeoutWarning" role="status" aria-live="polite" hidden>⚠ 已用 1 次超时警告 · 本局再次超时将判负。</p>
+        <div class="match-metrics"><span>落子 <b id="moveCount">0</b></span><span>回合 <b id="turnCount">1</b></span><span>AI <b id="aiState">READY</b></span></div>
+        <div class="match-actions"><button class="button primary" id="resetBtn" type="button">新对局</button><button class="button" id="pauseBtn" type="button" aria-pressed="false" aria-controls="pauseCover">Ⅱ 暂停</button><button class="button" id="hintBtn" type="button" title="即时参考：优先成五或挡五，其余按局部棋形评分，不保证最优">提示</button><button class="button" id="undoBtn" type="button">悔棋</button></div>
+      </section>
+      <section class="sidebar-section game-settings" aria-labelledby="settingsTitle">
+        <h2 id="settingsTitle">对局设置</h2>
+        <div class="setting-group"><h3 id="modeSelectLabel">对战方式</h3><div class="segment" role="group" aria-labelledby="modeSelectLabel"><button type="button" id="modeSelect-ai" aria-pressed="false">人机对战</button><button type="button" id="modeSelect-local" aria-pressed="false">本地双人</button></div><select id="modeSelect" hidden aria-hidden="true" tabindex="-1"><option value="ai">人机对战 · Nova</option><option value="local">本地双人</option></select></div>
+        <div class="setting-group"><h3 id="sideSelectLabel">我方执子</h3><div class="segment" role="group" aria-labelledby="sideSelectLabel"><button type="button" id="sideSelect-black" aria-pressed="false">黑子 · 先手</button><button type="button" id="sideSelect-white" aria-pressed="false">白子 · 后手</button></div><select id="sideSelect" hidden aria-hidden="true" tabindex="-1"><option value="black">黑子 · 先手</option><option value="white">白子 · 后手</option></select></div>
+        <div class="setting-group"><h3 id="difficultyLabel">AI 难度</h3><div class="segment" role="group" aria-labelledby="difficultyLabel"><button type="button" id="difficulty-casual" aria-pressed="false">入门</button><button type="button" id="difficulty-standard" aria-pressed="false">进阶</button><button type="button" id="difficulty-sharp" aria-pressed="false">极难</button></div><select id="difficulty" aria-describedby="difficultyNote" hidden aria-hidden="true" tabindex="-1"><option value="casual">入门</option><option value="standard" selected>进阶</option><option value="sharp">极难</option></select></div>
+        <p class="settings-note" id="difficultyNote">进阶：玩家不限时。</p>
+        <label for="boardSizeSelect">棋盘尺寸</label><select id="boardSizeSelect"><option value="13">13 × 13 · 紧凑</option><option value="15">15 × 15 · 标准连珠</option><option value="19" selected>19 × 19 · 默认棋盘</option></select>
+        <label class="rule-toggle" for="forbiddenToggle"><span>开启黑方禁手</span><input type="checkbox" id="forbiddenToggle" aria-describedby="ruleSummary"></label>
+        <p class="settings-note" id="ruleSummary">自由规则：双方五连及以上获胜。</p>
+        <p class="settings-note">更改以上设置会开始新局。</p>
+      </section>
+      <details class="sidebar-section sidebar-details" id="moveHistoryDetails"><summary id="historyTitle">落子记录 <span class="summary-note">最近 8 手</span></summary><div class="sidebar-details-body"><div class="history-list" id="historyList"><span class="empty-history">棋局开始后显示坐标</span></div></div></details>
+      <details class="sidebar-section sidebar-details engine-section" id="aiDetails"><summary id="engineTitle">AI 详情 <span class="summary-note">搜索统计</span></summary><div class="sidebar-details-body thinking-panel"><div class="thinking-head"><span class="thinking-dot"></span><span id="thinkingText">等待 Nova 思考</span></div><p id="searchStats" class="search-stats">搜索深度 / 节点 / 缓存 / 用时</p><p id="searchCandidate" class="search-candidate">分析数据来自实际搜索。</p><div class="thinking-track" aria-hidden="true"><span id="thinkProgress"></span></div></div></details>
+      <details class="sidebar-section sidebar-details" id="scoreDetails"><summary id="scoreTitle">本机战绩 <span class="summary-note">人机对局</span></summary><div class="sidebar-details-body score-row"><div><b id="wins">0</b><span>胜利</span></div><div><b id="losses">0</b><span>失利</span></div><div><b id="draws">0</b><span>和棋</span></div></div></details>
+      <footer class="sidebar-footer gomoku-footer"><button id="rulesBtn" class="text-toggle" type="button">规则与玩法</button><button id="soundBtn" class="text-toggle" type="button" aria-pressed="true">音效：开</button><button id="themeBtn" class="text-toggle" type="button" aria-pressed="false">深色主题</button><p>P / Esc 暂停 · N 新局 · U 悔棋（极难禁用）· H 提示 · M 音效</p></footer>
+    </aside>
+  </main>
+  <dialog id="rulesDialog" class="rules-dialog" aria-labelledby="rulesTitle">
+    <div class="dialog-heading"><h2 id="rulesTitle">五子棋 · 规则与玩法</h2><button class="dialog-close" type="button" id="closeRulesBtn" aria-label="关闭规则">×</button></div>
+    <p>黑子先行，双方轮流在空白交叉点落一枚棋子。默认采用自由规则，横、竖或斜线连续形成五枚及以上同色棋子即获胜。</p>
+    <p>可在对局设置中开启黑方禁手：黑方禁止三三、四四、长连（六枚及以上），白方不受限制。活四的两端属于同一个四；假活三不计入三三。黑方同一手直接形成恰好五连时优先判胜。</p>
+    <p>误点禁手会提示原因并阻止落子，可重新选择位置；如果黑方已无任何合法落点，本回合自动让先，由白方继续，记录中会注明。本模式不使用比赛中的禁手落子判负、交换开局等流程。13、19 路也可使用相同禁手判定，正式连珠棋盘为 15 路。棋盘填满且无人获胜时和棋。</p>
+    <ul><li>人机对局可选择黑子先手或白子后手，AI 提供入门、进阶、极难三档。</li><li>入门、进阶的人机悔棋会撤回你上一手和随后 AI 的回应；极难模式不允许悔棋，对局结束后也不可撤回。本地双人每次撤回一手。</li><li>提示是即时参考：优先考虑自己下一手成五，其次考虑阻挡对方下一手成五，否则按附近连续棋形、开口和中心位置评分。它不调用对战AI的多层搜索，不保证最优，只标出建议交叉点，仍需你点击落子。金色小点标记最后一手。</li><li>在棋盘上可用方向键移动焦点，回车或空格落子。点击暂停或按P/Esc会模糊棋盘、阻止落子、冻结计时并取消当前AI搜索；继续时按原局面重新计算。手动暂停保存到本机，关闭菜单、规则或刷新不会解除；新局清除暂停。</li></ul>
+    <p>极难人机对局中，玩家每手最多思考 15 秒。本局第一次超时只警告，同一手重新获得 15 秒；本局累计第二次超时才判负。警告在落子和刷新后继续保留，新局重置。极难模式不允许悔棋。AI 思考期间不扣玩家用时；误点禁手和查看提示不会重置倒计时。暂停、打开菜单、规则或离开页面时不扣时间，继续和刷新后保留本手剩余时间及警告。入门、进阶与本地双人不限制每手用时。</p>
+    <p>三档 AI 每手最多思考 15 秒。入门采用较浅搜索，进阶与极难采用相同的强档策略；进阶允许玩家不限时，极难增加玩家每手 15 秒且不能悔棋的挑战。AI 通过迭代加深保留已完成结果，开局库、明确胜招可能提前返回。AI 预算与玩家倒计时独立，分析面板显示实际完成层数。棋盘上方“AI Thinking...”表示电脑正在计算，可随时暂停、重开或打开菜单取消搜索；入门、进阶也可通过悔棋取消。连成五子的棋子以蓝色边框和淡入淡出光晕标记；减少动态效果时保留静态蓝框。</p>
+    <p class="muted">棋局、用时、战绩与偏好仅保存在当前浏览器。旧棋局按原来的自由规则恢复，切换禁手开关须确认后才会开始新局。浏览器不支持后台计算时使用分片计算，保留界面响应。</p>
+    <form method="dialog"><button class="button primary" type="submit">回到棋局</button></form>
+  </dialog>
+  <dialog id="newGameDialog" class="new-game-confirm" aria-labelledby="newGameTitle" aria-describedby="newGameDescription">
+    <h2 id="newGameTitle">开始新的对局？</h2>
+    <p id="newGameDescription">当前棋局会被清除，本机战绩会保留。</p>
+    <div class="new-game-actions">
+      <button id="cancelNewGameBtn" class="button" type="button" autofocus>取消，继续当前局</button>
+      <button id="confirmNewGameBtn" class="button primary" type="button">确认开始</button>
+    </div>
+    <p class="settings-note">确认期间暂停计时与电脑思考。按 Esc 可取消。</p>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="engine.js"></script><script src="proof.js"></script>
+  <script src="threats.js"></script>
+  <script src="forcing.js"></script>
+  <script src="ai.js"></script><script src="ai-client.js"></script><script src="app.js"></script><script src="../../assets/catalog.js"></script><script src="../../assets/site.js"></script>
+</body>
+</html>

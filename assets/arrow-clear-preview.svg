@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="824" height="300" viewBox="0 0 824 300" fill="none">
+  <title>箭头消消快 · 筹备中</title>
+  <desc>暖白纸面上以蓝、橄榄绿和砖红绘制的折线箭头。</desc>
+  <defs>
+    <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="15" cy="15" r="1.4" fill="#c6c2b3"/></pattern>
+    <linearGradient id="paper" x1="0" y1="0" x2="824" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#faf8ef"/><stop offset="1" stop-color="#ece9dd"/></linearGradient>
+  </defs>
+  <rect width="824" height="300" fill="url(#paper)"/>
+  <rect x="28" y="25" width="768" height="250" rx="16" fill="#f8f6ed" stroke="#d7d1be" stroke-width="2"/>
+  <rect x="43" y="40" width="738" height="220" rx="10" fill="url(#dots)"/>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="13">
+    <path d="M129 92H249V152H339" stroke="#607f8b"/><path d="m321 134 18 18-18 18" stroke="#607f8b"/>
+    <path d="M159 212H99V152" stroke="#9a5943"/><path d="m81 170 18-18 18 18" stroke="#9a5943"/>
+    <path d="M249 242V212H429V92H519" stroke="#7b8b62"/><path d="m501 74 18 18-18 18" stroke="#7b8b62"/>
+    <path d="M729 92V152H549V212H639" stroke="#a38147"/><path d="m621 194 18 18-18 18" stroke="#a38147"/>
+    <path d="M639 62H609V32" stroke="#8b7189"/><path d="m591 50 18-18 18 18" stroke="#8b7189"/>
+    <path d="M459 242H489" stroke="#9a5943"/><path d="m471 224 18 18-18 18" stroke="#9a5943"/>
+  </g>
+  <g fill="#f8f6ed" stroke-width="3"><circle cx="129" cy="92" r="7" stroke="#607f8b"/><circle cx="159" cy="212" r="7" stroke="#9a5943"/><circle cx="249" cy="242" r="7" stroke="#7b8b62"/><circle cx="729" cy="92" r="7" stroke="#a38147"/><circle cx="639" cy="62" r="7" stroke="#8b7189"/><circle cx="459" cy="242" r="7" stroke="#9a5943"/></g>
+</svg>

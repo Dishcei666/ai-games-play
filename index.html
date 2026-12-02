@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f1efe7">
+  <meta name="description" content="AI 游戏集，本地离线即可游玩的围棋、五子棋、象棋、军棋、扫雷等15款小游戏，包含人机对战、本地双人与解谜。">
+  <title>AI 游戏集 · 游戏大厅</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/lobby-carousel.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="home">
+  <div id="siteHeader"></div>
+  <main class="catalog">
+    <div class="catalog-intro"><div><p class="catalog-overline">闲暇有局 · 落子有趣</p><h1>选一局，慢慢玩。</h1><p>棋局的攻守、数字的推理，还有纸牌之间的取舍。总有一局，适合此刻。</p></div></div>
+    <section id="gameCarousel" class="lobby-carousel" aria-label="推荐游戏" hidden>
+      <div class="carousel-controls">
+        <span id="carouselCount" class="carousel-count" aria-hidden="true"></span>
+        <button type="button" id="carouselPrev" aria-label="上一个游戏">‹</button>
+        <button type="button" id="carouselNext" aria-label="下一个游戏">›</button>
+      </div>
+      <div id="carouselStage" class="carousel-stage"></div>
+      <p id="carouselAnnouncement" class="visually-hidden" role="status"></p>
+    </section>
+    <h2 class="catalog-label">现在开始</h2>
+    <div class="catalog-grid catalog-games">
+      <!-- catalog:ready:start -->
+      <a class="game-card" href="games/go/index.html"><img src="assets/go-preview.svg" alt="暖木围棋盘上的黑白棋子、星位与提子局面" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>围棋</h2><span class="availability">可游玩</span></div><p>从一口气到一片势，在提子与围地之间思考。与电脑对弈、和朋友切磋，或从精选小题练习手筋。</p><div class="game-card-bottom"><span>9 / 13 / 19 路 · 三档 AI · 解谜</span><strong>进入棋局 →</strong></div></div></a>
+      <a class="game-card" href="games/gomoku/index.html"><img src="assets/gomoku-preview.svg" alt="木质五子棋盘上的黑白棋子" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>五子棋</h2><span class="availability">可游玩</span></div><p>从一枚棋子开始，在横、竖、斜线之间寻找机会。连续五子，即可赢下这一局。</p><div class="game-card-bottom"><span>13 / 15 / 19 路 · 三档 AI</span><strong>进入棋局 →</strong></div></div></a>
+      <a class="game-card" href="games/xiangqi/index.html"><img src="assets/xiangqi-preview.svg" alt="楚河汉界两侧的木质棋盘与红黑圆形象棋子" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>中国象棋</h2><span class="availability">可游玩</span></div><p>车行直路，马踏日字，炮隔一子。越过楚河汉界，在攻守之间谋下一步好棋。</p><div class="game-card-bottom"><span>人机 / 双人 · 三档 AI · 棋谱回看</span><strong>进入棋局 →</strong></div></div></a>
+      <a class="game-card" href="games/junqi/index.html"><img src="assets/junqi-preview.svg" alt="米绿色军棋盘与红蓝棋子" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>中国军棋</h2><span class="availability">可游玩</span></div><p>沿铁路调兵，在行营设防。排兵布阵，试探未知的军衔，守住自己的军旗。</p><div class="game-card-bottom"><span>两国军棋 · 人机 / 双人</span><strong>进入棋局 →</strong></div></div></a>
+      <a class="game-card" href="games/minesweeper/index.html"><img src="assets/minesweeper-preview.svg" alt="暖灰色凸起方格、红色旗帜与彩色扫雷数字" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>扫雷</h2><span class="availability">可游玩</span></div><p>读懂每一个数字，标记可疑的方格。从一片安全区域出发，步步推理，扫清雷区。</p><div class="game-card-bottom"><span>三档 / 自定义 · 逻辑提示</span><strong>开始排雷 →</strong></div></div></a>
+      <a class="game-card" href="games/sudoku/index.html"><img src="assets/sudoku-preview.svg" alt="九宫格数独盘与蓝色候选数字" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>数独</h2><span class="availability">可游玩</span></div><p>让每一行、每一列和每一宫都有 1 到 9。在候选数字之间，找到唯一的答案。</p><div class="game-card-bottom"><span>三档难度 · 笔记与提示</span><strong>开始推理 →</strong></div></div></a>
+      <a class="game-card" href="games/2048/index.html"><img src="assets/2048-preview.svg" alt="米色方格中的 2、4、8 等暖色数字方块" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>2048</h2><span class="availability">可游玩</span></div><p>轻推方块，让相同数字相遇。用一次次合并腾出空间，逐步挑战 2048。</p><div class="game-card-bottom"><span>4 / 5 / 6 阶 · 撤销与道具</span><strong>开始合并 →</strong></div></div></a>
+      <a class="game-card" href="games/tetris/index.html"><img src="assets/tetris-preview.svg" alt="白色网格中的彩色俄罗斯方块与下一块预览" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>俄罗斯方块</h2><span class="availability">可游玩</span></div><p>转动、暂存、落下，让彩色方块填满整行。独自挑战最高分，或用连续消行向对手发起攻防。</p><div class="game-card-bottom"><span>单人 / AI / 同屏 · 落点影子 · 自动保存</span><strong>开始下落 →</strong></div></div></a>
+      <a class="game-card" href="games/blackjack/index.html"><img src="assets/blackjack-preview.svg" alt="绿色绒面牌桌上的红黑扑克牌" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>二十一点</h2><span class="availability">可游玩</span></div><p>在要牌与停牌之间，把握接近二十一点的时机。用免费筹码对战庄家，再从每次决策中积累经验。</p><div class="game-card-bottom"><span>六副牌 · 分牌与加倍 · 每日五题</span><strong>入座发牌 →</strong></div></div></a>
+      <a class="game-card" href="games/sliding-puzzle/index.html"><img src="assets/sliding-puzzle-preview.svg" alt="木色九宫格中带有一个空位的数字滑块" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>数字华容道</h2><span class="availability">可游玩</span></div><p>借助一个空格，把打乱的数字慢慢排回原位。沿行列腾挪，找到每一步的去处。</p><div class="game-card-bottom"><span>3 / 4 / 5 / 6 阶 · 提示与演示</span><strong>开始复原 →</strong></div></div></a>
+      <a class="game-card" href="games/spider/index.html"><img src="assets/spider-preview.svg" alt="绿色绒面牌桌上的十列红黑纸牌与蓝金牌背" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>蜘蛛纸牌</h2><span class="availability">可游玩</span></div><p>在十列纸牌间腾挪，把同花数字从 K 排到 A。翻出暗牌，留好空列，逐组收齐整副牌。</p><div class="game-card-bottom"><span>三档花色 · 拖动 / 点击 · 本机存档</span><strong>开始理牌 →</strong></div></div></a>
+      <a class="game-card" href="games/zuma/index.html"><img src="assets/zuma-preview.svg" alt="苔藓石板上的彩色珠链与玉石青蛙发射器" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>祖玛</h2><span class="availability">可游玩</span></div><p>转动玉蛙，瞄准轨道上的同色珠。清出空隙，等待回缩连锁，在珠链进入洞口前清空它。</p><div class="game-card-bottom"><span>三关试玩 · 瞄准 / 换球 · 本机最佳</span><strong>试玩三关 →</strong></div></div></a>
+      <a class="game-card" href="games/arrow-clear/index.html"><img src="assets/arrow-clear-preview.svg" alt="浅蓝底色上通向四方的深色折线箭头" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>箭头消消快</h2><span class="availability">可游玩</span></div><p>沿箭头头部的方向移出折线。先解开出口，连消交错的线段，在三颗心内清空这一关。</p><div class="game-card-bottom"><span>烧脑挑战 · 5 分钟 / 三颗心 · 本机纪录</span><strong>解开箭头 →</strong></div></div></a>
+      <a class="game-card" href="games/chinese-checkers/index.html"><img src="assets/chinese-checkers-preview.svg" alt="木质六边棋盘、星形凹孔与蓝色珊瑚色立体棋子" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>中国跳棋</h2><span class="availability">可游玩</span></div><p>在六角星棋盘上搭桥连跳，让十枚棋子率先抵达对面的营地。与电脑或同屏朋友认真下一局。</p><div class="game-card-bottom"><span>四档 AI · 连跳预览 · 提示与悔棋</span><strong>开始跳棋 →</strong></div></div></a>
+      <a class="game-card" href="games/snake/index.html"><img src="assets/snake-preview.svg" alt="浅色方格中的圆润绿色小蛇与红色果子" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>贪吃蛇</h2><span class="availability">可游玩</span></div><p>圆润的小蛇沿着前路连续游走。用方向键转弯、吃果子，挑战自己的最高分。</p><div class="game-card-bottom"><span>方向键 / WASD · 自动保存 · 最高分</span><strong>开始游走 →</strong></div></div></a>
+      <a class="game-card" href="games/tank-arena/index.html"><img src="assets/tank-arena-preview.svg" alt="灰白迷宫中两辆坦克和一次折角反弹" width="550" height="230"><div class="game-card-body"><div class="game-card-heading"><h2>坦克动荡</h2><span class="availability">可游玩</span></div><p>驾驶坦克穿过随机迷宫，让炮弹绕墙命中对手，也小心它弹回自己。与电脑较量，或在一台电脑上同屏对战。</p><div class="game-card-bottom"><span>反弹射击 · 可选单双人与三方对战</span><strong>进入迷宫 →</strong></div></div></a>
+      <!-- catalog:ready:end -->
+    </div>
+    <section id="upcomingSection" hidden>
+    <div class="upcoming-heading"><h2>下一局，正在准备</h2><p>后续逐步加入，当前尚不可游玩</p></div>
+    <div class="catalog-grid">
+      <!-- catalog:upcoming:start -->
+
+      <!-- catalog:upcoming:end -->
+    </div>
+    </section>
+    <footer class="catalog-footer"><span>无需账号 · 无需联网 · 战绩与阵型仅存在当前浏览器</span><span>一局之间，自有天地。</span></footer>
+  </main>
+  <script src="assets/catalog.js"></script><script src="assets/site.js"></script>
+  <script src="assets/lobby-carousel.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="824" height="300" viewBox="0 0 824 300" fill="none">
+  <title>经典贪吃蛇 · 平滑游走</title>
+  <desc>暖白方格中，绿色小蛇弯向一颗红色果实。</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="824" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#faf8ef"/><stop offset="1" stop-color="#ece9dd"/></linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#d9ddcc" stroke-width="1"/></pattern>
+    <linearGradient id="snake" x1="260" y1="200" x2="540" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#83986d"/><stop offset="1" stop-color="#526f51"/></linearGradient>
+  </defs>
+  <rect width="824" height="300" fill="url(#paper)"/>
+  <rect x="28" y="25" width="768" height="250" rx="16" fill="#f5f6e9" stroke="#d7d1be" stroke-width="2"/>
+  <rect x="44" y="40" width="736" height="220" rx="10" fill="url(#grid)"/>
+  <path d="M248 208H338V118H428V178H518V118H552" stroke="#c5cdb7" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M248 205H338V115H428V175H518V115H552" stroke="url(#snake)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M255 199H332V109H422V169H512V109H546" stroke="#b4c79a" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="537" y="98" width="37" height="34" rx="12" fill="#526f51" stroke="#415c42"/>
+  <circle cx="560" cy="105" r="3.3" fill="#fcf9e9"/><circle cx="560" cy="125" r="3.3" fill="#fcf9e9"/>
+  <circle cx="561" cy="105" r="1.6" fill="#2e4030"/><circle cx="561" cy="125" r="1.6" fill="#2e4030"/>
+  <path d="M574 115H584M584 115 589 111M584 115 589 119" stroke="#a96551" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M640 101C626 90 612 102 616 118C619 133 627 139 640 133C653 139 661 133 664 118C668 102 654 90 640 101Z" fill="#b7664f" stroke="#9a503e" stroke-width="1.5"/>
+  <path d="M640 101C639 93 642 88 646 85" stroke="#705b3c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M645 93C653 93 659 87 658 82C650 81 644 86 645 93Z" fill="#819465"/>
+  <path d="M624 108C623 113 624 119 627 123" stroke="#e6aa8e" stroke-width="3" stroke-linecap="round"/>
+</svg>

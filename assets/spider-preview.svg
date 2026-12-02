@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="绿色牌桌上的十列蜘蛛纸牌">
+  <defs>
+    <radialGradient id="felt"><stop stop-color="#426948"/><stop offset="1" stop-color="#253f2e"/></radialGradient>
+    <linearGradient id="paper" x2=".2" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#ebe9db"/></linearGradient>
+    <pattern id="back" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 4.5 4.5 0 9 4.5 4.5 9Z" fill="#233b5d" stroke="#c6ac6b" stroke-opacity=".35" stroke-width=".6"/></pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dy="2" stdDeviation="2" flood-opacity=".25"/></filter>
+    <g id="reverse"><rect width="46" height="66" rx="4" fill="#efeee3"/><rect x="3" y="3" width="40" height="60" rx="2" fill="url(#back)" stroke="#bda368" stroke-width=".8"/><path d="m23 19 10 14-10 14-10-14Z" fill="none" stroke="#c7ad6a" stroke-width=".7"/></g>
+    <g id="face"><rect width="46" height="66" rx="4" fill="url(#paper)" stroke="#d2d3bf" stroke-width=".8"/></g>
+  </defs>
+  <rect width="640" height="300" fill="url(#felt)"/>
+  <path d="M0 0H640V300H0Z" fill="none" stroke="#9a9665" stroke-width="10" opacity=".4"/>
+  <g opacity=".8"><use href="#reverse" x="23" y="19"/><circle cx="46" cy="52" r="15" fill="#fbf2d9" stroke="#c0a462"/><text x="46" y="56" fill="#5a4931" font-size="12" font-weight="bold" text-anchor="middle" font-family="Arial,sans-serif">50</text></g>
+  <g fill="none" stroke="#bec7a5" stroke-opacity=".24">
+    <rect x="154" y="19" width="46" height="66" rx="4"/><rect x="212" y="19" width="46" height="66" rx="4"/><rect x="270" y="19" width="46" height="66" rx="4"/><rect x="328" y="19" width="46" height="66" rx="4"/><rect x="386" y="19" width="46" height="66" rx="4"/><rect x="444" y="19" width="46" height="66" rx="4"/><rect x="502" y="19" width="46" height="66" rx="4"/><rect x="560" y="19" width="46" height="66" rx="4"/>
+  </g>
+  <g fill="#bac6a7" fill-opacity=".3" font-family="Georgia,serif" font-size="25" text-anchor="middle"><text x="177" y="61">♠</text><text x="235" y="61">♥</text><text x="293" y="61">♠</text><text x="351" y="61">♥</text><text x="409" y="61">♠</text><text x="467" y="61">♥</text><text x="525" y="61">♠</text><text x="583" y="61">♥</text></g>
+  <g filter="url(#shadow)">
+    <g transform="translate(23 106)"><use href="#reverse"/><use href="#reverse" y="10"/><use href="#reverse" y="20"/><use href="#face" y="30"/><text x="6" y="46" font-size="13" font-family="Georgia,serif">K♠</text><text x="23" y="80" font-size="30" text-anchor="middle">♠</text></g>
+    <g transform="translate(84 106)"><use href="#reverse"/><use href="#reverse" y="10"/><use href="#reverse" y="20"/><use href="#face" y="30"/><text x="6" y="46" font-size="13" font-family="Georgia,serif" fill="#9a3b32">Q♥</text><text x="23" y="80" font-size="30" fill="#9a3b32" text-anchor="middle">♥</text></g>
+    <g transform="translate(145 106)"><use href="#reverse"/><use href="#reverse" y="10"/><use href="#reverse" y="20"/><use href="#face" y="30"/><text x="6" y="46" font-size="13" font-family="Georgia,serif">9♠</text><text x="23" y="80" font-size="30" text-anchor="middle">♠</text></g>
+    <g transform="translate(206 106)"><use href="#reverse"/><use href="#reverse" y="10"/><use href="#reverse" y="20"/><use href="#face" y="30"/><text x="6" y="46" font-size="13" font-family="Georgia,serif" fill="#9a3b32">A♥</text><text x="23" y="80" font-size="30" fill="#9a3b32" text-anchor="middle">♥</text></g>
+    <g transform="translate(267 106)"><use href="#reverse"/><use href="#reverse" y="10"/><use href="#face" y="20"/><text x="6" y="36" font-size="13" font-family="Georgia,serif">8♠</text><text x="23" y="70" font-size="30" text-anchor="middle">♠</text><use href="#face" y="46"/><text x="6" y="62" font-size="13" font-family="Georgia,serif">7♠</text><text x="23" y="96" font-size="30" text-anchor="middle">♠</text></g>
+    <g transform="translate(328 106)"><use href="#reverse"/><use href="#reverse" y="10"/><use href="#face" y="20"/><text x="6" y="36" font-size="13" font-family="Georgia,serif" fill="#9a3b32">J♥</text><text x="23" y="70" font-size="30" fill="#9a3b32" text-anchor="middle">♥</text></g>
+    <g transform="translate(389 106)"><use href="#reverse"/><use href="#reverse" y="10"/><use href="#face" y="20"/><text x="6" y="36" font-size="13" font-family="Georgia,serif">5♠</text><text x="23" y="70" font-size="30" text-anchor="middle">♠</text></g>
+    <g transform="translate(450 106)"><use href="#reverse"/><use href="#reverse" y="10"/><use href="#face" y="20"/><text x="6" y="36" font-size="13" font-family="Georgia,serif" fill="#9a3b32">3♥</text><text x="23" y="70" font-size="30" fill="#9a3b32" text-anchor="middle">♥</text></g>
+    <g transform="translate(511 106)"><use href="#reverse"/><use href="#reverse" y="10"/><use href="#face" y="20"/><text x="6" y="36" font-size="13" font-family="Georgia,serif">6♠</text><text x="23" y="70" font-size="30" text-anchor="middle">♠</text></g>
+    <g transform="translate(572 106)"><use href="#reverse"/><use href="#reverse" y="10"/><use href="#face" y="20"/><text x="6" y="36" font-size="13" font-family="Georgia,serif" fill="#9a3b32">2♥</text><text x="23" y="70" font-size="30" fill="#9a3b32" text-anchor="middle">♥</text></g>
+  </g>
+</svg>

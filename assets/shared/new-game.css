@@ -1,0 +1,35 @@
+/* A consistent, keyboard-friendly confirmation for settings that replace a game. */
+dialog.new-game-confirm {
+  box-sizing: border-box;
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  overflow: auto;
+  padding: 26px;
+  border: 1px solid var(--line, #d5cfc0);
+  border-radius: 16px;
+  background: var(--panel, #faf9f4);
+  color: var(--ink, #30372f);
+  box-shadow: 0 24px 80px #272b2840;
+  font: 14px/1.8 var(--font-ui, "Microsoft YaHei", sans-serif);
+  text-align: left;
+}
+dialog.new-game-confirm::backdrop { background: #242b245c; backdrop-filter: blur(3px); }
+.new-game-confirm h2 { margin: 0 0 16px; font-size: 22px; font-weight: 700; line-height: 1.4; }
+.new-game-confirm p { margin: 12px 0; font: inherit; color: inherit; }
+.new-game-confirm :is(.dialog-actions, .new-game-actions, .confirm-actions) {
+  display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 12px;
+}
+.new-game-confirm :is(.dialog-actions, .new-game-actions, .confirm-actions) .button {
+  flex: 1 1 170px; width: auto; min-height: 48px; margin: 0;
+  padding: 10px 16px; border-radius: 11px; font: 500 14px/1.5 var(--font-ui, "Microsoft YaHei", sans-serif);
+}
+.new-game-confirm :is(.button:focus, input:focus-visible, select:focus-visible) {
+  outline: 3px solid #7d9188; outline-offset: 3px;
+}
+.new-game-confirm :is(.settings-note, .confirm-note) {
+  margin-bottom: 0; font-size: 12px; line-height: 1.7; color: var(--muted, #64695d);
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.new-game-confirm, dialog.new-game-confirm::backdrop { animation: none; transition: none; }
+}

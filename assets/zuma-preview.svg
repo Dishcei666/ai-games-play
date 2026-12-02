@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="石板轨道上的彩色珠链和玉石青蛙">
+  <defs>
+    <linearGradient id="stone" x2=".7" y2="1"><stop stop-color="#e7d499"/><stop offset="1" stop-color="#ac9d64"/></linearGradient>
+    <radialGradient id="red" cx=".3" cy=".25"><stop stop-color="#ffceaf"/><stop offset=".25" stop-color="#d75250"/><stop offset=".8" stop-color="#9b293e"/><stop offset="1" stop-color="#571b2a"/></radialGradient>
+    <radialGradient id="blue" cx=".3" cy=".25"><stop stop-color="#d5f6ff"/><stop offset=".25" stop-color="#5bb9df"/><stop offset=".8" stop-color="#2864a8"/><stop offset="1" stop-color="#1b3756"/></radialGradient>
+    <radialGradient id="gold" cx=".3" cy=".25"><stop stop-color="#fffad4"/><stop offset=".25" stop-color="#eacf6c"/><stop offset=".8" stop-color="#b28f32"/><stop offset="1" stop-color="#6d5325"/></radialGradient>
+    <radialGradient id="jade" cx=".4" cy=".2"><stop stop-color="#94c790"/><stop offset=".6" stop-color="#50875d"/><stop offset="1" stop-color="#284b3d"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dy="3" stdDeviation="3" flood-color="#384127" flood-opacity=".6"/></filter>
+  </defs>
+  <rect width="640" height="300" fill="url(#stone)"/>
+  <g fill="none" stroke="#776c41" stroke-opacity=".4" stroke-width="4"><path d="M0 76H170L180 0M172 77l11 99H0M180 174l-6 126M180 172l238-12 12-160M420 160l-3 140M423 155l217 21"/></g>
+  <path d="M568 285C575 150 580 74 491 45S187 10 104 63 71 195 115 242 374 285 431 218 452 150 446 126" fill="none" stroke="#6b664a" stroke-width="28"/>
+  <path d="M568 285C575 150 580 74 491 45S187 10 104 63 71 195 115 242 374 285 431 218 452 150 446 126" fill="none" stroke="#a29b72" stroke-width="22"/>
+  <g filter="url(#shadow)">
+    <g fill="url(#blue)" stroke="#d9e9cd" stroke-opacity=".65"><circle cx="570" cy="263" r="12"/><circle cx="571" cy="239" r="12"/><circle cx="571" cy="215" r="12"/><circle cx="568" cy="191" r="12"/></g>
+    <g fill="url(#gold)" stroke="#f0deb0" stroke-opacity=".7"><circle cx="564" cy="167" r="12"/><circle cx="557" cy="144" r="12"/><circle cx="549" cy="121" r="12"/></g>
+    <g fill="url(#red)" stroke="#e8d5b8" stroke-opacity=".65"><circle cx="536" cy="101" r="12"/><circle cx="521" cy="82" r="12"/><circle cx="502" cy="66" r="12"/></g>
+    <g fill="url(#blue)" stroke="#d9e9cd" stroke-opacity=".65"><circle cx="480" cy="55" r="12"/><circle cx="457" cy="48" r="12"/><circle cx="433" cy="43" r="12"/><circle cx="409" cy="39" r="12"/></g>
+    <g fill="#f4edd0" font-family="Georgia,serif" text-anchor="middle" font-size="17" opacity=".75"><text x="570" y="269">❧</text><text x="571" y="245">❧</text><text x="571" y="221">❧</text><text x="564" y="173">✧</text><text x="557" y="150">✧</text><text x="549" y="127">✧</text><text x="536" y="107">◇</text><text x="521" y="88">◇</text><text x="502" y="72">◇</text></g>
+    <g transform="translate(306 160) rotate(-30)"><ellipse rx="35" ry="42" fill="url(#jade)" stroke="#596e46" stroke-width="3"/><path d="M-28 0Q-43 20-25 30M28 0Q43 20 25 30" fill="none" stroke="#356146" stroke-width="10" stroke-linecap="round"/><circle cx="-20" cy="-21" r="13" fill="url(#jade)"/><circle cx="20" cy="-21" r="13" fill="url(#jade)"/><circle cx="-20" cy="-24" r="6" fill="#e7dfb2"/><circle cx="20" cy="-24" r="6" fill="#e7dfb2"/><circle cx="-20" cy="-25" r="3" fill="#253a2c"/><circle cx="20" cy="-25" r="3" fill="#253a2c"/><path d="M-22 7Q0-5 22 7M-15 24Q0 10 15 24" fill="none" stroke="#d9c697" stroke-width="4"/><circle cy="-39" r="13" fill="url(#gold)" stroke="#e3d29a"/></g>
+    <circle cx="446" cy="125" r="24" fill="#6d7152" stroke="#d7c995" stroke-width="5"/><circle cx="446" cy="125" r="17" fill="#203c31" stroke="#485c43" stroke-width="3"/><circle cx="446" cy="125" r="10" fill="#12271f"/>
+  </g>
+  <g fill="#43673b" opacity=".85"><ellipse cx="12" cy="19" rx="17" ry="45" transform="rotate(-45 12 19)"/><ellipse cx="35" cy="7" rx="13" ry="39" transform="rotate(32 35 7)"/><ellipse cx="631" cy="287" rx="19" ry="52" transform="rotate(42 631 287)"/><ellipse cx="604" cy="299" rx="16" ry="45" transform="rotate(-30 604 299)"/></g>
+</svg>

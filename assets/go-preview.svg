@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="230" viewBox="0 0 550 230">
+  <defs>
+    <linearGradient id="wood" x2="1" y2="1"><stop stop-color="#e9d0a2"/><stop offset="1" stop-color="#caa875"/></linearGradient>
+    <radialGradient id="black" cx=".3" cy=".24"><stop stop-color="#5a5956"/><stop offset=".65" stop-color="#222321"/><stop offset="1" stop-color="#121310"/></radialGradient>
+    <radialGradient id="white" cx=".3" cy=".2"><stop stop-color="#fff"/><stop offset=".7" stop-color="#f7f4eb"/><stop offset="1" stop-color="#d6d2c6"/></radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dy="2" stdDeviation="1.8" flood-opacity=".25"/></filter>
+  </defs>
+  <rect width="550" height="230" fill="#efede3"/>
+  <rect x="111" y="-27" width="328" height="285" rx="10" fill="url(#wood)" stroke="#b39160" stroke-width="4"/>
+  <g stroke="#6d5a3c" stroke-width="1" opacity=".8">
+    <path d="M131 15h288M131 47h288M131 79h288M131 111h288M131 143h288M131 175h288M131 207h288M147-17v256M179-17v256M211-17v256M243-17v256M275-17v256M307-17v256M339-17v256M371-17v256M403-17v256"/>
+  </g>
+  <g fill="#54452d"><circle cx="211" cy="47" r="2.5"/><circle cx="339" cy="47" r="2.5"/><circle cx="275" cy="111" r="2.5"/><circle cx="211" cy="175" r="2.5"/><circle cx="339" cy="175" r="2.5"/></g>
+  <g filter="url(#shadow)">
+    <g fill="url(#black)"><circle cx="211" cy="79" r="14"/><circle cx="243" cy="79" r="14"/><circle cx="275" cy="111" r="14"/><circle cx="307" cy="143" r="14"/><circle cx="339" cy="79" r="14"/><circle cx="211" cy="143" r="14"/><circle cx="179" cy="111" r="14"/></g>
+    <g fill="url(#white)"><circle cx="243" cy="111" r="14"/><circle cx="211" cy="111" r="14"/><circle cx="243" cy="143" r="14"/><circle cx="275" cy="143" r="14"/><circle cx="307" cy="111" r="14"/><circle cx="371" cy="175" r="14"/></g>
+  </g>
+  <circle cx="339" cy="79" r="4" fill="#d6b16a"/>
+</svg>

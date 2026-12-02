@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f1efe7">
+  <meta name="description" content="本地离线中国跳棋，121孔木质棋盘、双人连跳、四档电脑与本局棋谱。">
+  <title>中国跳棋 · AI 游戏集</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../../assets/shared/new-game.css">
+</head>
+<body data-page="chinese-checkers">
+  <div id="siteHeader"></div>
+  <main class="play-layout checkers-layout" aria-label="双人中国跳棋">
+    <section class="play-stage checkers-stage" aria-label="星形跳棋盘">
+      <div class="checkers-workspace">
+        <div class="board-caption"><span id="topLegend">珊瑚方 · 电脑</span><span id="boardSpec">121 孔 · 每方 10 子</span></div>
+        <div class="game-pause-region checkers-pause-region">
+          <div id="checkersBoard" data-pause-blur class="checkers-board" role="grid" aria-label="121 孔中国跳棋棋盘" aria-describedby="boardInstructions">
+            <svg id="boardArt" viewBox="0 0 800 832" aria-hidden="true"></svg>
+            <svg id="pathOverlay" viewBox="0 0 800 832" aria-hidden="true"></svg>
+          </div>
+          <div id="pauseCover" class="pause-cover game-pause-cover" role="region" aria-labelledby="pauseTitle" hidden><div class="game-pause-card"><span class="game-pause-symbol" aria-hidden="true">Ⅱ</span><h2 id="pauseTitle">棋局已暂停</h2><p>用时与电脑思考均已暂停。</p><button id="resumeButton" class="button primary" type="button">继续棋局</button></div></div>
+        </div>
+        <div class="board-caption bottom-caption"><span id="bottomLegend">蓝方 · 你</span><span id="goalProgress">已入目标 0 / 10</span></div>
+        <div class="path-actions"><span id="pathSteps">先选择一枚棋子</span><button id="cancelPathButton" class="text-button" type="button" hidden>取消选择</button></div>
+        <p id="boardInstructions" class="board-instructions">点选棋子，再点击亮圈落孔 · 悬停或键盘聚焦可预览路线</p>
+      </div>
+    </section>
+    <aside class="play-sidebar checkers-sidebar" aria-label="中国跳棋操作与设置">
+      <section class="sidebar-section">
+        <div class="section-title"><h1>中国跳棋</h1><span class="quiet-badge">双人 · 121 孔</span></div>
+        <p class="intro-copy">借一枚棋子，跳向更远的营地。</p>
+        <div class="turn-card"><span id="turnMark" class="turn-mark blue" aria-hidden="true"></span><div><strong id="turnTitle">轮到你行动</strong><span id="turnDetail">蓝方先行</span></div><b id="elapsedValue">00:00</b></div>
+        <div class="round-meta"><span id="movesValue">0 手</span><span id="progressValue">蓝 0 / 10 · 珊瑚 0 / 10</span></div>
+        <div class="action-grid"><button id="newGameButton" class="button primary" type="button">新对局</button><button id="undoButton" class="button" type="button">悔棋</button><button id="hintButton" class="button" type="button">提示</button><button id="pauseButton" class="button" type="button" aria-pressed="false">Ⅱ 暂停</button></div>
+        <p id="gameMessage" class="game-message" role="status" aria-live="polite">选一枚己方棋子，开始探索跳跃路线。</p>
+        <button id="resignButton" class="text-button" type="button">认输</button>
+      </section>
+      <section id="replayPanel" class="sidebar-section" aria-labelledby="replayTitle">
+        <div class="section-title"><h2 id="replayTitle">棋谱</h2><span id="replayStatus" class="settings-note">0 手</span></div>
+        <div class="replay-controls">
+          <button id="replayFirst" type="button" class="button" aria-label="回到开局" title="回到开局">⏮</button>
+          <button id="replayPrevious" type="button" class="button" aria-label="上一手" title="上一手">◀</button>
+          <button id="replayNext" type="button" class="button" aria-label="下一手" title="下一手">▶</button>
+          <button id="replayLast" type="button" class="button" aria-label="返回最新棋局" title="返回最新棋局">⏭</button>
+        </div>
+        <input id="replayRange" type="range" min="0" max="0" value="0" aria-label="回看本局手数">
+        <p id="replayNote" class="settings-note">拖动滑块回看本局。</p>
+      </section>
+      <section class="sidebar-section">
+        <h2>对局设置</h2>
+        <label class="setting-label" for="modeSelect">对战方式</label><select id="modeSelect"><option value="ai">人机对战</option><option value="local">本地双人</option></select>
+        <div id="aiSettings">
+          <label class="setting-label" for="sideSelect">你的棋子</label><select id="sideSelect"><option value="2" selected>蓝方 · 在下</option><option value="1">珊瑚方 · 在下</option></select>
+          <label class="setting-label" for="firstSelect">先后手</label><select id="firstSelect"><option value="human">我先行</option><option value="ai">电脑先行</option></select>
+          <label class="setting-label" for="difficultySelect">电脑难度</label><select id="difficultySelect"><option value="easy">新手</option><option value="medium" selected>熟练</option><option value="hard">专家</option><option value="master">大师</option></select>
+        </div>
+        <p class="settings-note">确认后才会切换设置并开始新局。</p>
+        <p id="legacyRuleNote" class="settings-note" hidden>当前棋局沿用旧规则。重开后采用防卡位和 600 手上限。</p>
+      </section>
+      <details class="sidebar-section sidebar-details"><summary>AI 详情</summary><div class="sidebar-details-body"><p id="aiDetails" class="settings-note">电脑结合目标距离、入营与让路进行有限搜索。搜索层数和耗时以实际完成结果为准。</p></div></details>
+      <details class="sidebar-section sidebar-details"><summary>本机战绩与保存</summary><div class="sidebar-details-body"><div class="stats-row"><span>胜 <b id="winsValue">0</b></span><span>负 <b id="lossesValue">0</b></span><span>和 <b id="drawsValue">0</b></span></div><p class="settings-note">仅统计对应难度的人机对局；双人同屏不混入。悔棋撤回本局已计的结果。</p><p id="saveStatus" class="settings-note">棋局与战绩保存在当前浏览器。</p></div></details>
+      <footer class="sidebar-footer"><button id="rulesButton" class="text-button" type="button">规则与操作</button><span class="settings-note">六向行走，一跃相连</span></footer>
+    </aside>
+  </main>
+  <dialog id="confirmDialog" class="checkers-dialog new-game-confirm" aria-labelledby="confirmTitle"><div class="dialog-heading"><h2 id="confirmTitle">开始新对局？</h2><button class="dialog-close" type="button" data-close="confirmDialog" aria-label="关闭">×</button></div><p id="confirmDescription">当前棋局会被替换，重要战绩保留。</p><div class="dialog-actions"><button class="button" type="button" data-close="confirmDialog" autofocus>取消，继续当前局</button><button id="confirmActionButton" class="button primary" type="button">确认开始</button></div><p class="confirm-note">确认期间暂停计时与电脑思考。按 Esc 可取消。</p></dialog>
+  <dialog id="rulesDialog" class="checkers-dialog" aria-labelledby="rulesTitle">
+    <div class="dialog-heading"><h2 id="rulesTitle">中国跳棋 · 规则与操作</h2><button class="dialog-close" type="button" data-close="rulesDialog" aria-label="关闭">×</button></div>
+    <p>双人棋盘共 121 孔，每方 10 枚棋子。把自己的十子全部送入正对面的营区即可获胜。</p>
+    <ul>
+      <li>一手只移动一子。可走到六个方向相邻空孔，也可跨过紧挨的一枚棋子，跳到它正后方的空孔。可跨任意颜色的棋子。被跨过的棋子留在原地。</li>
+      <li>选中棋子后，亮圈标出单步与连跳可到的终点。悬停或聚焦可预览路线，点击亮圈即完成本手。同手连跳可以转向，不能重复落孔或混用单步。</li>
+      <li>新版允许返回起营，进入目标营后只能在营内移动。其余四角可以通行。目标营十孔都被占满且其中至少有一枚己方棋子时，该方按防卡位规则获胜。</li>
+      <li>新版走满 600 手判和。相同棋盘及行棋方第三次出现，或下一方完全无合法着法，也判和。旧存档按原营区和 1200 手规则继续。</li>
+      <li>提示亮出一条建议路线，由你选择落点。人机悔棋撤回玩家最近一手与随后电脑回应，本地双人每次撤回一手。</li>
+      <li>棋谱滑块可回看本局。回看期间暂停计时与电脑计算，返回最后一手继续。方向键移动棋盘焦点，Enter 选子或落点。U 悔棋，H 提示，P 暂停，R 新局，Esc 取消选择或退出回看。</li>
+      <li>当前局和各档电脑战绩保存在本机。刷新恢复后先暂停，点击继续接手。</li>
+    </ul>
+    <button class="button primary" type="button" data-close="rulesDialog">回到棋盘</button>
+  </dialog>
+  <noscript><p>请启用JavaScript。游戏无需联网。</p></noscript>
+  <script src="js/engine.js"></script><script src="js/ai.js"></script><script src="js/app.js"></script>
+  <script src="../../assets/catalog.js"></script><script src="../../assets/site.js"></script>
+</body>
+</html>

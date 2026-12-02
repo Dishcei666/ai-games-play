@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f1efe7"><title>围棋 · AI 游戏集</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/shared/new-game.css">
+</head>
+<body data-page="go">
+  <div id="siteHeader"></div>
+  <main class="play-layout" aria-label="围棋对战">
+    <section class="play-stage go-stage" aria-label="围棋棋盘区域">
+      <div class="board-surface">
+        <div class="board-caption"><span>围棋</span><span class="board-thinking" id="boardThinking" role="status" hidden><i aria-hidden="true"></i>AI Thinking...</span><span id="boardSizeLabel">19 × 19</span></div>
+        <div class="game-pause-region"><div class="board-wrap" id="boardFrame" data-pause-blur><div id="board" class="board" role="grid" aria-label="围棋棋盘"></div></div>
+          <div id="pauseCover" class="game-pause-cover" role="region" aria-label="棋局已暂停" hidden><div class="game-pause-card"><span class="game-pause-symbol" aria-hidden="true">Ⅱ</span><h2>棋局已暂停</h2><p>计时与电脑思考均已暂停。</p><button id="resumeBtn" class="button primary" type="button">继续对局</button><small>P / Esc 继续</small></div></div>
+        </div>
+        <div class="board-legend"><span><i class="mini-stone black"></i><span id="blackLabel">你 · 黑子</span></span><span><i class="mini-stone white"></i><span id="whiteLabel">AI · 白子</span></span><span id="boardInstruction">点击交叉点落子</span></div>
+      </div>
+    </section>
+    <aside class="play-sidebar" aria-label="围棋对局工具">
+      <section class="sidebar-section match-status" aria-live="polite">
+        <div class="match-caption"><h1>围棋</h1><span id="modeBadge" class="muted">人机对战</span></div>
+        <div class="turn-line"><span id="turnOrb" class="turn-orb" aria-hidden="true"></span><div><p id="turnHeading" class="turn-heading">轮到你落子</p><p id="turnSubheading" class="muted">黑子先行 · 白贴 6.5 目</p></div><strong id="timerText" class="match-timer">00:00</strong></div>
+        <p id="statusText" class="status-text">落子、围空，也留好自己的气。</p><p id="statusDetail" class="status-detail">双方连续停一手后进入点目。</p>
+        <p class="winning-rule">活子＋围住的空点多者胜；白贴 6.5 目。提子不另加分。</p>
+        <div class="player-clock" id="playerClock" hidden><div><span class="player-clock-title">你的本手倒计时</span><span id="playerClockStatus" class="player-clock-status">每手 25 秒 · 首次超时警告</span></div><strong id="playerTimeLeft" role="timer" aria-live="off">25.0<span> 秒</span></strong></div><p class="timeout-warning" id="playerTimeoutWarning" role="status" hidden>⚠ 已用 1 次超时警告 · 本局再次超时将判负。</p>
+        <div class="match-metrics"><span>黑提子 <b id="blackCaptures">0</b></span><span>白提子 <b id="whiteCaptures">0</b></span><span>手数 <b id="moveCount">0</b></span></div>
+        <div class="match-actions"><button id="resetBtn" class="button primary" type="button">新对局</button><button id="pauseBtn" class="button" type="button" aria-controls="pauseCover" aria-pressed="false">Ⅱ 暂停</button><button id="passBtn" class="button" type="button">停一手</button><button id="undoBtn" class="button" type="button">悔棋</button><button id="hintBtn" class="button" type="button">提示</button><button id="resignBtn" class="button" type="button">认输</button></div>
+      </section>
+      <section class="sidebar-section scoring-panel" id="scoringPanel" hidden aria-labelledby="scoringTitle">
+        <h2 id="scoringTitle">点目试算 · 尚未结算</h2><p id="scoringHelp">点击整块死子标记或取消。修改标记会撤销双方确认；有争议可继续行棋。</p>
+        <div class="score-estimate"><span>黑 <b id="blackScore">0</b></span><span>白 <b id="whiteScore">6.5</b></span></div>
+        <div class="score-breakdown"><p>黑：活子 <b id="blackStones">0</b> ＋ 空点 <b id="blackTerritory">0</b></p><p>白：活子 <b id="whiteStones">0</b> ＋ 空点 <b id="whiteTerritory">0</b> ＋ 贴目 <b id="scoreKomi">6.5</b></p><p>中立空点 <b id="neutralPoints">0</b> · 标记死子 <b id="deadCount">0</b></p></div>
+        <p id="scoreSummary" class="status-detail"></p><p id="scoreAgreement" class="score-agreement"></p><p id="scoringMessage" class="status-detail" role="status"></p>
+        <div class="territory-legend"><span><i class="black-area-key"></i>黑方空点</span><span><i class="white-area-key"></i>白方空点</span><span><i class="neutral-key"></i>中立</span><span>× 死子</span></div>
+        <div id="scoringActions"><div class="match-actions"><button class="button primary" id="confirmScoreBtn" type="button">确认点目</button><button class="button" id="confirmWhiteBtn" type="button">白方确认</button></div><button class="button resume-play" id="resumePlayBtn" type="button">有争议，继续行棋</button></div>
+      </section>
+      <section class="sidebar-section puzzle-panel" id="puzzlePanel" hidden>
+        <h2 id="puzzleTitle">围棋手筋练习</h2>
+        <label for="chapterSelect">练习章节</label><select id="chapterSelect"><option value="all">全部章节</option><option value="basics">气、提子与连接</option><option value="tactics">基础手筋</option><option value="life">基础死活</option><option value="endgame">官子与综合计算</option></select>
+        <label class="puzzle-review-toggle" for="puzzleReviewOnly"><input id="puzzleReviewOnly" type="checkbox">只看错题重练</label>
+        <label for="puzzleSelect">选择练习</label><select id="puzzleSelect"></select>
+        <p id="puzzleGoal" class="status-text"></p><p id="puzzleDescription" class="status-detail"></p><p id="puzzleProofInfo" class="settings-note">验证范围：按收录变化验题，未验证变化保留未知。</p>
+        <p id="puzzleVariationInfo" class="puzzle-variation-info"></p><p id="puzzleStars" class="puzzle-stars" aria-live="polite"></p>
+        <p id="puzzleFeedback" class="puzzle-feedback" role="status">观察目标，读完一条变化。</p>
+        <p id="puzzleHintText" class="puzzle-hint-text" role="status" hidden></p>
+        <div class="match-actions puzzle-secondary-actions"><button class="button" id="puzzleUndoBtn" type="button">回到上一决策点</button><button class="button" id="showRefutationBtn" type="button" hidden>演示反驳</button><button class="button" id="retryPuzzleBtn" type="button">重新尝试</button><button class="button primary" id="nextPuzzleBtn" type="button">下一题</button></div>
+        <p id="puzzleProgress" class="settings-note">已完成 0 / 24</p><p class="settings-note">原创规则练习，按题目收录变化应手；未验证变化保留未知。提示分思路、区域、落点三级，最好星级保存在本机。</p>
+      </section>
+      <section class="sidebar-section game-settings" aria-labelledby="settingsTitle"><h2 id="settingsTitle">对局设置</h2>
+        <div class="setting-group"><h3 id="modeLabel">对战方式</h3><div class="segment" role="group" aria-labelledby="modeLabel"><button id="mode-ai" data-mode="ai" type="button" aria-pressed="true">人机对战</button><button id="mode-local" data-mode="local" type="button" aria-pressed="false">本地双人</button><button id="mode-puzzle" data-mode="puzzle" type="button" aria-pressed="false">解谜</button></div></div>
+        <div class="setting-group" id="sideSetting"><h3 id="sideLabel">我方执子</h3><div class="segment" role="group" aria-labelledby="sideLabel"><button id="side-black" data-side="1" type="button" aria-pressed="true">黑子 · 先手</button><button id="side-white" data-side="2" type="button" aria-pressed="false">白子 · 后手</button></div></div>
+        <div class="setting-group" id="difficultySetting"><h3 id="levelLabel">AI 难度</h3><div class="segment" role="group" aria-labelledby="levelLabel"><button id="level-easy" data-level="easy" type="button" aria-pressed="false">入门</button><button id="level-medium" data-level="medium" type="button" aria-pressed="true">进阶</button><button id="level-hard" data-level="hard" type="button" aria-pressed="false">极难</button></div></div>
+        <p class="settings-note" id="difficultyNote">进阶与极难采用相同棋力，电脑每手最多思考10秒；极难增加25秒限时且禁止悔棋。</p>
+        <div id="sizeSetting"><label for="boardSizeSelect">棋盘尺寸</label><select id="boardSizeSelect"><option value="9">9 × 9 · 小棋盘</option><option value="13">13 × 13 · 中棋盘</option><option value="19" selected>19 × 19 · 标准棋盘</option></select></div><p class="settings-note">切换对局设置前先确认，取消可继续当前局。白方贴 6.5 目。</p>
+      </section>
+      <details class="sidebar-section sidebar-details"><summary>AI 详情 <span class="summary-note">本地战术搜索</span></summary><div class="sidebar-details-body"><p id="searchStats" class="status-detail">等待电脑思考。</p><p class="settings-note">这是轻量本地 AI，擅长局部攻防，不代表专业围棋引擎段位；提示是参考着，不保证最优。</p></div></details>
+      <details class="sidebar-section sidebar-details"><summary>本机战绩 <span class="summary-note">新版确认规则</span></summary><div class="sidebar-details-body"><div class="score-row"><div><b id="wins">0</b><span>胜利</span></div><div><b id="losses">0</b><span>失利</span></div><div><b id="draws">0</b><span>和棋</span></div></div><p id="legacyStats" class="settings-note" hidden></p></div></details>
+      <footer class="sidebar-footer"><button id="rulesBtn" class="text-toggle" type="button">规则与玩法</button><p>P / Esc 暂停 · U 悔棋（极难禁用）· H 提示<br>方向键移动焦点 · 回车 / 空格落子<br>棋局与记录仅保存在当前浏览器</p></footer>
+    </aside>
+  </main>
+  <dialog id="rulesDialog" class="rules-dialog" aria-labelledby="rulesTitle"><div class="dialog-heading"><h2 id="rulesTitle">围棋 · 规则与玩法</h2><button type="button" id="closeRulesBtn" class="dialog-close" aria-label="关闭规则">×</button></div><p>黑先白后，轮流在空交叉点落子。上下左右相连的同色棋子是一块；与棋块相邻的空交叉点是“气”。没有气的对方棋块会被提走。禁止自杀：先处理对方提子，再检查自己是否有气。</p><p>本游戏使用位置全局同形禁：落子后不能重复本局已经出现的棋盘，停一手不受此限。它覆盖简单劫，也限制更复杂的循环局面。</p><p>双方连续停一手后进入点目。点击棋块提议标记死子，修改标记会撤销双方确认。本地双人需黑白分别确认；人机对局由电脑核查标死提案，无法确认的棋块会标为争议，请继续行棋解决。两方确认同一提案后才记录胜负。使用面积计分：盘上活子加己方独占空点，白方加 6.5 目；同时接触双方或没有接触棋子的空区是中立点。人机对局会检查是否仍有未定棋块或有用着法，空死子提案也可能需要继续行棋。本地双人可双方协议结束。这是一套适合本地游玩的规则，不包含正式比赛的全部裁决流程。</p><p>入门、进阶的人机悔棋会撤回你上一手及电脑回应；本地双人撤回一手。极难人机对局禁止悔棋，包括终局。进阶与极难采用相同棋力，每手最多思考10秒；极难增加25秒限时挑战。本局首次超时警告并重新获得25秒，累计第二次超时判负；警告跨回合及刷新保留。AI思考、暂停、菜单、规则、后台及点目期间不扣玩家时间；非法落子与查看提示不重置倒计时。暂停、规则、全部游戏菜单以及离开页面时停止计时并取消电脑搜索，继续后重新思考。</p><p>解谜分为气与提子、基础手筋、基础死活、官子综合四章。你落子后，对手会按题目变化应手，需要继续计算直到完成目标。题目接受声明的等价解；未验证变化标为未知，既不算成功，也不直接判错。已验证错误可以演示对手反驳，再回到错误前重算。</p><p>解谜提示分为思路、区域、参考落点三级。无错误且未使用区域或落点提示为三星；一次错误或区域提示为二星；多次错误或查看落点为一星。星级不按速度评判，重试仍保留最好成绩。原六题的旧完成记录会保留，并注明星级未记录。题目用时不计入人机胜负。</p><form method="dialog"><button class="button primary" type="submit">回到棋局</button></form></dialog>
+  <dialog id="newGameDialog" class="rules-dialog new-game-dialog new-game-confirm" aria-labelledby="newGameTitle" aria-describedby="newGameDescription"><h2 id="newGameTitle">开始新的对局？</h2><p id="newGameDescription">当前棋局会被清除，本机战绩会保留。</p><div class="new-game-actions"><button id="cancelNewGameBtn" class="button secondary" type="button" autofocus>取消，继续当前局</button><button id="confirmNewGameBtn" class="button primary" type="button">确认开始</button></div><p class="settings-note">确认期间暂停计时与电脑思考。按 Esc 可取消。</p></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="engine.js"></script><script src="life-death.js"></script><script src="local-solver.js"></script><script src="scoring.js"></script><script src="evaluation.js"></script><script src="tactics.js"></script><script src="candidates.js"></script><script src="strategy.js"></script><script src="ai.js"></script><script src="puzzles.js"></script><script src="puzzle-session.js"></script><script src="clock.js"></script><script src="app.js"></script><script src="../../assets/catalog.js"></script><script src="../../assets/site.js"></script>
+</body></html>
