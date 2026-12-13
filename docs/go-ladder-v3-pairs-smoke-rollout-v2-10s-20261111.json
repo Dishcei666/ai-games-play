@@ -1,0 +1,1660 @@
+{
+  "format": 1,
+  "createdAt": "2026-11-11T11:27:51.715Z",
+  "node": "v24.21.0",
+  "cpu": null,
+  "baseline": "cc5ce6e",
+  "config": {
+    "mode": "pairs",
+    "dataset": "v1",
+    "compare": "cc5ce6e",
+    "budgetMs": 10000,
+    "rounds": 2,
+    "pairs": 1,
+    "pairRounds": 1,
+    "maxPlies": 40,
+    "output": "docs/go-ladder-v3-pairs-smoke-rollout-v2-10s-20261111.json",
+    "maxDepth": 7,
+    "currentOptions": {
+      "ladderMaxPlies": 9,
+      "ladderNodeLimit": 30000,
+      "proofRollout": true,
+      "proofRolloutNodeLimit": 4000,
+      "shortForcing": true
+    }
+  },
+  "sources": {
+    "baseline": {
+      "ai.js": "269361134f3ae38c4342ad004da568d4ac91d8f9ebb581ea43ea10b7c733df87",
+      "engine.js": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+      "evaluation.js": "d11d83c1c1ccc04b34f7fe324da5705a9dd36f14952fb1f05d4355cdd16e03ca",
+      "local-solver.js": "97681d1ee1aca595cea15e9b5d75a1141a6de8dfb960d31264e9c293804f02ad",
+      "life-death.js": "60fcc26b6895b13d107eb95146d385d86928223a83eef3dff6aa84674f652a36",
+      "tactics.js": "bdfdf6e33fae96ebf5089e339d7f0480e8aee3fb8d5ffbc9303fafef987a11b2",
+      "candidates.js": "4d47938bacddf70b1bd9ead1b54ab55eb72465524be7d8336831268d1da71194",
+      "strategy.js": "b4ca00b280b7e935d996a04647e7aff337072967966ba925f70d7620c5240778"
+    },
+    "current": {
+      "engine.js": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+      "ai.js": "a6abeff951b5e590b40f7aa89cb1d188b8c97986154b5bb25d8c938525ce0890",
+      "candidates.js": "4d47938bacddf70b1bd9ead1b54ab55eb72465524be7d8336831268d1da71194",
+      "evaluation.js": "d11d83c1c1ccc04b34f7fe324da5705a9dd36f14952fb1f05d4355cdd16e03ca",
+      "tactics.js": "bdfdf6e33fae96ebf5089e339d7f0480e8aee3fb8d5ffbc9303fafef987a11b2",
+      "life-death.js": "60fcc26b6895b13d107eb95146d385d86928223a83eef3dff6aa84674f652a36",
+      "local-solver.js": "2e1cb222cb201efc239124c52dfd8e72b31d2814566576cbd972ad2e74c1d3dc",
+      "strategy.js": "3a99149aa3b8a4adcbddf6e97ed8a12f8267bd19a50894274e9923ad05181ad1"
+    },
+    "suite": "2ffb19bf2788509c6cc0c97709d34f67669d1139b490366a3038946b9250a227",
+    "goals": "08e7845b34f2c3c4d33ee148843116406fd851bab5360d5803c0e1b4161f44f4",
+    "course": "a7f652a4b8fc749895b13e522e1aac6aaeafd8f3e0e43ede7747e4fabec0d7e7",
+    "frozen": "8c3f0ac6a9649a4228039a4a78a9285063ffa4127905ea7e3c48ecd8c21d8c88",
+    "frozenOracle": "52228ff25e6f520b5abc3ab863489ee498bc2d033f5dfd5c2c07e696e7f57e25",
+    "ladder": "cfa130fbfef0c5d1f06be3288795e08924e492e08acaa89c6a3a7e9a4e45ae1a",
+    "ladderOracle": "53b643af87ca0e3d91be64651eaa6303e389cbc4a10498f5fcc8befd6f0b78f5",
+    "ladderGenerator": "48e28c1c2d4d1e3b90d18e6ae62e173fe8548566e3ba7d37534596d98705b893",
+    "ladder3": "d121d90827c2d5c3baeb531c609e0782b3b1f845e04c61af6d383f0a32908b52",
+    "ladder3Generator": "35488f42068b0765763bffe9064bb4aaa2577778697ff904eb295833145b5c91",
+    "harness": "b34708cde1e29f14e2781bf33f4361229f8389540f0977ff8a312607103d1c4b"
+  },
+  "samples": [
+    {
+      "pair": 0,
+      "round": 0,
+      "opening": "empty",
+      "currentSide": 1,
+      "startPosition": "{\"version\":2,\"originVersion\":2,\"ruleVersion\":\"go-area-positional-superko-v1\",\"size\":9,\"komi\":6.5,\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1,\"initial\":{\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1},\"history\":[],\"positions\":[\"000000000000000000000000000000000000000000000000000000000000000000000000000000000\"],\"phase\":\"playing\",\"passes\":0,\"captures\":{\"1\":0,\"2\":0},\"lastMove\":null,\"winner\":null,\"reason\":null,\"result\":null,\"dead\":[],\"proposal\":null,\"forfeitedBy\":null,\"legacyResult\":false}",
+      "plies": 40,
+      "phase": "playing",
+      "outcome": "unresolved",
+      "reason": "ply-limit",
+      "provisionalArea": {
+        "black": 22,
+        "white": 26.5
+      },
+      "unknownGroups": 9,
+      "unsettledPoints": 42,
+      "times": {
+        "current": [
+          10,
+          19,
+          4,
+          20,
+          21,
+          1864,
+          2128,
+          1833,
+          1805,
+          1667,
+          1884,
+          2065,
+          1134,
+          34,
+          19,
+          1865,
+          1831,
+          1768,
+          1884,
+          2039
+        ],
+        "baseline": [
+          5,
+          4,
+          4,
+          5,
+          1896,
+          1888,
+          1918,
+          1918,
+          1995,
+          2009,
+          1887,
+          1935,
+          1723,
+          1860,
+          1848,
+          1901,
+          2027,
+          1894,
+          2043,
+          1918
+        ]
+      },
+      "trace": [
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 20,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 10,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 60,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 5,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 24,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 19,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 56,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 4,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 30,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 4,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 32,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 4,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 48,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 20,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 50,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 5,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 22,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 21,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 14,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1896,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 58,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1864,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 10,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1888,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 57,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 2128,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 47,
+          "depth": 5,
+          "nodes": 45000,
+          "elapsedMs": 1918,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 33,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1833,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 16,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1918,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 19,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1805,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 11,
+          "depth": 5,
+          "nodes": 45000,
+          "elapsedMs": 1995,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 59,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1667,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 43,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 2009,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 42,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1884,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 64,
+          "depth": 5,
+          "nodes": 45000,
+          "elapsedMs": 1887,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 34,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 2065,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 52,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1935,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": [
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "escape",
+                  "targets": [
+                    43
+                  ],
+                  "liberties": 3,
+                  "color": 2,
+                  "minPlies": 3
+                },
+                "attacker": 2,
+                "region": [
+                  25,
+                  35,
+                  41,
+                  44,
+                  51,
+                  52,
+                  53,
+                  61
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  44,
+                  52
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "plies": 3,
+              "maxPlies": 3,
+              "solveNodes": 248,
+              "verifyNodes": 118
+            }
+          ]
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 41,
+          "depth": 7,
+          "nodes": 27514,
+          "elapsedMs": 1134,
+          "reason": "search",
+          "stopReason": "depth-cap",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 23,
+          "depth": 7,
+          "nodes": 38081,
+          "elapsedMs": 1723,
+          "reason": "search",
+          "stopReason": "depth-cap",
+          "localProofs": [
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "escape",
+                  "targets": [
+                    32
+                  ],
+                  "liberties": 3,
+                  "color": 2,
+                  "minPlies": 3
+                },
+                "attacker": 2,
+                "region": [
+                  23,
+                  31,
+                  40
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  23,
+                  31
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "plies": 3,
+              "maxPlies": 3,
+              "solveNodes": 114,
+              "verifyNodes": 114
+            },
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "escape",
+                  "targets": [
+                    50
+                  ],
+                  "liberties": 3,
+                  "color": 2,
+                  "minPlies": 3
+                },
+                "attacker": 2,
+                "region": [
+                  40,
+                  49,
+                  51,
+                  68
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  49,
+                  51
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "plies": 3,
+              "maxPlies": 3,
+              "solveNodes": 231,
+              "verifyNodes": 114
+            }
+          ]
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 51,
+          "depth": 1,
+          "nodes": 832,
+          "elapsedMs": 34,
+          "reason": "verified-local-priority",
+          "stopReason": "proof",
+          "localProofs": [
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "capture",
+                  "targets": [
+                    50
+                  ],
+                  "minNetGain": 1,
+                  "color": 1,
+                  "minPlies": 3
+                },
+                "attacker": 1,
+                "region": [
+                  40,
+                  49,
+                  51,
+                  68
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  49,
+                  51
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "plies": 3,
+              "maxPlies": 3,
+              "solveNodes": 331,
+              "verifyNodes": 112
+            },
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "capture",
+                  "targets": [
+                    50
+                  ],
+                  "minNetGain": 1,
+                  "color": 1
+                },
+                "attacker": 1,
+                "region": [
+                  5,
+                  13,
+                  15,
+                  21,
+                  25,
+                  29,
+                  31,
+                  35,
+                  37,
+                  38,
+                  39,
+                  40,
+                  44,
+                  45,
+                  46,
+                  49,
+                  51,
+                  53,
+                  55,
+                  61,
+                  62,
+                  65,
+                  66,
+                  67,
+                  68,
+                  69,
+                  70,
+                  71,
+                  75,
+                  76,
+                  77,
+                  78,
+                  79
+                ],
+                "defenseScope": "full",
+                "maxPlies": 9,
+                "rootMoves": [
+                  49,
+                  51
+                ],
+                "includePass": true,
+                "kind": "region-bounded",
+                "attackPolicy": "target-liberties-atari-v1"
+              },
+              "plies": 3,
+              "maxPlies": 3,
+              "solveNodes": 222,
+              "verifyNodes": 112
+            }
+          ]
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 61,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1860,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": [
+            {
+              "status": "loss",
+              "verified": false,
+              "scope": {
+                "goal": {
+                  "type": "escape",
+                  "targets": [
+                    50
+                  ],
+                  "liberties": 3,
+                  "color": 2,
+                  "minPlies": 3
+                },
+                "attacker": 2,
+                "region": [
+                  40,
+                  49,
+                  68
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  49
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "solveNodes": 111,
+              "verifyNodes": 0
+            },
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "escape",
+                  "targets": [
+                    60
+                  ],
+                  "liberties": 3,
+                  "color": 2,
+                  "minPlies": 3
+                },
+                "attacker": 2,
+                "region": [
+                  61,
+                  62,
+                  68,
+                  69,
+                  70,
+                  78
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  61,
+                  69
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "plies": 3,
+              "maxPlies": 3,
+              "solveNodes": 110,
+              "verifyNodes": 110
+            }
+          ]
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 49,
+          "depth": 1,
+          "nodes": 273,
+          "elapsedMs": 19,
+          "reason": "verified-local-priority",
+          "stopReason": "proof",
+          "localProofs": [
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "capture",
+                  "targets": [
+                    50
+                  ],
+                  "minNetGain": 1,
+                  "color": 1,
+                  "minPlies": 3
+                },
+                "attacker": 1,
+                "region": [
+                  40,
+                  49,
+                  68
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  49
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "plies": 3,
+              "maxPlies": 3,
+              "solveNodes": 108,
+              "verifyNodes": 108
+            },
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "capture",
+                  "targets": [
+                    50
+                  ],
+                  "minNetGain": 1,
+                  "color": 1
+                },
+                "attacker": 1,
+                "region": [
+                  40,
+                  49,
+                  68
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  49
+                ],
+                "includePass": true,
+                "kind": "region-bounded",
+                "attackPolicy": "target-liberties-atari-v1"
+              },
+              "plies": 1,
+              "maxPlies": 1,
+              "solveNodes": 2,
+              "verifyNodes": 2
+            }
+          ]
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 15,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1848,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 37,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1865,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 46,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1901,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 38,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1831,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 65,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 2027,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 40,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1768,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 66,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1894,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 25,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1884,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 54,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 2043,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "current",
+          "move": 67,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 2039,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "baseline",
+          "move": 45,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1918,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        }
+      ]
+    },
+    {
+      "pair": 0,
+      "round": 0,
+      "opening": "empty",
+      "currentSide": 2,
+      "startPosition": "{\"version\":2,\"originVersion\":2,\"ruleVersion\":\"go-area-positional-superko-v1\",\"size\":9,\"komi\":6.5,\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1,\"initial\":{\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1},\"history\":[],\"positions\":[\"000000000000000000000000000000000000000000000000000000000000000000000000000000000\"],\"phase\":\"playing\",\"passes\":0,\"captures\":{\"1\":0,\"2\":0},\"lastMove\":null,\"winner\":null,\"reason\":null,\"result\":null,\"dead\":[],\"proposal\":null,\"forfeitedBy\":null,\"legacyResult\":false}",
+      "plies": 40,
+      "phase": "playing",
+      "outcome": "unresolved",
+      "reason": "ply-limit",
+      "provisionalArea": {
+        "black": 22,
+        "white": 26.5
+      },
+      "unknownGroups": 9,
+      "unsettledPoints": 42,
+      "times": {
+        "current": [
+          1,
+          4,
+          4,
+          4,
+          1942,
+          2014,
+          1926,
+          2017,
+          2055,
+          2117,
+          1942,
+          2123,
+          1676,
+          1799,
+          1708,
+          1849,
+          1803,
+          1985,
+          1931,
+          1837
+        ],
+        "baseline": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          1908,
+          2015,
+          1927,
+          2081,
+          1811,
+          1901,
+          2161,
+          1222,
+          16,
+          20,
+          1727,
+          1911,
+          1761,
+          1805,
+          1863
+        ]
+      },
+      "trace": [
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 20,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 4,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 60,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 1,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 24,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 4,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 56,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 4,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 30,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 4,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 32,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 4,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 48,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 4,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 50,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 4,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 22,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 4,
+          "reason": "opening",
+          "stopReason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 14,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1942,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 58,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1908,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 10,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 2014,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 57,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 2015,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 47,
+          "depth": 5,
+          "nodes": 45000,
+          "elapsedMs": 1926,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 33,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1927,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 16,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 2017,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 19,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 2081,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 11,
+          "depth": 5,
+          "nodes": 45000,
+          "elapsedMs": 2055,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 59,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1811,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 43,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 2117,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 42,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1901,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 64,
+          "depth": 5,
+          "nodes": 45000,
+          "elapsedMs": 1942,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 34,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 2161,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 52,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 2123,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": [
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "escape",
+                  "targets": [
+                    43
+                  ],
+                  "liberties": 3,
+                  "color": 2,
+                  "minPlies": 3
+                },
+                "attacker": 2,
+                "region": [
+                  25,
+                  35,
+                  41,
+                  44,
+                  51,
+                  52,
+                  53,
+                  61
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  44,
+                  52
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "plies": 3,
+              "maxPlies": 3,
+              "solveNodes": 248,
+              "verifyNodes": 118
+            }
+          ]
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 41,
+          "depth": 7,
+          "nodes": 27514,
+          "elapsedMs": 1222,
+          "reason": "search",
+          "stopReason": "depth-cap",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 23,
+          "depth": 7,
+          "nodes": 38081,
+          "elapsedMs": 1676,
+          "reason": "search",
+          "stopReason": "depth-cap",
+          "localProofs": [
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "escape",
+                  "targets": [
+                    32
+                  ],
+                  "liberties": 3,
+                  "color": 2,
+                  "minPlies": 3
+                },
+                "attacker": 2,
+                "region": [
+                  23,
+                  31,
+                  40
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  23,
+                  31
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "plies": 3,
+              "maxPlies": 3,
+              "solveNodes": 114,
+              "verifyNodes": 114
+            },
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "escape",
+                  "targets": [
+                    50
+                  ],
+                  "liberties": 3,
+                  "color": 2,
+                  "minPlies": 3
+                },
+                "attacker": 2,
+                "region": [
+                  40,
+                  49,
+                  51,
+                  68
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  49,
+                  51
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "plies": 3,
+              "maxPlies": 3,
+              "solveNodes": 231,
+              "verifyNodes": 114
+            }
+          ]
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 51,
+          "depth": 1,
+          "nodes": 498,
+          "elapsedMs": 16,
+          "reason": "verified-local-priority",
+          "stopReason": "proof",
+          "localProofs": [
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "capture",
+                  "targets": [
+                    50
+                  ],
+                  "minNetGain": 1,
+                  "color": 1,
+                  "minPlies": 3
+                },
+                "attacker": 1,
+                "region": [
+                  40,
+                  49,
+                  51,
+                  68
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  49,
+                  51
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "plies": 3,
+              "maxPlies": 3,
+              "solveNodes": 331,
+              "verifyNodes": 112
+            }
+          ]
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 61,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1799,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": [
+            {
+              "status": "loss",
+              "verified": false,
+              "scope": {
+                "goal": {
+                  "type": "escape",
+                  "targets": [
+                    50
+                  ],
+                  "liberties": 3,
+                  "color": 2,
+                  "minPlies": 3
+                },
+                "attacker": 2,
+                "region": [
+                  40,
+                  49,
+                  68
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  49
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "solveNodes": 111,
+              "verifyNodes": 0
+            },
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "escape",
+                  "targets": [
+                    60
+                  ],
+                  "liberties": 3,
+                  "color": 2,
+                  "minPlies": 3
+                },
+                "attacker": 2,
+                "region": [
+                  61,
+                  62,
+                  68,
+                  69,
+                  70,
+                  78
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  61,
+                  69
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "plies": 3,
+              "maxPlies": 3,
+              "solveNodes": 110,
+              "verifyNodes": 110
+            }
+          ]
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 49,
+          "depth": 1,
+          "nodes": 269,
+          "elapsedMs": 20,
+          "reason": "verified-local-priority",
+          "stopReason": "proof",
+          "localProofs": [
+            {
+              "status": "win",
+              "verified": true,
+              "scope": {
+                "goal": {
+                  "type": "capture",
+                  "targets": [
+                    50
+                  ],
+                  "minNetGain": 1,
+                  "color": 1,
+                  "minPlies": 3
+                },
+                "attacker": 1,
+                "region": [
+                  40,
+                  49,
+                  68
+                ],
+                "defenseScope": "full",
+                "maxPlies": 3,
+                "rootMoves": [
+                  49
+                ],
+                "includePass": true,
+                "kind": "region-bounded"
+              },
+              "plies": 3,
+              "maxPlies": 3,
+              "solveNodes": 108,
+              "verifyNodes": 108
+            }
+          ]
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 15,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1708,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 37,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1727,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 46,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1849,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 38,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1911,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 65,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1803,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 40,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1761,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 66,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1985,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 25,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1805,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 54,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1931,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "variant": "baseline",
+          "move": 67,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1863,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "variant": "current",
+          "move": 45,
+          "depth": 6,
+          "nodes": 45000,
+          "elapsedMs": 1837,
+          "reason": "budget",
+          "stopReason": "node-limit",
+          "localProofs": []
+        }
+      ]
+    }
+  ],
+  "forks": [],
+  "summary": {
+    "games": 2,
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "unresolved": 2,
+    "forks": 0
+  },
+  "note": "Same computer and requested limits, colors paired, cases alternate execution order. Baseline search and its rules load from the named revision; current rules arbitrate returned moves. A node cap coexists with the time guard. Actual clamped budgets are logged per case. Local tactical goals/opening expectations are not full-board WDL. Ladder pass requires an accepted declared root and a complete same-scope verified certificate; negative/ko cases reject false verified capture claims. Match area is provisional unless both passed and shared settlement review certifies remaining life and no useful open points; unresolved games are never wins or draws."
+}

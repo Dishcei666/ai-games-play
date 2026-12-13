@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "createdAt": "2026-11-11",
+  "baseline": "cc5ce6e21734595474f40cddcdd58d6dd7937a7d",
+  "candidate": "material-priority-experiment-v1",
+  "status": "dev-qualified-awaiting-holdout",
+  "defaultStrategy": "proof-guided-stable-v6",
+  "defaultLadderMaxPlies": 0,
+  "defaultTacticalExtension": 1,
+  "defaultMaterialPriority": false,
+  "experiment": {
+    "budgetMs": 10000,
+    "maxDepth": 7,
+    "nodeLimit": 45000,
+    "ladderMaxPlies": 9,
+    "ladderNodeLimit": 30000,
+    "proofRollout": true,
+    "proofRolloutNodeLimit": 4000,
+    "proofRolloutAudit": false,
+    "shortForcing": false,
+    "tacticalExtension": 2,
+    "materialPriority": true,
+    "enumerateLadderRoots": true
+  },
+  "sources": {
+    "engine.js": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+    "ai.js": "873d4491fa5a30c1f7497616d667b22695b56b2c99322c5ec726b6a203dddd2c",
+    "candidates.js": "4d47938bacddf70b1bd9ead1b54ab55eb72465524be7d8336831268d1da71194",
+    "evaluation.js": "d11d83c1c1ccc04b34f7fe324da5705a9dd36f14952fb1f05d4355cdd16e03ca",
+    "tactics.js": "bdfdf6e33fae96ebf5089e339d7f0480e8aee3fb8d5ffbc9303fafef987a11b2",
+    "life-death.js": "60fcc26b6895b13d107eb95146d385d86928223a83eef3dff6aa84674f652a36",
+    "local-solver.js": "2e1cb222cb201efc239124c52dfd8e72b31d2814566576cbd972ad2e74c1d3dc",
+    "strategy.js": "29dc278590893e8dafcb9f5ddbd02bbe88e3cd68bb42026422a83fa6dc861744"
+  },
+  "benchmarkSha256": "b7ae025fe5b118f73d0d5a1f0afffe9e728f797b5cea28ce502e267520d2aa37",
+  "materialBenchmarkSha256": "705f1e3c58308fb2009e9401ad35f96a18105cac17b0362c9e55c7da7b0fb188",
+  "materialManifest": {
+    "id": "go-material-dev-v1-20261111",
+    "sha256": "574cb1a6ebfde122eb94db460a29a4fb45372c3d05f27d50b4c9065c45dd3161",
+    "oracleSha256": "b43468d0d27c096303345e259cdabb6c61f0c5f7550c734e0e42c623460d6675",
+    "generatorSha256": "6ad44a0304933982cefc334f0e32814332506c9f1f4e00f6b40585c11c631345",
+    "sourceSha256": "c8b51f2ae1ea1a86a71b81a790514e4e073e84ded2fac72ea96ab5a45fb9b393",
+    "rulesSha256": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+    "cases": 4,
+    "dev": 4,
+    "holdout": 0
+  },
+  "ladderV4Manifest": {
+    "id": "go-ladder-v4-20261111",
+    "sha256": "b0d06d9e8962d8f096dcafe5c0969e3f10c1ab74f49f08c1cde2d7fc6bd54464",
+    "holdout": 4
+  },
+  "developmentReports": [
+    {
+      "path": "docs/go-material-dev-root-enumeration-10s-20261111.json",
+      "sha256": "ec27776a6a9048ef7e32c8c1a0600c43bf5d656641302b427d49bb2d14f68941"
+    },
+    {
+      "path": "docs/go-material-v2-dev-root-enumeration-10s-20261111.json",
+      "sha256": "7339ca8d41bc8cf55896b91c95598257bd8673f6a9125b3d479afde60cfa51b4"
+    },
+    {
+      "path": "docs/go-material-v3-dev-root-enumeration-10s-20261111.json",
+      "sha256": "e67b2d5c8d554a161bc256b7c1b80d7dbbff48fbd1901c631422fee37a69abcf"
+    },
+    {
+      "path": "docs/go-material-v4-dev-root-enumeration-10s-20261111.json",
+      "sha256": "30b738ec8c3901c9b4fbd30c1b9f26dbe1b79077dad7761a5cae2ff2c8e26a44"
+    }
+  ],
+  "developmentSummary": {
+    "materialBaseline": "2/4",
+    "materialCandidate": "4/4",
+    "ninePlySelected": 2,
+    "immediateFourControls": 2,
+    "ladderV2Baseline": "1/5",
+    "ladderV2Candidate": "2/5",
+    "ladderV3Baseline": "1/5",
+    "ladderV3Candidate": "1/5",
+    "ladderV4Baseline": "3/4",
+    "ladderV4Candidate": "3/4",
+    "goTests": "23/23"
+  },
+  "holdoutTouchedBeforeLock": false,
+  "note": "Locked after frozen material DEV improvement and unchanged v3/v4 DEV results. enumerateLadderRoots is derived only when materialPriority is explicitly true. The hook shape also has a real three-ply proof in the runtime's wider attack region; it is retained as a diagnostic, not substituted for the frozen nine-ply answer. No HOLDOUT AI call, formal match, default enablement or Git commit has occurred."
+}

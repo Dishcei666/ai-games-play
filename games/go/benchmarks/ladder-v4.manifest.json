@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "id": "go-ladder-v4-20261111",
+  "dataset": "ladder-v4.json",
+  "sha256": "b0d06d9e8962d8f096dcafe5c0969e3f10c1ab74f49f08c1cde2d7fc6bd54464",
+  "oracle": "ladder-finite-oracle-v2",
+  "oracleSha256": "53b643af87ca0e3d91be64651eaa6303e389cbc4a10498f5fcc8befd6f0b78f5",
+  "generatorSha256": "ff3c3b2246dc60ed719e1060f99350ad4e01b628d932446ae9a3af09a05d29e8",
+  "parentGeneratorSha256": "35488f42068b0765763bffe9064bb4aaa2577778697ff904eb295833145b5c91",
+  "sourceSha256": "201c994745619f25cb2e1f8270dff48bac33c0e467a2ce444f80b33c403d34e4",
+  "rulesSha256": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+  "cases": 8,
+  "dev": 4,
+  "holdout": 4,
+  "realMidgame": 6,
+  "openings": 4
+}

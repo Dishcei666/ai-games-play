@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>军棋冒烟测试 · 浏览器版 · AI 游戏集</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <style>
+    body { font-family: Consolas, Menlo, monospace; margin: 2rem; line-height: 1.6; }
+    #out { white-space: pre-wrap; background: #f6f6f2; padding: 1rem; border-radius: 6px; }
+    .summary-ok { color: #1a7f37; font-weight: bold; }
+    .summary-fail { color: #c62828; font-weight: bold; }
+  </style>
+</head>
+<body data-page="junqi">
+  <div id="siteHeader"></div>
+  <h1>军棋冒烟测试（浏览器版）</h1>
+  <p>本页面模拟 Node 的 fs / vm / assert 模块，原样运行同目录的 smoke.js。适合未安装 Node.js 的环境。</p>
+  <pre id="out">加载中…</pre>
+  <script type="module">
+    const files = ['js/config.js', 'js/board-spec.js', 'js/game-state.js', 'js/rules.js', 'js/ai.js', 'js/replay.js', 'js/renderer.js', 'js/storage.js'];
+    const cache = {};
+    const fs = {
+      readFileSync(path) {
+        if (!(path in cache)) throw new Error('未预加载文件: ' + path);
+        return cache[path];
+      }
+    };
+    function assertFn(value, message) {
+      if (!value) throw new Error(message || 'assertion failed');
+    }
+    assertFn.equal = (actual, expected, message) => {
+      if (actual !== expected) throw new Error((message || 'assert.equal') + ': ' + String(actual) + ' !== ' + String(expected));
+    };
+    assertFn.notEqual = (actual, expected, message) => {
+      if (actual === expected) throw new Error(message || 'assert.notEqual');
+    };
+    assertFn.ok = assertFn;
+    const vm = {
+      createContext() { return {}; },
+      runInContext(code, context) {
+        Object.assign(context, context.window);
+        const run = new Function(...Object.keys(context), code);
+        run(...Object.values(context));
+        Object.assign(context, context.window);
+      }
+    };
+    const require = name => {
+      if (name === 'fs') return fs;
+      if (name === 'vm') return vm;
+      if (name === 'assert') return assertFn;
+      throw new Error('浏览器版不支持模块: ' + name);
+    };
+    const out = document.getElementById('out');
+    const lines = [];
+    const fakeConsole = { log: (...args) => lines.push(args.join(' ')) };
+    try {
+      for (const f of files) {
+        const res = await fetch('../' + f);
+        if (!res.ok) throw new Error('无法加载 ' + f);
+        cache[f] = await res.text();
+      }
+      const res = await fetch('./smoke.js');
+      if (!res.ok) throw new Error('无法加载 smoke.js');
+      const src = await res.text();
+      new Function('require', 'console', src)(require, fakeConsole);
+      out.textContent = lines.join('\n') + '\n\n✔ 全部通过';
+      const summary = document.createElement('div');
+      summary.className = 'summary-ok';
+      summary.textContent = '✔ 全部通过';
+      out.after(summary);
+    } catch (error) {
+      out.textContent = lines.join('\n') + '\n\n✘ 失败: ' + (error && error.stack || error);
+      const summary = document.createElement('div');
+      summary.className = 'summary-fail';
+      summary.textContent = '✘ 失败: ' + error.message;
+      out.after(summary);
+    }
+  </script>
+  <script src="../../../assets/catalog.js"></script><script src="../../../assets/site.js"></script>
+</body>
+</html>

@@ -8,6 +8,7 @@ body[data-page="blackjack"]{--paper:#1c3021;--panel:#213b28;--ink:#edf0dc;--mute
 @media(max-width:1100px){.blackjack-stage{padding:16px 13px}.card-table{padding:16px 15px 18px}.table-caption small{display:none}}@media(max-width:760px){.blackjack-stage{padding:17px 11px}.card-table{min-height:530px;border-radius:22px 22px 35% 35% / 20px 20px 10% 10%;padding:15px 13px 21px;gap:12px}.table-topline{align-items:center}.table-caption{font-size:10px;letter-spacing:1px}.table-topline b{font-size:17px}.table-center{min-height:65px}.table-message{font-size:13px}.dealer-zone{min-height:127px}.player-hands{padding:0 0 7px;gap:6px}.player-hand{min-width:125px;padding:9px 7px}.player-hands.multi .playing-card{width:52px;height:77px;margin-left:-23px}.player-hands.multi .card-center{font-size:22px}.player-hands.multi .cards{min-height:80px}.table-bottomline{padding-left:4px;padding-right:4px;font-size:9px}.action-bar{gap:6px;padding:8px 0}.play-actions .button{font-size:12px;padding:8px 11px}.blackjack-sidebar .sidebar-section{padding:20px}.rules-grid{grid-template-columns:1fr}.question-hands{gap:12px}.blackjack-dialog{padding:20px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 .site-nav a:hover{color:#ead797}
+.site-menu-button:hover{background:#324a37}
 .card-center.pip-grid{display:block;inset:17px 10px;font-size:14px;opacity:1}
 .card-pip{position:absolute;line-height:1;transform:translate(-50%,-50%)}.card-pip.turned{transform:translate(-50%,-50%) rotate(180deg)}
 .player-hands.multi .card-center.pip-grid{inset:15px 8px;font-size:10px}

@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict'),C=require('../clock.js');
+let clock=C.create();assert.equal(clock.remainingMs,25000);
+assert.equal(C.consume(clock,30000,false).clock,clock,'暂停、AI、菜单或后台不消耗玩家倒计时');
+clock=C.consume(clock,1250,true).clock;assert.equal(clock.remainingMs,23750);
+let result=C.consume(clock,23750,true);assert.equal(result.event,'warning');clock=result.clock;assert.deepEqual(clock,{version:1,remainingMs:25000,timeouts:1});
+clock=C.consume(clock,3000,true).clock;clock=C.nextTurn(clock);assert.equal(clock.remainingMs,25000);assert.equal(clock.timeouts,1,'新的一手重置时间但保留本局警告');
+result=C.consume(clock,26000,true);assert.equal(result.event,'forfeit');assert.equal(result.clock.timeouts,2);assert.equal(result.clock.remainingMs,0);assert.equal(C.consume(result.clock,100,true).event,null,'第二次超时仅结算一次');
+assert.deepEqual(C.restore(C.serialize(C.consume(C.create(),100.3,true).clock)),{version:1,remainingMs:24900,timeouts:0});
+for(const bad of [null,{}, {...C.create(),version:2},{...C.create(),remainingMs:25001},{...C.create(),remainingMs:1.1},{...C.create(),timeouts:-1},{...C.create(),timeouts:3}])assert.equal(C.restore(bad),null);
+assert.equal(C.consume(clock,-1,true).clock,clock);assert.equal(C.consume(clock,NaN,true).clock,clock);
+console.log('Go player clock passed: 25 seconds, first warning, second forfeit, turn reset, paused accounting and strict save restoration.');

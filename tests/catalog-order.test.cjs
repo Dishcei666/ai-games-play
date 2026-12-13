@@ -1,0 +1,12 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const games = require('../assets/catalog.js');
+assert.deepEqual(games.slice(0,5).map(g=>g.id),['go','gomoku','xiangqi','junqi','minesweeper']);
+assert.equal(games.find(g=>g.id==='go').ready,true);
+assert.equal(games.length,new Set(games.map(g=>g.id)).size);
+const home = fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const cards = [...home.matchAll(/class="game-card" href="games\/([^/]+)\/index.html"/g)].map(m=>m[1]);
+assert.deepEqual(cards,games.filter(g=>g.ready).map(g=>g.id),'Lobby and navigation share catalog ordering');
+console.log('Catalog order passed: Go, Gomoku, Xiangqi, Junqi, Minesweeper; all lobby entries synchronized.');

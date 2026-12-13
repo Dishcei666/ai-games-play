@@ -1,0 +1,28 @@
+# 本地备份与整合候选目录不纳入版本库
+archive/
+working files/
+*.zip
+*.docx
+*.mp4
+*.bak
+*.local
+docs/*.json
+!docs/项目状态.json
+AI 游戏集版本改进/
+AI 游戏集数字华容道更新/
+node_modules/
+coverage/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+dist/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

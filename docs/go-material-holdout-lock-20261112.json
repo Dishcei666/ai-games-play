@@ -1,0 +1,234 @@
+{
+  "format": 1,
+  "createdAt": "2026-11-12T00:36:48.152Z",
+  "strategy": "proof-guided-stable-v6",
+  "runtimeSources": {
+    "engine.js": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+    "ai.js": "873d4491fa5a30c1f7497616d667b22695b56b2c99322c5ec726b6a203dddd2c",
+    "candidates.js": "4d47938bacddf70b1bd9ead1b54ab55eb72465524be7d8336831268d1da71194",
+    "evaluation.js": "d11d83c1c1ccc04b34f7fe324da5705a9dd36f14952fb1f05d4355cdd16e03ca",
+    "tactics.js": "bdfdf6e33fae96ebf5089e339d7f0480e8aee3fb8d5ffbc9303fafef987a11b2",
+    "life-death.js": "60fcc26b6895b13d107eb95146d385d86928223a83eef3dff6aa84674f652a36",
+    "local-solver.js": "2e1cb222cb201efc239124c52dfd8e72b31d2814566576cbd972ad2e74c1d3dc",
+    "strategy.js": "29dc278590893e8dafcb9f5ddbd02bbe88e3cd68bb42026422a83fa6dc861744"
+  },
+  "priorExperiment": {
+    "name": "real-v2",
+    "summary": {
+      "baseline": {
+        "passed": 1,
+        "total": 7,
+        "longWins": 0,
+        "shortControls": 1,
+        "selectedMaterialProofs": 0,
+        "shorterMaterialProofs": 0,
+        "scopeConflicts": 0,
+        "meanMs": 2118.29
+      },
+      "current": {
+        "passed": 7,
+        "total": 7,
+        "longWins": 6,
+        "shortControls": 1,
+        "selectedMaterialProofs": 6,
+        "shorterMaterialProofs": 0,
+        "scopeConflicts": 0,
+        "meanMs": 165.43
+      }
+    },
+    "sha256": "9fbfb85d5c1581caad6e4c598414af0add55e2daeed5a6bc91abf980f3593b43"
+  },
+  "limits": {
+    "difficulty": "hard",
+    "budgetMs": 10000,
+    "maxDepth": 7,
+    "nodeLimit": 45000
+  },
+  "stableOptions": {},
+  "candidateOptions": {
+    "ladderMaxPlies": 9,
+    "ladderNodeLimit": 30000,
+    "proofRollout": true,
+    "proofRolloutNodeLimit": 4000,
+    "shortForcing": false,
+    "tacticalExtension": 2,
+    "materialPriority": true
+  },
+  "recorder": {
+    "difficulty": "hard",
+    "budgetMs": 120,
+    "maxDepth": 5,
+    "nodeLimit": 12000
+  },
+  "plans": [
+    {
+      "id": "g19-a",
+      "partition": "development",
+      "size": 19,
+      "plies": 116,
+      "opening": [
+        [
+          3,
+          3
+        ],
+        [
+          15,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "g19-b",
+      "partition": "holdout",
+      "size": 19,
+      "plies": 122,
+      "opening": [
+        [
+          3,
+          15
+        ],
+        [
+          15,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "g19-c",
+      "partition": "holdout",
+      "size": 19,
+      "plies": 120,
+      "opening": [
+        [
+          15,
+          15
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "g19-d",
+      "partition": "holdout",
+      "size": 19,
+      "plies": 120,
+      "opening": [
+        [
+          15,
+          3
+        ],
+        [
+          3,
+          15
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          5,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "g19-e",
+      "partition": "holdout",
+      "size": 19,
+      "plies": 120,
+      "opening": [
+        [
+          4,
+          3
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          13,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "g13-a",
+      "partition": "development",
+      "size": 13,
+      "plies": 98,
+      "opening": [
+        [
+          3,
+          9
+        ],
+        [
+          9,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "g13-b",
+      "partition": "holdout",
+      "size": 13,
+      "plies": 100,
+      "opening": [
+        [
+          9,
+          9
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "g9-a",
+      "partition": "holdout",
+      "size": 9,
+      "plies": 90,
+      "opening": [
+        [
+          2,
+          6
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  ],
+  "policy": "The locked runtime is used in both arms. Only declared candidate options differ. All sources are from stable self-play after a short legal opening. Whole source games are assigned to development or holdout before any play. No holdout answers or candidate results were available at this lock."
+}

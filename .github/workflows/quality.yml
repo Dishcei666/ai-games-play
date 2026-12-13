@@ -1,0 +1,25 @@
+name: Game collection checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm run check:public
+      - run: npm ci --ignore-scripts
+      - run: npm run check:syntax
+      - run: npm run check:catalog
+      - run: npm run check:status
+      - run: npm test
+      - run: npm run build
+      - run: npm run verify:dist
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser -- e2e/smoke.spec.cjs e2e/lobby-carousel.spec.cjs --project=desktop-chromium --reporter=list

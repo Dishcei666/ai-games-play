@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "createdAt": "2026-11-12T00:41:22.857Z",
+  "sourceSha256": "96d647046c46553b8acb8fba5c8cd9f1cd2d797c8dcdfb9e5768d35e3382bac4",
+  "rulesSha256": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+  "oracleSha256": "ad41e25fa9d4054c4e740b70f90d9c7674b5113403588cb7f4b113cf83cbc80c",
+  "selectorSha256": "d01d245504e956f8b06ad3e87e2f7b0081bc87da04511d0666683d688205dc2d",
+  "oracleLimit": 50000,
+  "policy": "First rules-qualified material and urgent control per whole source game, selected before either qualification arm. Attack restricted to continuous atari in the fixed region. At most 50,000 rule transitions per target; an interrupted oracle is unknown and never scored. Urgent controls verify survival against all immediate captures only. Ordinary observations have no scored answer.",
+  "scanned": [
+    {
+      "id": "g19-contact-a",
+      "size": 19,
+      "partition": "holdout",
+      "examined": 100,
+      "oracleTrials": 0,
+      "unknownTrials": 0,
+      "positive": false,
+      "urgent": false
+    },
+    {
+      "id": "g19-contact-b",
+      "size": 19,
+      "partition": "holdout",
+      "examined": 104,
+      "oracleTrials": 0,
+      "unknownTrials": 0,
+      "positive": false,
+      "urgent": false
+    },
+    {
+      "id": "g13-contact-a",
+      "size": 13,
+      "partition": "holdout",
+      "examined": 94,
+      "oracleTrials": 2,
+      "unknownTrials": 0,
+      "positive": false,
+      "urgent": false
+    },
+    {
+      "id": "g9-contact-a",
+      "size": 9,
+      "partition": "holdout",
+      "examined": 67,
+      "oracleTrials": 1,
+      "unknownTrials": 0,
+      "positive": false,
+      "urgent": false
+    }
+  ],
+  "positions": []
+}

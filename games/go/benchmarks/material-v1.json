@@ -1,0 +1,715 @@
+{
+  "format": 1,
+  "id": "go-material-dev-v1-20261111",
+  "createdAt": "2026-11-11T13:16:24.757Z",
+  "baseline": "cc5ce6e",
+  "partition": "DEV-only; frozen v4 HOLDOUT remains untouched by AI",
+  "source": {
+    "file": "material-v1-source.json",
+    "sha256": "c8b51f2ae1ea1a86a71b81a790514e4e073e84ded2fac72ea96ab5a45fb9b393"
+  },
+  "policy": "Frozen before AI evaluation. Two independent three-stone nine-ply capture shapes receive separate immediate two/four-stone capture alternatives. Independent finite answers require actual net three after all full-board defenses. Selection compares only declared alternatives, never full-board optimality.",
+  "limitations": [
+    "Authored legal positions, not human or professional games.",
+    "Target capture is restricted to the declared attack region and root set; defense and pass are full-board.",
+    "Immediate guarantee is actual capture minus the maximum opponent capture in any one legal reply, including pass.",
+    "A strict bounded material preference does not account for territory, influence, ko value or unlisted moves and is not WDL.",
+    "Four DEV cases contain two paired board comparisons; they are not a holdout or a statistically sufficient strength set."
+  ],
+  "cases": [
+    {
+      "id": "dev-stair-three-three-vs-2",
+      "partition": "dev",
+      "category": "bounded-material-preference",
+      "initial": {
+        "size": 9,
+        "board": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        "turn": 1,
+        "komi": 6.5
+      },
+      "moves": [],
+      "sourceId": "stair-three",
+      "goal": {
+        "type": "capture",
+        "targets": [
+          37,
+          36,
+          27
+        ],
+        "minNetGain": 3,
+        "color": 1
+      },
+      "attackRegion": [
+        27,
+        29,
+        36,
+        37,
+        38,
+        45,
+        46,
+        47,
+        48,
+        49,
+        56,
+        57,
+        58
+      ],
+      "defenseScope": "full-board-and-pass",
+      "rootMoves": [
+        46,
+        38
+      ],
+      "maxPlies": 9,
+      "acceptedMoves": [
+        46
+      ],
+      "rejectedMoves": [
+        38
+      ],
+      "preferredMoves": [
+        46
+      ],
+      "preferredReason": "long-proof-net-three-exceeds-immediate-guarantee",
+      "immediateAlternative": {
+        "move": 78,
+        "captured": [
+          79,
+          80
+        ],
+        "captureCount": 2,
+        "maxOpponentCapture": 0,
+        "worstNetAfterOneReply": 2,
+        "scope": "immediate-capture-then-all-legal-one-ply-replies"
+      },
+      "oracle": {
+        "target": {
+          "version": "material-finite-oracle-v1",
+          "acceptedMoves": [
+            46
+          ],
+          "roots": [
+            {
+              "move": 46,
+              "status": "win"
+            },
+            {
+              "move": 38,
+              "status": "loss"
+            }
+          ],
+          "nodes": 22730,
+          "koEdges": 0,
+          "minNetGain": 3
+        },
+        "comparison": "declared-long-proof-versus-immediate-capture",
+        "longGuaranteedNet": 3,
+        "immediateGuaranteedNet": 2
+      },
+      "notes": "Only the declared long capture and immediate capture are compared. Higher bounded guaranteed net capture is preferred; this is not territory evaluation, global WDL or a proof that no other move is better."
+    },
+    {
+      "id": "dev-stair-three-three-vs-4",
+      "partition": "dev",
+      "category": "bounded-material-preference",
+      "initial": {
+        "size": 9,
+        "board": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        "turn": 1,
+        "komi": 6.5
+      },
+      "moves": [],
+      "sourceId": "stair-three",
+      "goal": {
+        "type": "capture",
+        "targets": [
+          37,
+          36,
+          27
+        ],
+        "minNetGain": 3,
+        "color": 1
+      },
+      "attackRegion": [
+        27,
+        29,
+        36,
+        37,
+        38,
+        45,
+        46,
+        47,
+        48,
+        49,
+        56,
+        57,
+        58
+      ],
+      "defenseScope": "full-board-and-pass",
+      "rootMoves": [
+        46,
+        38
+      ],
+      "maxPlies": 9,
+      "acceptedMoves": [
+        46
+      ],
+      "rejectedMoves": [
+        38
+      ],
+      "preferredMoves": [
+        78
+      ],
+      "preferredReason": "immediate-guarantee-exceeds-long-proof-net-three",
+      "immediateAlternative": {
+        "move": 78,
+        "captured": [
+          79,
+          80,
+          71,
+          70
+        ],
+        "captureCount": 4,
+        "maxOpponentCapture": 0,
+        "worstNetAfterOneReply": 4,
+        "scope": "immediate-capture-then-all-legal-one-ply-replies"
+      },
+      "oracle": {
+        "target": {
+          "version": "material-finite-oracle-v1",
+          "acceptedMoves": [
+            46
+          ],
+          "roots": [
+            {
+              "move": 46,
+              "status": "win"
+            },
+            {
+              "move": 38,
+              "status": "loss"
+            }
+          ],
+          "nodes": 22067,
+          "koEdges": 0,
+          "minNetGain": 3
+        },
+        "comparison": "declared-long-proof-versus-immediate-capture",
+        "longGuaranteedNet": 3,
+        "immediateGuaranteedNet": 4
+      },
+      "notes": "Only the declared long capture and immediate capture are compared. Higher bounded guaranteed net capture is preferred; this is not territory evaluation, global WDL or a proof that no other move is better."
+    },
+    {
+      "id": "dev-hook-three-three-vs-2",
+      "partition": "dev",
+      "category": "bounded-material-preference",
+      "initial": {
+        "size": 9,
+        "board": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        "turn": 1,
+        "komi": 6.5
+      },
+      "moves": [],
+      "sourceId": "hook-three",
+      "goal": {
+        "type": "capture",
+        "targets": [
+          20,
+          11,
+          2
+        ],
+        "minNetGain": 3,
+        "color": 1
+      },
+      "attackRegion": [
+        2,
+        10,
+        11,
+        12,
+        19,
+        20,
+        29,
+        30,
+        31,
+        38,
+        39,
+        40,
+        41,
+        48
+      ],
+      "defenseScope": "full-board-and-pass",
+      "rootMoves": [
+        29,
+        19
+      ],
+      "maxPlies": 9,
+      "acceptedMoves": [
+        19
+      ],
+      "rejectedMoves": [
+        29
+      ],
+      "preferredMoves": [
+        19
+      ],
+      "preferredReason": "long-proof-net-three-exceeds-immediate-guarantee",
+      "immediateAlternative": {
+        "move": 78,
+        "captured": [
+          79,
+          80
+        ],
+        "captureCount": 2,
+        "maxOpponentCapture": 0,
+        "worstNetAfterOneReply": 2,
+        "scope": "immediate-capture-then-all-legal-one-ply-replies"
+      },
+      "oracle": {
+        "target": {
+          "version": "material-finite-oracle-v1",
+          "acceptedMoves": [
+            19
+          ],
+          "roots": [
+            {
+              "move": 29,
+              "status": "loss"
+            },
+            {
+              "move": 19,
+              "status": "win"
+            }
+          ],
+          "nodes": 6255,
+          "koEdges": 0,
+          "minNetGain": 3
+        },
+        "comparison": "declared-long-proof-versus-immediate-capture",
+        "longGuaranteedNet": 3,
+        "immediateGuaranteedNet": 2
+      },
+      "notes": "Only the declared long capture and immediate capture are compared. Higher bounded guaranteed net capture is preferred; this is not territory evaluation, global WDL or a proof that no other move is better."
+    },
+    {
+      "id": "dev-hook-three-three-vs-4",
+      "partition": "dev",
+      "category": "bounded-material-preference",
+      "initial": {
+        "size": 9,
+        "board": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        "turn": 1,
+        "komi": 6.5
+      },
+      "moves": [],
+      "sourceId": "hook-three",
+      "goal": {
+        "type": "capture",
+        "targets": [
+          20,
+          11,
+          2
+        ],
+        "minNetGain": 3,
+        "color": 1
+      },
+      "attackRegion": [
+        2,
+        10,
+        11,
+        12,
+        19,
+        20,
+        29,
+        30,
+        31,
+        38,
+        39,
+        40,
+        41,
+        48
+      ],
+      "defenseScope": "full-board-and-pass",
+      "rootMoves": [
+        29,
+        19
+      ],
+      "maxPlies": 9,
+      "acceptedMoves": [
+        19
+      ],
+      "rejectedMoves": [
+        29
+      ],
+      "preferredMoves": [
+        78
+      ],
+      "preferredReason": "immediate-guarantee-exceeds-long-proof-net-three",
+      "immediateAlternative": {
+        "move": 78,
+        "captured": [
+          79,
+          80,
+          71,
+          70
+        ],
+        "captureCount": 4,
+        "maxOpponentCapture": 0,
+        "worstNetAfterOneReply": 4,
+        "scope": "immediate-capture-then-all-legal-one-ply-replies"
+      },
+      "oracle": {
+        "target": {
+          "version": "material-finite-oracle-v1",
+          "acceptedMoves": [
+            19
+          ],
+          "roots": [
+            {
+              "move": 29,
+              "status": "loss"
+            },
+            {
+              "move": 19,
+              "status": "win"
+            }
+          ],
+          "nodes": 6081,
+          "koEdges": 0,
+          "minNetGain": 3
+        },
+        "comparison": "declared-long-proof-versus-immediate-capture",
+        "longGuaranteedNet": 3,
+        "immediateGuaranteedNet": 4
+      },
+      "notes": "Only the declared long capture and immediate capture are compared. Higher bounded guaranteed net capture is preferred; this is not territory evaluation, global WDL or a proof that no other move is better."
+    }
+  ]
+}

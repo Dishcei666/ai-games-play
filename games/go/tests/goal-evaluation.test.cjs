@@ -1,0 +1,31 @@
+'use strict';
+const assert=require('node:assert/strict');
+const E=require('../engine.js'),V=require('../evaluation.js'),Local=require('../local-solver.js'),A=require('../ai.js');
+function position(black,white,turn=1){const board=Array(81).fill(0);black.forEach(i=>board[i]=1);white.forEach(i=>board[i]=2);return E.createPosition({size:9,board,turn});}
+const scoring=g=>E.pass(E.pass(g).game).game;
+(async()=>{
+  const early=scoring(position([0,1,9],[70,71,80]));
+  const estimate=V.inspect(early,1);assert.equal(estimate.certainty,'unknown');assert.equal(estimate.unit,'points');assert(estimate.lower<estimate.upper);
+  assert.equal(Local.inspectSettlement(early).canFinish,false);
+  let both=Array(81).fill(1);for(let r=0;r<9;r++)for(let c=5;c<9;c++)both[r*9+c]=2;
+  for(const i of [10,28,16,34])both[i]=0;
+  const settled=scoring(E.createPosition({size:9,board:both}));
+  assert(Local.inspectSettlement(settled).canFinish);
+  const expected=E.score(settled),exact=V.inspect(settled,1);
+  assert.equal(exact.certainty,'exact');assert.equal(exact.value,expected.black-expected.white);assert.equal(exact.lower,exact.upper);
+  assert.equal(V.evaluate(settled,2),-exact.value,'双停后的已定局面使用正式面积目差');
+  const confirmed=E.finish(E.confirmScore(E.confirmScore(settled,1).game,2).game).game;
+  assert.equal(V.evaluate(confirmed,1),expected.black-expected.white,'结算前后目标尺度一致');
+  const proposed=E.proposeDead(settled,[0]).game;assert.equal(V.inspect(proposed,1).certainty,'unknown','未经核查的死子提案不能伪装精确终局');
+  const original=position([20,21,29,30],[24,25,33,34]);
+  const later={...original,history:Array.from({length:45},(_,i)=>({type:'play',index:i,player:i%2+1})),captures:{1:18,2:15}};
+  assert.equal(V.isOpening(later),false,'手数和提子记录避免中盘重新进入开局');
+  assert.equal((await A.chooseMove(later,{difficulty:'hard',budgetMs:100})).stats.reason==='opening',false);
+  const snap=position([3,12,21,27,28,29],[0,1,2,9,18,19,20]);
+  const reviewed=await Local.reviewMove(snap,10,{budgetMs:1000});assert.equal(reviewed.status,'refuted');assert.equal(reviewed.counterMove,11);
+  const solution=await Local.solve(snap,{goal:{type:'capture',color:1,targets:[0,1,2,9,18,19,20]},region:[10,11],defenseScope:'full',maxPlies:3,budgetMs:1500});
+  assert.equal(solution.status,'win','一手可被回提不意味着倒扑整条变化失败');
+  assert.equal(await Local.verify(snap,solution.scope.goal,solution.proof,{region:[10,11],defenseScope:'full',maxPlies:3}),true);
+  assert(!['safe-capture','rescue'].includes((await A.chooseMove(snap,{difficulty:'hard',budgetMs:80})).stats.reason),'未经反驳核查不发布旧式提救快返');
+  console.log('Go goals/evaluation: exact settled area, unknown early scoring, untrusted dead proposals, late captures not opening, and snapback proof versus one-ply refutation passed.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

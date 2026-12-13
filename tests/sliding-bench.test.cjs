@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {distances3,lowerBound,verifySteps,distribution,main}=require('../scripts/benchmark-sliding.cjs');
+for(const args of [['--seeds','0'],['--seed','-1'],['--budget','1001'],['--output','../outside.json'],['--unknown','1']])assert.throws(()=>main(args));
+const exact=distances3();assert.equal(exact.size,181440);assert.equal(exact.get('123456780'),0);assert.equal(exact.get('123456708'),1);assert.equal(exact.get('123456078'),2);assert.equal(exact.get('867254301'),31);assert.equal(exact.has('213456780'),false);
+assert.equal(lowerBound([1,2,3,4,5,6,0,7,8],3),2);
+assert.equal(verifySteps([1,2,3,4,5,6,0,7,8],3,[7,8]),true);
+assert.equal(verifySteps([1,2,3,4,5,6,0,7,8],3,[8]),false);
+assert.equal(verifySteps([1,2,3,4,5,6,7,0,8],3,[]),false);
+assert.deepEqual(distribution([3,1,2]),{min:1,p10:1,median:2,p90:2,max:3,mean:2});
+console.log('Sliding calibration tooling passed: independent complete 3x3 distances, admissible lower bound and legal solution replay.');

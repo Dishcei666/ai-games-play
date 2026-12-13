@@ -1,0 +1,6458 @@
+{
+  "format": 1,
+  "createdAt": "2026-11-07T01:47:08.679Z",
+  "node": "v24.22.1",
+  "cpu": null,
+  "baseline": "30083de",
+  "config": {
+    "mode": "frozen-pairs",
+    "dataset": "v2",
+    "compare": "30083de",
+    "budgetMs": 80,
+    "rounds": 2,
+    "pairs": 4,
+    "maxPlies": 120,
+    "output": "docs/go-global-component-stable-pairs-80-20261107.json",
+    "currentOptions": {
+      "global": false
+    }
+  },
+  "sources": {
+    "baseline": {
+      "ai.js": "07c6b6d0b4d295f50fc24d8757bf85d92901cd77b9dfbeaf7d93daee7a7746df",
+      "evaluation.js": "6b1a7376110fd6a727fd2e9fdd303f24d63f5797112f9d185120fe35e0ca40c0",
+      "local-solver.js": "cc9486c9c430fe0046b54c38735c1fd9e9b81689b1eb2adb4fabcc9db4dfbff1",
+      "life-death.js": "60fcc26b6895b13d107eb95146d385d86928223a83eef3dff6aa84674f652a36",
+      "tactics.js": "f3899f75c57698140bde4dc44db30663d795481400d31ba61c1cdd2333c965d6",
+      "candidates.js": "46cd90565ffc2f96362b3e2ef129e9b5395980dc6eb0bafe7c518d29d424c681"
+    },
+    "current": {
+      "engine.js": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+      "ai.js": "d727567ff78e76204a0fd3c6f7c7828cae114b75475c2c695ba8179cd73001bb",
+      "candidates.js": "4fe8e4c34170784006b59687fbc6e1d9a5219b0ee96f8b20d0536cc0ed0b0bf8",
+      "evaluation.js": "d11d83c1c1ccc04b34f7fe324da5705a9dd36f14952fb1f05d4355cdd16e03ca",
+      "tactics.js": "7caa3f9891af7bead378c5a581baeb62affc9dfd9f619800fb11db8ed6e169bc",
+      "life-death.js": "60fcc26b6895b13d107eb95146d385d86928223a83eef3dff6aa84674f652a36",
+      "local-solver.js": "97681d1ee1aca595cea15e9b5d75a1141a6de8dfb960d31264e9c293804f02ad",
+      "strategy.js": "b4ca00b280b7e935d996a04647e7aff337072967966ba925f70d7620c5240778"
+    },
+    "suite": "2ffb19bf2788509c6cc0c97709d34f67669d1139b490366a3038946b9250a227",
+    "goals": "08e7845b34f2c3c4d33ee148843116406fd851bab5360d5803c0e1b4161f44f4",
+    "course": "a7f652a4b8fc749895b13e522e1aac6aaeafd8f3e0e43ede7747e4fabec0d7e7",
+    "frozen": "67ec20b665e16c18625ceae0974489ed251554f5c6cac389f6f2e8606702adeb",
+    "frozenOracle": "52228ff25e6f520b5abc3ab863489ee498bc2d033f5dfd5c2c07e696e7f57e25",
+    "harness": "c92a60780dbad1e72a3b73c60b14c255d9c0b03966750fd4352fb0192b9756c0"
+  },
+  "frozen": {
+    "format": 1,
+    "id": "go-frozen-v2-20261107",
+    "createdAt": "2026-11-07T01:32:38.010Z",
+    "caseCount": 6,
+    "openingCount": 8,
+    "policy": "Prepared without importing AI, candidate, evaluation, puzzle or V1 modules. No AI outputs were used to accept/reject positions. Frozen before V5 evaluation. Only finite stated goals are solved; none is full-board WDL.",
+    "expectedScope": "Capture targets within declared one/three plies; all legal replies and pass. Rescue is one-ply liberty count. Material is two-ply worst-case capture balance, not area or long-term value. Color-paired matches are control pairs, not additional independent positions.",
+    "sha256": {
+      "data": "67ec20b665e16c18625ceae0974489ed251554f5c6cac389f6f2e8606702adeb",
+      "loader": "324fd4cdb048b5991d17a6c526221164ba3159afea75157effec952a3ee71947",
+      "generator": "b4a1c97cff17834e47b0c0ec416120c18467d205741c9a88708b36c8c216f1e8",
+      "oracle": "52228ff25e6f520b5abc3ab863489ee498bc2d033f5dfd5c2c07e696e7f57e25",
+      "rules": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60"
+    },
+    "hashTextEncoding": "UTF-8 with CRLF normalized to LF"
+  },
+  "samples": [
+    {
+      "pair": 0,
+      "opening": "go-v2-opening-01",
+      "currentSide": 1,
+      "startPosition": "{\"version\":2,\"originVersion\":2,\"ruleVersion\":\"go-area-positional-superko-v1\",\"size\":9,\"komi\":6.5,\"board\":[0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1,\"initial\":{\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1},\"history\":[{\"type\":\"play\",\"player\":1,\"index\":3,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":48,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":50,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":46,\"captured\":[]}],\"positions\":[\"000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"000100000000000000000000000000000000000000000000000000000000000000000000000000000\",\"000100000000000000000000000000000000000000000000200000000000000000000000000000000\",\"000100000000000000000000000000000000000000000000201000000000000000000000000000000\",\"000100000000000000000000000000000000000000000020201000000000000000000000000000000\"],\"phase\":\"playing\",\"passes\":0,\"captures\":{\"1\":0,\"2\":0},\"lastMove\":46,\"winner\":null,\"reason\":null,\"result\":null,\"dead\":[],\"proposal\":null,\"forfeitedBy\":null,\"legacyResult\":false}",
+      "plies": 82,
+      "phase": "scoring",
+      "outcome": "loss",
+      "reason": "independently-settled-area",
+      "provisionalArea": {
+        "black": 39,
+        "white": 48.5
+      },
+      "unknownGroups": 0,
+      "unsettledPoints": 0,
+      "times": {
+        "current": [
+          27,
+          23,
+          31,
+          80,
+          80,
+          80,
+          91,
+          88,
+          80,
+          81,
+          81,
+          61,
+          90,
+          80,
+          80,
+          82,
+          80,
+          89,
+          80,
+          80,
+          84,
+          90,
+          80,
+          88,
+          82,
+          85,
+          81,
+          80,
+          80,
+          86,
+          50,
+          80,
+          85,
+          80,
+          57,
+          88,
+          81,
+          80,
+          60,
+          62,
+          32
+        ],
+        "baseline": [
+          6,
+          33,
+          88,
+          80,
+          92,
+          80,
+          80,
+          80,
+          84,
+          80,
+          80,
+          80,
+          64,
+          80,
+          82,
+          63,
+          81,
+          89,
+          80,
+          14,
+          89,
+          80,
+          80,
+          80,
+          80,
+          50,
+          80,
+          80,
+          84,
+          54,
+          82,
+          80,
+          80,
+          90,
+          81,
+          80,
+          88,
+          80,
+          90,
+          85,
+          32
+        ]
+      },
+      "trace": [
+        {
+          "player": 1,
+          "move": 24,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 27,
+          "reason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 20,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 6,
+          "reason": "opening"
+        },
+        {
+          "player": 1,
+          "move": 56,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 23,
+          "reason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 60,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 33,
+          "reason": "opening"
+        },
+        {
+          "player": 1,
+          "move": 30,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 31,
+          "reason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 16,
+          "depth": 2,
+          "nodes": 145,
+          "elapsedMs": 88,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 28,
+          "depth": 2,
+          "nodes": 106,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 42,
+          "depth": 2,
+          "nodes": 77,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 10,
+          "depth": 2,
+          "nodes": 76,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 14,
+          "depth": 2,
+          "nodes": 129,
+          "elapsedMs": 92,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 25,
+          "depth": 2,
+          "nodes": 83,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 57,
+          "depth": 2,
+          "nodes": 165,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 55,
+          "depth": 2,
+          "nodes": 113,
+          "elapsedMs": 91,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 59,
+          "depth": 2,
+          "nodes": 130,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 15,
+          "depth": 2,
+          "nodes": 116,
+          "elapsedMs": 88,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 41,
+          "depth": 2,
+          "nodes": 155,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 49,
+          "depth": 2,
+          "nodes": 154,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 58,
+          "depth": 2,
+          "nodes": 160,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 40,
+          "depth": 1,
+          "nodes": 174,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 22,
+          "depth": 2,
+          "nodes": 152,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 7,
+          "depth": 2,
+          "nodes": 155,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 39,
+          "depth": 1,
+          "nodes": 102,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 17,
+          "depth": 1,
+          "nodes": 65,
+          "elapsedMs": 61,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 31,
+          "depth": 2,
+          "nodes": 120,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 23,
+          "depth": 2,
+          "nodes": 79,
+          "elapsedMs": 90,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 51,
+          "depth": 1,
+          "nodes": 56,
+          "elapsedMs": 64,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 13,
+          "depth": 2,
+          "nodes": 140,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 5,
+          "depth": 2,
+          "nodes": 108,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 6,
+          "depth": 2,
+          "nodes": 177,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 29,
+          "depth": 2,
+          "nodes": 139,
+          "elapsedMs": 82,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 4,
+          "depth": 2,
+          "nodes": 114,
+          "elapsedMs": 82,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 21,
+          "depth": 1,
+          "nodes": 52,
+          "elapsedMs": 63,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 26,
+          "depth": 2,
+          "nodes": 130,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 19,
+          "depth": 2,
+          "nodes": 136,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 70,
+          "depth": 2,
+          "nodes": 117,
+          "elapsedMs": 89,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 37,
+          "depth": 2,
+          "nodes": 136,
+          "elapsedMs": 89,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 27,
+          "depth": 2,
+          "nodes": 145,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 18,
+          "depth": 2,
+          "nodes": 152,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 69,
+          "depth": 2,
+          "nodes": 123,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 36,
+          "depth": 1,
+          "nodes": 46,
+          "elapsedMs": 14,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 68,
+          "depth": 2,
+          "nodes": 125,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 49,
+          "depth": 2,
+          "nodes": 126,
+          "elapsedMs": 89,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 67,
+          "depth": 2,
+          "nodes": 163,
+          "elapsedMs": 90,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 33,
+          "depth": 2,
+          "nodes": 110,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 14,
+          "depth": 2,
+          "nodes": 148,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 11,
+          "depth": 2,
+          "nodes": 95,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 43,
+          "depth": 2,
+          "nodes": 128,
+          "elapsedMs": 88,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 9,
+          "depth": 2,
+          "nodes": 125,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 1,
+          "depth": 2,
+          "nodes": 134,
+          "elapsedMs": 82,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 2,
+          "depth": 3,
+          "nodes": 177,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 63,
+          "depth": 3,
+          "nodes": 219,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 0,
+          "depth": 1,
+          "nodes": 34,
+          "elapsedMs": 50,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 52,
+          "depth": 2,
+          "nodes": 171,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 61,
+          "depth": 3,
+          "nodes": 189,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 75,
+          "depth": 2,
+          "nodes": 230,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 34,
+          "depth": 3,
+          "nodes": 163,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 12,
+          "depth": 2,
+          "nodes": 243,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 44,
+          "depth": 2,
+          "nodes": 133,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 62,
+          "depth": 2,
+          "nodes": 146,
+          "elapsedMs": 86,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 53,
+          "depth": 1,
+          "nodes": 28,
+          "elapsedMs": 54,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 71,
+          "depth": 1,
+          "nodes": 38,
+          "elapsedMs": 50,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 43,
+          "depth": 2,
+          "nodes": 111,
+          "elapsedMs": 82,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 74,
+          "depth": 2,
+          "nodes": 94,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 64,
+          "depth": 2,
+          "nodes": 143,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 54,
+          "depth": 2,
+          "nodes": 131,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 65,
+          "depth": 2,
+          "nodes": 146,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 66,
+          "depth": 2,
+          "nodes": 133,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 10,
+          "depth": 3,
+          "nodes": 163,
+          "elapsedMs": 90,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 73,
+          "depth": 1,
+          "nodes": 31,
+          "elapsedMs": 57,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 28,
+          "depth": 2,
+          "nodes": 192,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 64,
+          "depth": 2,
+          "nodes": 184,
+          "elapsedMs": 88,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 35,
+          "depth": 2,
+          "nodes": 106,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 45,
+          "depth": 2,
+          "nodes": 161,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 79,
+          "depth": 2,
+          "nodes": 118,
+          "elapsedMs": 88,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 78,
+          "depth": 2,
+          "nodes": 121,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 76,
+          "depth": 2,
+          "nodes": 111,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 77,
+          "depth": 1,
+          "nodes": 20,
+          "elapsedMs": 60,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 47,
+          "depth": 3,
+          "nodes": 210,
+          "elapsedMs": 90,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 80,
+          "depth": 1,
+          "nodes": 17,
+          "elapsedMs": 62,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 32,
+          "depth": 3,
+          "nodes": 148,
+          "elapsedMs": 85,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 32,
+          "reason": "settled-position",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 32,
+          "reason": "settled-position"
+        }
+      ]
+    },
+    {
+      "pair": 0,
+      "opening": "go-v2-opening-01",
+      "currentSide": 2,
+      "startPosition": "{\"version\":2,\"originVersion\":2,\"ruleVersion\":\"go-area-positional-superko-v1\",\"size\":9,\"komi\":6.5,\"board\":[0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1,\"initial\":{\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1},\"history\":[{\"type\":\"play\",\"player\":1,\"index\":3,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":48,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":50,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":46,\"captured\":[]}],\"positions\":[\"000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"000100000000000000000000000000000000000000000000000000000000000000000000000000000\",\"000100000000000000000000000000000000000000000000200000000000000000000000000000000\",\"000100000000000000000000000000000000000000000000201000000000000000000000000000000\",\"000100000000000000000000000000000000000000000020201000000000000000000000000000000\"],\"phase\":\"playing\",\"passes\":0,\"captures\":{\"1\":0,\"2\":0},\"lastMove\":46,\"winner\":null,\"reason\":null,\"result\":null,\"dead\":[],\"proposal\":null,\"forfeitedBy\":null,\"legacyResult\":false}",
+      "plies": 85,
+      "phase": "scoring",
+      "outcome": "win",
+      "reason": "independently-settled-area",
+      "provisionalArea": {
+        "black": 40,
+        "white": 47.5
+      },
+      "unknownGroups": 0,
+      "unsettledPoints": 0,
+      "times": {
+        "current": [
+          2,
+          18,
+          84,
+          85,
+          80,
+          80,
+          84,
+          80,
+          87,
+          52,
+          88,
+          50,
+          53,
+          45,
+          86,
+          86,
+          80,
+          89,
+          80,
+          80,
+          80,
+          83,
+          87,
+          80,
+          49,
+          80,
+          83,
+          80,
+          80,
+          84,
+          80,
+          81,
+          81,
+          49,
+          89,
+          80,
+          82,
+          80,
+          90,
+          39,
+          88,
+          23
+        ],
+        "baseline": [
+          27,
+          15,
+          21,
+          80,
+          80,
+          86,
+          87,
+          88,
+          80,
+          88,
+          91,
+          80,
+          80,
+          80,
+          86,
+          36,
+          86,
+          18,
+          87,
+          84,
+          84,
+          84,
+          80,
+          84,
+          83,
+          87,
+          80,
+          48,
+          85,
+          80,
+          80,
+          23,
+          81,
+          81,
+          80,
+          80,
+          88,
+          88,
+          82,
+          34,
+          86,
+          31,
+          18
+        ]
+      },
+      "trace": [
+        {
+          "player": 1,
+          "move": 24,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 27,
+          "reason": "opening"
+        },
+        {
+          "player": 2,
+          "move": 20,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 2,
+          "reason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 56,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 15,
+          "reason": "opening"
+        },
+        {
+          "player": 2,
+          "move": 60,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 18,
+          "reason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 30,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 21,
+          "reason": "opening"
+        },
+        {
+          "player": 2,
+          "move": 16,
+          "depth": 2,
+          "nodes": 123,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 28,
+          "depth": 3,
+          "nodes": 214,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 42,
+          "depth": 2,
+          "nodes": 195,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 10,
+          "depth": 2,
+          "nodes": 155,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 21,
+          "depth": 2,
+          "nodes": 160,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 59,
+          "depth": 2,
+          "nodes": 106,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 19,
+          "depth": 2,
+          "nodes": 128,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 51,
+          "depth": 2,
+          "nodes": 142,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 29,
+          "depth": 2,
+          "nodes": 105,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 33,
+          "depth": 1,
+          "nodes": 114,
+          "elapsedMs": 88,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 31,
+          "depth": 1,
+          "nodes": 148,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 39,
+          "depth": 2,
+          "nodes": 158,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 40,
+          "depth": 1,
+          "nodes": 159,
+          "elapsedMs": 87,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 61,
+          "depth": 1,
+          "nodes": 103,
+          "elapsedMs": 88,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 69,
+          "depth": 1,
+          "nodes": 70,
+          "elapsedMs": 52,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 38,
+          "depth": 2,
+          "nodes": 144,
+          "elapsedMs": 91,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 37,
+          "depth": 2,
+          "nodes": 112,
+          "elapsedMs": 88,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 47,
+          "depth": 2,
+          "nodes": 126,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 27,
+          "depth": 1,
+          "nodes": 65,
+          "elapsedMs": 50,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 43,
+          "depth": 2,
+          "nodes": 177,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 41,
+          "depth": 1,
+          "nodes": 63,
+          "elapsedMs": 53,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 57,
+          "depth": 2,
+          "nodes": 184,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 49,
+          "depth": 1,
+          "nodes": 61,
+          "elapsedMs": 45,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 22,
+          "depth": 3,
+          "nodes": 201,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 13,
+          "depth": 2,
+          "nodes": 208,
+          "elapsedMs": 86,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 23,
+          "depth": 1,
+          "nodes": 48,
+          "elapsedMs": 36,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 55,
+          "depth": 2,
+          "nodes": 175,
+          "elapsedMs": 86,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 58,
+          "depth": 2,
+          "nodes": 194,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 70,
+          "depth": 3,
+          "nodes": 185,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 32,
+          "depth": 1,
+          "nodes": 50,
+          "elapsedMs": 18,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 68,
+          "depth": 2,
+          "nodes": 209,
+          "elapsedMs": 89,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 49,
+          "depth": 2,
+          "nodes": 94,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 11,
+          "depth": 2,
+          "nodes": 149,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 15,
+          "depth": 2,
+          "nodes": 117,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 1,
+          "depth": 2,
+          "nodes": 208,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 9,
+          "depth": 2,
+          "nodes": 162,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 18,
+          "depth": 2,
+          "nodes": 165,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 2,
+          "depth": 2,
+          "nodes": 165,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 0,
+          "depth": 2,
+          "nodes": 180,
+          "elapsedMs": 83,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 64,
+          "depth": 1,
+          "nodes": 151,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 10,
+          "depth": 2,
+          "nodes": 116,
+          "elapsedMs": 87,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 14,
+          "depth": 2,
+          "nodes": 153,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 12,
+          "depth": 3,
+          "nodes": 179,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 25,
+          "depth": 3,
+          "nodes": 180,
+          "elapsedMs": 83,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 4,
+          "depth": 1,
+          "nodes": 48,
+          "elapsedMs": 49,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 7,
+          "depth": 2,
+          "nodes": 185,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 17,
+          "depth": 2,
+          "nodes": 145,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 26,
+          "depth": 2,
+          "nodes": 174,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 53,
+          "depth": 2,
+          "nodes": 177,
+          "elapsedMs": 83,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 8,
+          "depth": 1,
+          "nodes": 35,
+          "elapsedMs": 48,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 74,
+          "depth": 2,
+          "nodes": 180,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 16,
+          "depth": 2,
+          "nodes": 142,
+          "elapsedMs": 85,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 36,
+          "depth": 2,
+          "nodes": 277,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 5,
+          "depth": 2,
+          "nodes": 233,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 35,
+          "depth": 2,
+          "nodes": 165,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 44,
+          "depth": 2,
+          "nodes": 200,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 65,
+          "depth": 2,
+          "nodes": 216,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 34,
+          "depth": 1,
+          "nodes": 25,
+          "elapsedMs": 23,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 73,
+          "depth": 2,
+          "nodes": 190,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 63,
+          "depth": 2,
+          "nodes": 176,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 54,
+          "depth": 2,
+          "nodes": 193,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 66,
+          "depth": 2,
+          "nodes": 155,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 72,
+          "depth": 1,
+          "nodes": 34,
+          "elapsedMs": 49,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 76,
+          "depth": 2,
+          "nodes": 197,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 67,
+          "depth": 2,
+          "nodes": 179,
+          "elapsedMs": 89,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 71,
+          "depth": 2,
+          "nodes": 221,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 40,
+          "depth": 2,
+          "nodes": 191,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 78,
+          "depth": 2,
+          "nodes": 283,
+          "elapsedMs": 88,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 79,
+          "depth": 2,
+          "nodes": 187,
+          "elapsedMs": 82,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 75,
+          "depth": 2,
+          "nodes": 199,
+          "elapsedMs": 88,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 77,
+          "depth": 2,
+          "nodes": 118,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 80,
+          "depth": 2,
+          "nodes": 205,
+          "elapsedMs": 82,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 62,
+          "depth": 2,
+          "nodes": 161,
+          "elapsedMs": 90,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 52,
+          "depth": 1,
+          "nodes": 14,
+          "elapsedMs": 34,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 71,
+          "depth": 1,
+          "nodes": 23,
+          "elapsedMs": 39,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 41,
+          "depth": 3,
+          "nodes": 217,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 64,
+          "depth": 3,
+          "nodes": 263,
+          "elapsedMs": 88,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 31,
+          "depth": 1,
+          "nodes": 9,
+          "elapsedMs": 31,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 23,
+          "reason": "settled-position",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 18,
+          "reason": "settled-position"
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "opening": "go-v2-opening-02",
+      "currentSide": 2,
+      "startPosition": "{\"version\":2,\"originVersion\":2,\"ruleVersion\":\"go-area-positional-superko-v1\",\"size\":9,\"komi\":6.5,\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,2,0,0,0],\"turn\":1,\"initial\":{\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1},\"history\":[{\"type\":\"play\",\"player\":1,\"index\":17,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":12,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":64,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":34,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":71,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":77,\"captured\":[]}],\"positions\":[\"000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"000000000000000001000000000000000000000000000000000000000000000000000000000000000\",\"000000000000200001000000000000000000000000000000000000000000000000000000000000000\",\"000000000000200001000000000000000000000000000000000000000000000010000000000000000\",\"000000000000200001000000000000000020000000000000000000000000000010000000000000000\",\"000000000000200001000000000000000020000000000000000000000000000010000001000000000\",\"000000000000200001000000000000000020000000000000000000000000000010000001000002000\"],\"phase\":\"playing\",\"passes\":0,\"captures\":{\"1\":0,\"2\":0},\"lastMove\":77,\"winner\":null,\"reason\":null,\"result\":null,\"dead\":[],\"proposal\":null,\"forfeitedBy\":null,\"legacyResult\":false}",
+      "plies": 91,
+      "phase": "scoring",
+      "outcome": "loss",
+      "reason": "independently-settled-area",
+      "provisionalArea": {
+        "black": 57,
+        "white": 30.5
+      },
+      "unknownGroups": 0,
+      "unsettledPoints": 0,
+      "times": {
+        "current": [
+          17,
+          81,
+          82,
+          86,
+          80,
+          84,
+          86,
+          84,
+          80,
+          80,
+          80,
+          82,
+          80,
+          81,
+          39,
+          80,
+          80,
+          88,
+          91,
+          82,
+          36,
+          84,
+          80,
+          88,
+          81,
+          82,
+          80,
+          81,
+          81,
+          80,
+          80,
+          81,
+          81,
+          80,
+          90,
+          80,
+          83,
+          80,
+          80,
+          83,
+          80,
+          86,
+          81,
+          24,
+          28
+        ],
+        "baseline": [
+          16,
+          23,
+          80,
+          80,
+          87,
+          83,
+          80,
+          82,
+          82,
+          86,
+          47,
+          80,
+          85,
+          92,
+          80,
+          85,
+          88,
+          80,
+          81,
+          81,
+          81,
+          86,
+          80,
+          84,
+          81,
+          80,
+          80,
+          81,
+          80,
+          80,
+          80,
+          44,
+          55,
+          56,
+          80,
+          84,
+          39,
+          80,
+          80,
+          30,
+          80,
+          15,
+          81,
+          88,
+          34,
+          31
+        ]
+      },
+      "trace": [
+        {
+          "player": 1,
+          "move": 60,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 16,
+          "reason": "opening"
+        },
+        {
+          "player": 2,
+          "move": 20,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 17,
+          "reason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 24,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 23,
+          "reason": "opening"
+        },
+        {
+          "player": 2,
+          "move": 56,
+          "depth": 2,
+          "nodes": 263,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 39,
+          "depth": 3,
+          "nodes": 364,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 41,
+          "depth": 2,
+          "nodes": 230,
+          "elapsedMs": 82,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 10,
+          "depth": 3,
+          "nodes": 163,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 52,
+          "depth": 3,
+          "nodes": 313,
+          "elapsedMs": 86,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 22,
+          "depth": 2,
+          "nodes": 223,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 19,
+          "depth": 3,
+          "nodes": 241,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 58,
+          "depth": 3,
+          "nodes": 310,
+          "elapsedMs": 83,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 25,
+          "depth": 2,
+          "nodes": 204,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 42,
+          "depth": 2,
+          "nodes": 192,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 55,
+          "depth": 2,
+          "nodes": 131,
+          "elapsedMs": 86,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 32,
+          "depth": 2,
+          "nodes": 148,
+          "elapsedMs": 82,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 16,
+          "depth": 2,
+          "nodes": 129,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 50,
+          "depth": 2,
+          "nodes": 126,
+          "elapsedMs": 82,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 40,
+          "depth": 2,
+          "nodes": 160,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 49,
+          "depth": 2,
+          "nodes": 139,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 33,
+          "depth": 2,
+          "nodes": 143,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 31,
+          "depth": 1,
+          "nodes": 57,
+          "elapsedMs": 47,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 65,
+          "depth": 2,
+          "nodes": 260,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 29,
+          "depth": 2,
+          "nodes": 138,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 28,
+          "depth": 2,
+          "nodes": 167,
+          "elapsedMs": 82,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 38,
+          "depth": 3,
+          "nodes": 175,
+          "elapsedMs": 85,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 63,
+          "depth": 2,
+          "nodes": 126,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 73,
+          "depth": 2,
+          "nodes": 107,
+          "elapsedMs": 92,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 74,
+          "depth": 2,
+          "nodes": 118,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 47,
+          "depth": 2,
+          "nodes": 146,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 72,
+          "depth": 1,
+          "nodes": 61,
+          "elapsedMs": 39,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 13,
+          "depth": 2,
+          "nodes": 136,
+          "elapsedMs": 85,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 26,
+          "depth": 2,
+          "nodes": 189,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 21,
+          "depth": 2,
+          "nodes": 156,
+          "elapsedMs": 88,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 11,
+          "depth": 2,
+          "nodes": 141,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 46,
+          "depth": 2,
+          "nodes": 228,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 8,
+          "depth": 2,
+          "nodes": 191,
+          "elapsedMs": 88,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 61,
+          "depth": 2,
+          "nodes": 176,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 7,
+          "depth": 2,
+          "nodes": 115,
+          "elapsedMs": 91,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 57,
+          "depth": 2,
+          "nodes": 98,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 1,
+          "depth": 2,
+          "nodes": 157,
+          "elapsedMs": 82,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 40,
+          "depth": 1,
+          "nodes": 99,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 9,
+          "depth": 1,
+          "nodes": 48,
+          "elapsedMs": 36,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 15,
+          "depth": 3,
+          "nodes": 197,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 64,
+          "depth": 2,
+          "nodes": 215,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 43,
+          "depth": 2,
+          "nodes": 117,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 5,
+          "depth": 2,
+          "nodes": 231,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 66,
+          "depth": 2,
+          "nodes": 226,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 14,
+          "depth": 2,
+          "nodes": 277,
+          "elapsedMs": 88,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 23,
+          "depth": 2,
+          "nodes": 193,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 6,
+          "depth": 2,
+          "nodes": 251,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 4,
+          "depth": 3,
+          "nodes": 210,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 69,
+          "depth": 2,
+          "nodes": 197,
+          "elapsedMs": 82,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 75,
+          "depth": 2,
+          "nodes": 203,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 10,
+          "depth": 2,
+          "nodes": 218,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 3,
+          "depth": 2,
+          "nodes": 218,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 79,
+          "depth": 2,
+          "nodes": 178,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 68,
+          "depth": 2,
+          "nodes": 192,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 53,
+          "depth": 2,
+          "nodes": 270,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 70,
+          "depth": 2,
+          "nodes": 193,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 27,
+          "depth": 2,
+          "nodes": 172,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 78,
+          "depth": 2,
+          "nodes": 284,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 44,
+          "depth": 2,
+          "nodes": 196,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 69,
+          "depth": 1,
+          "nodes": 15,
+          "elapsedMs": 44,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 36,
+          "depth": 2,
+          "nodes": 184,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 76,
+          "depth": 1,
+          "nodes": 12,
+          "elapsedMs": 55,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 35,
+          "depth": 2,
+          "nodes": 164,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 80,
+          "depth": 1,
+          "nodes": 11,
+          "elapsedMs": 56,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 45,
+          "depth": 2,
+          "nodes": 182,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 51,
+          "depth": 3,
+          "nodes": 270,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 54,
+          "depth": 3,
+          "nodes": 170,
+          "elapsedMs": 90,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 62,
+          "depth": 3,
+          "nodes": 199,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 37,
+          "depth": 3,
+          "nodes": 192,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 17,
+          "depth": 1,
+          "nodes": 19,
+          "elapsedMs": 39,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 34,
+          "depth": 2,
+          "nodes": 138,
+          "elapsedMs": 83,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 16,
+          "depth": 2,
+          "nodes": 260,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 6,
+          "depth": 2,
+          "nodes": 180,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 5,
+          "depth": 2,
+          "nodes": 156,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 35,
+          "depth": 2,
+          "nodes": 118,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 7,
+          "depth": 1,
+          "nodes": 11,
+          "elapsedMs": 30,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 53,
+          "depth": 2,
+          "nodes": 154,
+          "elapsedMs": 83,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 44,
+          "depth": 2,
+          "nodes": 193,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 2,
+          "depth": 2,
+          "nodes": 230,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 52,
+          "depth": 1,
+          "nodes": 7,
+          "elapsedMs": 15,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 73,
+          "depth": 2,
+          "nodes": 160,
+          "elapsedMs": 86,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 67,
+          "depth": 2,
+          "nodes": 200,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 33,
+          "depth": 2,
+          "nodes": 159,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 25,
+          "depth": 2,
+          "nodes": 218,
+          "elapsedMs": 88,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 24,
+          "reason": "settled-position",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 26,
+          "depth": 1,
+          "nodes": 6,
+          "elapsedMs": 34,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 28,
+          "reason": "settled-position",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 31,
+          "reason": "settled-position"
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "opening": "go-v2-opening-02",
+      "currentSide": 1,
+      "startPosition": "{\"version\":2,\"originVersion\":2,\"ruleVersion\":\"go-area-positional-superko-v1\",\"size\":9,\"komi\":6.5,\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,2,0,0,0],\"turn\":1,\"initial\":{\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1},\"history\":[{\"type\":\"play\",\"player\":1,\"index\":17,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":12,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":64,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":34,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":71,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":77,\"captured\":[]}],\"positions\":[\"000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"000000000000000001000000000000000000000000000000000000000000000000000000000000000\",\"000000000000200001000000000000000000000000000000000000000000000000000000000000000\",\"000000000000200001000000000000000000000000000000000000000000000010000000000000000\",\"000000000000200001000000000000000020000000000000000000000000000010000000000000000\",\"000000000000200001000000000000000020000000000000000000000000000010000001000000000\",\"000000000000200001000000000000000020000000000000000000000000000010000001000002000\"],\"phase\":\"playing\",\"passes\":0,\"captures\":{\"1\":0,\"2\":0},\"lastMove\":77,\"winner\":null,\"reason\":null,\"result\":null,\"dead\":[],\"proposal\":null,\"forfeitedBy\":null,\"legacyResult\":false}",
+      "plies": 88,
+      "phase": "scoring",
+      "outcome": "win",
+      "reason": "independently-settled-area",
+      "provisionalArea": {
+        "black": 46,
+        "white": 41.5
+      },
+      "unknownGroups": 0,
+      "unsettledPoints": 0,
+      "times": {
+        "current": [
+          19,
+          31,
+          90,
+          80,
+          80,
+          80,
+          80,
+          83,
+          80,
+          84,
+          87,
+          89,
+          80,
+          50,
+          24,
+          80,
+          80,
+          80,
+          45,
+          84,
+          82,
+          89,
+          80,
+          82,
+          92,
+          86,
+          85,
+          85,
+          85,
+          80,
+          57,
+          39,
+          80,
+          91,
+          80,
+          32,
+          81,
+          48,
+          80,
+          80,
+          80,
+          89,
+          80,
+          24
+        ],
+        "baseline": [
+          16,
+          86,
+          80,
+          83,
+          82,
+          80,
+          80,
+          90,
+          80,
+          88,
+          82,
+          83,
+          81,
+          80,
+          80,
+          50,
+          80,
+          87,
+          89,
+          80,
+          80,
+          42,
+          87,
+          85,
+          80,
+          80,
+          80,
+          83,
+          80,
+          85,
+          80,
+          80,
+          85,
+          80,
+          80,
+          80,
+          87,
+          80,
+          80,
+          82,
+          86,
+          56,
+          83,
+          29
+        ]
+      },
+      "trace": [
+        {
+          "player": 1,
+          "move": 60,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 19,
+          "reason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 20,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 16,
+          "reason": "opening"
+        },
+        {
+          "player": 1,
+          "move": 24,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 31,
+          "reason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 56,
+          "depth": 2,
+          "nodes": 228,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 39,
+          "depth": 3,
+          "nodes": 274,
+          "elapsedMs": 90,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 41,
+          "depth": 2,
+          "nodes": 293,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 10,
+          "depth": 3,
+          "nodes": 336,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 52,
+          "depth": 3,
+          "nodes": 231,
+          "elapsedMs": 83,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 14,
+          "depth": 2,
+          "nodes": 259,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 38,
+          "depth": 3,
+          "nodes": 241,
+          "elapsedMs": 82,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 51,
+          "depth": 2,
+          "nodes": 193,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 30,
+          "depth": 2,
+          "nodes": 182,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 40,
+          "depth": 2,
+          "nodes": 225,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 49,
+          "depth": 2,
+          "nodes": 160,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 31,
+          "depth": 2,
+          "nodes": 196,
+          "elapsedMs": 83,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 22,
+          "depth": 2,
+          "nodes": 309,
+          "elapsedMs": 90,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 48,
+          "depth": 2,
+          "nodes": 152,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 47,
+          "depth": 2,
+          "nodes": 337,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 57,
+          "depth": 2,
+          "nodes": 231,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 58,
+          "depth": 2,
+          "nodes": 202,
+          "elapsedMs": 88,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 66,
+          "depth": 2,
+          "nodes": 254,
+          "elapsedMs": 87,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 33,
+          "depth": 2,
+          "nodes": 178,
+          "elapsedMs": 82,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 67,
+          "depth": 2,
+          "nodes": 203,
+          "elapsedMs": 89,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 11,
+          "depth": 2,
+          "nodes": 301,
+          "elapsedMs": 83,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 50,
+          "depth": 2,
+          "nodes": 148,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 25,
+          "depth": 3,
+          "nodes": 211,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 59,
+          "depth": 1,
+          "nodes": 62,
+          "elapsedMs": 50,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 15,
+          "depth": 2,
+          "nodes": 243,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 23,
+          "depth": 1,
+          "nodes": 60,
+          "elapsedMs": 24,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 13,
+          "depth": 2,
+          "nodes": 242,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 32,
+          "depth": 2,
+          "nodes": 179,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 42,
+          "depth": 1,
+          "nodes": 45,
+          "elapsedMs": 50,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 16,
+          "depth": 2,
+          "nodes": 160,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 6,
+          "depth": 2,
+          "nodes": 212,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 5,
+          "depth": 2,
+          "nodes": 130,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 29,
+          "depth": 3,
+          "nodes": 167,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 7,
+          "depth": 1,
+          "nodes": 53,
+          "elapsedMs": 45,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 70,
+          "depth": 3,
+          "nodes": 204,
+          "elapsedMs": 89,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 19,
+          "depth": 3,
+          "nodes": 174,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 43,
+          "depth": 2,
+          "nodes": 129,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 55,
+          "depth": 2,
+          "nodes": 137,
+          "elapsedMs": 82,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 62,
+          "depth": 2,
+          "nodes": 207,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 61,
+          "depth": 2,
+          "nodes": 201,
+          "elapsedMs": 89,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 53,
+          "depth": 1,
+          "nodes": 35,
+          "elapsedMs": 42,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 69,
+          "depth": 2,
+          "nodes": 188,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 80,
+          "depth": 2,
+          "nodes": 112,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 46,
+          "depth": 2,
+          "nodes": 196,
+          "elapsedMs": 82,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 65,
+          "depth": 2,
+          "nodes": 113,
+          "elapsedMs": 85,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 26,
+          "depth": 3,
+          "nodes": 267,
+          "elapsedMs": 92,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 28,
+          "depth": 2,
+          "nodes": 165,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 35,
+          "depth": 3,
+          "nodes": 199,
+          "elapsedMs": 86,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 1,
+          "depth": 2,
+          "nodes": 236,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 44,
+          "depth": 2,
+          "nodes": 222,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 9,
+          "depth": 2,
+          "nodes": 150,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 71,
+          "depth": 2,
+          "nodes": 137,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 62,
+          "depth": 2,
+          "nodes": 110,
+          "elapsedMs": 83,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 53,
+          "depth": 2,
+          "nodes": 98,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 18,
+          "depth": 2,
+          "nodes": 89,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 71,
+          "depth": 2,
+          "nodes": 107,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 43,
+          "depth": 3,
+          "nodes": 177,
+          "elapsedMs": 85,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 62,
+          "depth": 1,
+          "nodes": 44,
+          "elapsedMs": 57,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 34,
+          "depth": 3,
+          "nodes": 172,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 79,
+          "depth": 1,
+          "nodes": 41,
+          "elapsedMs": 39,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 10,
+          "depth": 2,
+          "nodes": 147,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 78,
+          "depth": 2,
+          "nodes": 193,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 25,
+          "depth": 2,
+          "nodes": 190,
+          "elapsedMs": 85,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 33,
+          "depth": 2,
+          "nodes": 178,
+          "elapsedMs": 91,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 36,
+          "depth": 1,
+          "nodes": 157,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 52,
+          "depth": 2,
+          "nodes": 131,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 4,
+          "depth": 2,
+          "nodes": 99,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 42,
+          "depth": 1,
+          "nodes": 35,
+          "elapsedMs": 32,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 34,
+          "depth": 2,
+          "nodes": 99,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 25,
+          "depth": 2,
+          "nodes": 103,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 63,
+          "depth": 2,
+          "nodes": 98,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 43,
+          "depth": 1,
+          "nodes": 31,
+          "elapsedMs": 48,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 45,
+          "depth": 2,
+          "nodes": 117,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 6,
+          "depth": 2,
+          "nodes": 147,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 54,
+          "depth": 2,
+          "nodes": 154,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 73,
+          "depth": 2,
+          "nodes": 150,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 37,
+          "depth": 2,
+          "nodes": 178,
+          "elapsedMs": 82,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 68,
+          "depth": 2,
+          "nodes": 143,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 74,
+          "depth": 2,
+          "nodes": 139,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 76,
+          "depth": 2,
+          "nodes": 109,
+          "elapsedMs": 89,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 72,
+          "depth": 1,
+          "nodes": 17,
+          "elapsedMs": 56,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 49,
+          "depth": 2,
+          "nodes": 133,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 75,
+          "depth": 2,
+          "nodes": 174,
+          "elapsedMs": 83,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 24,
+          "reason": "settled-position",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 29,
+          "reason": "settled-position"
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "opening": "go-v2-opening-03",
+      "currentSide": 1,
+      "startPosition": "{\"version\":2,\"originVersion\":2,\"ruleVersion\":\"go-area-positional-superko-v1\",\"size\":9,\"komi\":6.5,\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,2,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0],\"turn\":1,\"initial\":{\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1},\"history\":[{\"type\":\"play\",\"player\":1,\"index\":31,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":42,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":26,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":78,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":53,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":65,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":13,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":58,\"captured\":[]}],\"positions\":[\"000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"000000000000000000000000000000010000000000000000000000000000000000000000000000000\",\"000000000000000000000000000000010000000000200000000000000000000000000000000000000\",\"000000000000000000000000001000010000000000200000000000000000000000000000000000000\",\"000000000000000000000000001000010000000000200000000000000000000000000000000000200\",\"000000000000000000000000001000010000000000200000000001000000000000000000000000200\",\"000000000000000000000000001000010000000000200000000001000000000002000000000000200\",\"000000000000010000000000001000010000000000200000000001000000000002000000000000200\",\"000000000000010000000000001000010000000000200000000001000020000002000000000000200\"],\"phase\":\"playing\",\"passes\":0,\"captures\":{\"1\":0,\"2\":0},\"lastMove\":58,\"winner\":null,\"reason\":null,\"result\":null,\"dead\":[],\"proposal\":null,\"forfeitedBy\":null,\"legacyResult\":false}",
+      "plies": 80,
+      "phase": "scoring",
+      "outcome": "loss",
+      "reason": "independently-settled-area",
+      "provisionalArea": {
+        "black": 40,
+        "white": 47.5
+      },
+      "unknownGroups": 0,
+      "unsettledPoints": 0,
+      "times": {
+        "current": [
+          30,
+          80,
+          89,
+          80,
+          80,
+          80,
+          80,
+          54,
+          80,
+          80,
+          86,
+          80,
+          80,
+          80,
+          81,
+          80,
+          80,
+          80,
+          85,
+          80,
+          48,
+          49,
+          80,
+          32,
+          85,
+          85,
+          91,
+          80,
+          80,
+          80,
+          84,
+          89,
+          80,
+          80,
+          89,
+          80,
+          85,
+          85,
+          80,
+          15
+        ],
+        "baseline": [
+          84,
+          86,
+          82,
+          80,
+          80,
+          80,
+          80,
+          81,
+          86,
+          84,
+          81,
+          89,
+          53,
+          86,
+          48,
+          80,
+          80,
+          83,
+          81,
+          80,
+          81,
+          81,
+          89,
+          80,
+          80,
+          87,
+          80,
+          81,
+          84,
+          87,
+          82,
+          80,
+          80,
+          81,
+          88,
+          48,
+          84,
+          81,
+          81,
+          17
+        ]
+      },
+      "trace": [
+        {
+          "player": 1,
+          "move": 20,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 30,
+          "reason": "opening",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 47,
+          "depth": 3,
+          "nodes": 307,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 39,
+          "depth": 3,
+          "nodes": 331,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 21,
+          "depth": 2,
+          "nodes": 145,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 55,
+          "depth": 3,
+          "nodes": 226,
+          "elapsedMs": 89,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 15,
+          "depth": 2,
+          "nodes": 244,
+          "elapsedMs": 82,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 48,
+          "depth": 2,
+          "nodes": 133,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 60,
+          "depth": 2,
+          "nodes": 261,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 57,
+          "depth": 2,
+          "nodes": 168,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 38,
+          "depth": 1,
+          "nodes": 240,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 12,
+          "depth": 2,
+          "nodes": 210,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 23,
+          "depth": 2,
+          "nodes": 241,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 22,
+          "depth": 3,
+          "nodes": 197,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 29,
+          "depth": 3,
+          "nodes": 187,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 30,
+          "depth": 1,
+          "nodes": 70,
+          "elapsedMs": 54,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 50,
+          "depth": 2,
+          "nodes": 183,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 11,
+          "depth": 2,
+          "nodes": 141,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 33,
+          "depth": 2,
+          "nodes": 224,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 68,
+          "depth": 2,
+          "nodes": 91,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 56,
+          "depth": 2,
+          "nodes": 158,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 70,
+          "depth": 2,
+          "nodes": 143,
+          "elapsedMs": 86,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 64,
+          "depth": 2,
+          "nodes": 191,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 14,
+          "depth": 2,
+          "nodes": 181,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 46,
+          "depth": 2,
+          "nodes": 182,
+          "elapsedMs": 89,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 32,
+          "depth": 1,
+          "nodes": 81,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 24,
+          "depth": 1,
+          "nodes": 49,
+          "elapsedMs": 53,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 54,
+          "depth": 2,
+          "nodes": 150,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 45,
+          "depth": 2,
+          "nodes": 164,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 49,
+          "depth": 2,
+          "nodes": 153,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 63,
+          "depth": 1,
+          "nodes": 47,
+          "elapsedMs": 48,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 41,
+          "depth": 2,
+          "nodes": 145,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 10,
+          "depth": 1,
+          "nodes": 214,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 59,
+          "depth": 2,
+          "nodes": 113,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 67,
+          "depth": 2,
+          "nodes": 174,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 51,
+          "depth": 2,
+          "nodes": 121,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 61,
+          "depth": 2,
+          "nodes": 89,
+          "elapsedMs": 83,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 66,
+          "depth": 2,
+          "nodes": 96,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 76,
+          "depth": 2,
+          "nodes": 111,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 75,
+          "depth": 2,
+          "nodes": 192,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 52,
+          "depth": 2,
+          "nodes": 212,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 50,
+          "depth": 1,
+          "nodes": 47,
+          "elapsedMs": 48,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 69,
+          "depth": 1,
+          "nodes": 183,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 77,
+          "depth": 1,
+          "nodes": 47,
+          "elapsedMs": 49,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 62,
+          "depth": 2,
+          "nodes": 149,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 44,
+          "depth": 2,
+          "nodes": 125,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 43,
+          "depth": 2,
+          "nodes": 145,
+          "elapsedMs": 89,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 35,
+          "depth": 1,
+          "nodes": 43,
+          "elapsedMs": 32,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 25,
+          "depth": 2,
+          "nodes": 146,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 17,
+          "depth": 1,
+          "nodes": 144,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 16,
+          "depth": 2,
+          "nodes": 78,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 28,
+          "depth": 1,
+          "nodes": 128,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 34,
+          "depth": 2,
+          "nodes": 135,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 7,
+          "depth": 2,
+          "nodes": 208,
+          "elapsedMs": 91,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 8,
+          "depth": 2,
+          "nodes": 102,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 17,
+          "depth": 2,
+          "nodes": 213,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 6,
+          "depth": 2,
+          "nodes": 219,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 9,
+          "depth": 2,
+          "nodes": 262,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 71,
+          "depth": 1,
+          "nodes": 120,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 1,
+          "depth": 2,
+          "nodes": 144,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 18,
+          "depth": 2,
+          "nodes": 76,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 19,
+          "depth": 2,
+          "nodes": 84,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 79,
+          "depth": 2,
+          "nodes": 82,
+          "elapsedMs": 82,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 27,
+          "depth": 1,
+          "nodes": 125,
+          "elapsedMs": 89,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 55,
+          "depth": 2,
+          "nodes": 149,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 10,
+          "depth": 2,
+          "nodes": 142,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 3,
+          "depth": 2,
+          "nodes": 134,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 4,
+          "depth": 2,
+          "nodes": 188,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 44,
+          "depth": 2,
+          "nodes": 177,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 2,
+          "depth": 2,
+          "nodes": 178,
+          "elapsedMs": 89,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 26,
+          "depth": 2,
+          "nodes": 234,
+          "elapsedMs": 88,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 67,
+          "depth": 2,
+          "nodes": 141,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 8,
+          "depth": 1,
+          "nodes": 14,
+          "elapsedMs": 48,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 36,
+          "depth": 2,
+          "nodes": 132,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 73,
+          "depth": 3,
+          "nodes": 159,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 74,
+          "depth": 3,
+          "nodes": 151,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 7,
+          "depth": 2,
+          "nodes": 123,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 5,
+          "depth": 3,
+          "nodes": 159,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 37,
+          "depth": 3,
+          "nodes": 347,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 15,
+          "reason": "settled-position",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 17,
+          "reason": "settled-position"
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "opening": "go-v2-opening-03",
+      "currentSide": 2,
+      "startPosition": "{\"version\":2,\"originVersion\":2,\"ruleVersion\":\"go-area-positional-superko-v1\",\"size\":9,\"komi\":6.5,\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,2,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0],\"turn\":1,\"initial\":{\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1},\"history\":[{\"type\":\"play\",\"player\":1,\"index\":31,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":42,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":26,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":78,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":53,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":65,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":13,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":58,\"captured\":[]}],\"positions\":[\"000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"000000000000000000000000000000010000000000000000000000000000000000000000000000000\",\"000000000000000000000000000000010000000000200000000000000000000000000000000000000\",\"000000000000000000000000001000010000000000200000000000000000000000000000000000000\",\"000000000000000000000000001000010000000000200000000000000000000000000000000000200\",\"000000000000000000000000001000010000000000200000000001000000000000000000000000200\",\"000000000000000000000000001000010000000000200000000001000000000002000000000000200\",\"000000000000010000000000001000010000000000200000000001000000000002000000000000200\",\"000000000000010000000000001000010000000000200000000001000020000002000000000000200\"],\"phase\":\"playing\",\"passes\":0,\"captures\":{\"1\":0,\"2\":0},\"lastMove\":58,\"winner\":null,\"reason\":null,\"result\":null,\"dead\":[],\"proposal\":null,\"forfeitedBy\":null,\"legacyResult\":false}",
+      "plies": 72,
+      "phase": "scoring",
+      "outcome": "win",
+      "reason": "independently-settled-area",
+      "provisionalArea": {
+        "black": 39,
+        "white": 48.5
+      },
+      "unknownGroups": 0,
+      "unsettledPoints": 0,
+      "times": {
+        "current": [
+          84,
+          81,
+          86,
+          91,
+          80,
+          91,
+          87,
+          56,
+          88,
+          80,
+          80,
+          27,
+          80,
+          90,
+          80,
+          80,
+          80,
+          90,
+          80,
+          80,
+          80,
+          82,
+          82,
+          80,
+          85,
+          80,
+          90,
+          80,
+          84,
+          80,
+          81,
+          80,
+          91,
+          80,
+          85,
+          19
+        ],
+        "baseline": [
+          17,
+          81,
+          80,
+          80,
+          80,
+          80,
+          89,
+          87,
+          86,
+          80,
+          88,
+          87,
+          86,
+          80,
+          80,
+          61,
+          80,
+          80,
+          86,
+          80,
+          89,
+          80,
+          80,
+          83,
+          80,
+          80,
+          80,
+          64,
+          80,
+          33,
+          80,
+          42,
+          80,
+          80,
+          81,
+          5
+        ]
+      },
+      "trace": [
+        {
+          "player": 1,
+          "move": 20,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 17,
+          "reason": "opening"
+        },
+        {
+          "player": 2,
+          "move": 21,
+          "depth": 2,
+          "nodes": 188,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 47,
+          "depth": 3,
+          "nodes": 255,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 15,
+          "depth": 3,
+          "nodes": 240,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 68,
+          "depth": 2,
+          "nodes": 223,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 10,
+          "depth": 2,
+          "nodes": 191,
+          "elapsedMs": 86,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 56,
+          "depth": 2,
+          "nodes": 153,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 19,
+          "depth": 2,
+          "nodes": 173,
+          "elapsedMs": 91,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 50,
+          "depth": 2,
+          "nodes": 145,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 29,
+          "depth": 2,
+          "nodes": 131,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 11,
+          "depth": 2,
+          "nodes": 184,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 12,
+          "depth": 3,
+          "nodes": 218,
+          "elapsedMs": 91,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 2,
+          "depth": 2,
+          "nodes": 139,
+          "elapsedMs": 89,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 1,
+          "depth": 2,
+          "nodes": 196,
+          "elapsedMs": 87,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 38,
+          "depth": 2,
+          "nodes": 127,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 3,
+          "depth": 1,
+          "nodes": 72,
+          "elapsedMs": 56,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 24,
+          "depth": 2,
+          "nodes": 165,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 69,
+          "depth": 2,
+          "nodes": 110,
+          "elapsedMs": 88,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 60,
+          "depth": 2,
+          "nodes": 109,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 14,
+          "depth": 2,
+          "nodes": 154,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 30,
+          "depth": 2,
+          "nodes": 98,
+          "elapsedMs": 88,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 22,
+          "depth": 2,
+          "nodes": 113,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 33,
+          "depth": 2,
+          "nodes": 100,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 4,
+          "depth": 1,
+          "nodes": 64,
+          "elapsedMs": 27,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 41,
+          "depth": 2,
+          "nodes": 171,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 28,
+          "depth": 2,
+          "nodes": 105,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 57,
+          "depth": 2,
+          "nodes": 118,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 11,
+          "depth": 2,
+          "nodes": 129,
+          "elapsedMs": 90,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 43,
+          "depth": 2,
+          "nodes": 76,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 67,
+          "depth": 2,
+          "nodes": 113,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 51,
+          "depth": 1,
+          "nodes": 47,
+          "elapsedMs": 61,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 36,
+          "depth": 2,
+          "nodes": 113,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 59,
+          "depth": 2,
+          "nodes": 119,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 66,
+          "depth": 2,
+          "nodes": 175,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 49,
+          "depth": 2,
+          "nodes": 139,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 61,
+          "depth": 2,
+          "nodes": 121,
+          "elapsedMs": 90,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 25,
+          "depth": 2,
+          "nodes": 137,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 16,
+          "depth": 2,
+          "nodes": 126,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 37,
+          "depth": 2,
+          "nodes": 119,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 55,
+          "depth": 2,
+          "nodes": 147,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 39,
+          "depth": 2,
+          "nodes": 111,
+          "elapsedMs": 89,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 62,
+          "depth": 2,
+          "nodes": 172,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 52,
+          "depth": 2,
+          "nodes": 100,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 70,
+          "depth": 3,
+          "nodes": 213,
+          "elapsedMs": 82,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 64,
+          "depth": 2,
+          "nodes": 133,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 63,
+          "depth": 2,
+          "nodes": 165,
+          "elapsedMs": 82,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 73,
+          "depth": 2,
+          "nodes": 99,
+          "elapsedMs": 83,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 54,
+          "depth": 2,
+          "nodes": 131,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 77,
+          "depth": 3,
+          "nodes": 172,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 17,
+          "depth": 2,
+          "nodes": 117,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 76,
+          "depth": 2,
+          "nodes": 86,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 27,
+          "depth": 2,
+          "nodes": 158,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 75,
+          "depth": 3,
+          "nodes": 201,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 9,
+          "depth": 2,
+          "nodes": 137,
+          "elapsedMs": 90,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 74,
+          "depth": 1,
+          "nodes": 25,
+          "elapsedMs": 64,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 66,
+          "depth": 2,
+          "nodes": 142,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 67,
+          "depth": 2,
+          "nodes": 167,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 7,
+          "depth": 3,
+          "nodes": 229,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 65,
+          "depth": 1,
+          "nodes": 20,
+          "elapsedMs": 33,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 35,
+          "depth": 2,
+          "nodes": 128,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 34,
+          "depth": 2,
+          "nodes": 137,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 45,
+          "depth": 2,
+          "nodes": 127,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 44,
+          "depth": 1,
+          "nodes": 16,
+          "elapsedMs": 42,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 46,
+          "depth": 2,
+          "nodes": 149,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 71,
+          "depth": 2,
+          "nodes": 111,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 80,
+          "depth": 2,
+          "nodes": 167,
+          "elapsedMs": 91,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 48,
+          "depth": 2,
+          "nodes": 145,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 23,
+          "depth": 3,
+          "nodes": 157,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 32,
+          "depth": 3,
+          "nodes": 191,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 72,
+          "depth": 2,
+          "nodes": 118,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 5,
+          "reason": "settled-position"
+        },
+        {
+          "player": 2,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 19,
+          "reason": "settled-position",
+          "localProofs": []
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "opening": "go-v2-opening-04",
+      "currentSide": 2,
+      "startPosition": "{\"version\":2,\"originVersion\":2,\"ruleVersion\":\"go-area-positional-superko-v1\",\"size\":9,\"komi\":6.5,\"board\":[0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,2,0,0,0,0,1,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0],\"turn\":1,\"initial\":{\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1},\"history\":[{\"type\":\"play\",\"player\":1,\"index\":45,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":6,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":41,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":65,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":34,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":54,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":36,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":21,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":59,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":71,\"captured\":[]}],\"positions\":[\"000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"000000000000000000000000000000000000000000000100000000000000000000000000000000000\",\"000000200000000000000000000000000000000000000100000000000000000000000000000000000\",\"000000200000000000000000000000000000000001000100000000000000000000000000000000000\",\"000000200000000000000000000000000000000001000100000000000000000002000000000000000\",\"000000200000000000000000000000000010000001000100000000000000000002000000000000000\",\"000000200000000000000000000000000010000001000100000000200000000002000000000000000\",\"000000200000000000000000000000000010100001000100000000200000000002000000000000000\",\"000000200000000000000200000000000010100001000100000000200000000002000000000000000\",\"000000200000000000000200000000000010100001000100000000200001000002000000000000000\",\"000000200000000000000200000000000010100001000100000000200001000002000002000000000\"],\"phase\":\"playing\",\"passes\":0,\"captures\":{\"1\":0,\"2\":0},\"lastMove\":71,\"winner\":null,\"reason\":null,\"result\":null,\"dead\":[],\"proposal\":null,\"forfeitedBy\":null,\"legacyResult\":false}",
+      "plies": 82,
+      "phase": "scoring",
+      "outcome": "win",
+      "reason": "independently-settled-area",
+      "provisionalArea": {
+        "black": 42,
+        "white": 45.5
+      },
+      "unknownGroups": 0,
+      "unsettledPoints": 0,
+      "times": {
+        "current": [
+          83,
+          86,
+          80,
+          80,
+          80,
+          80,
+          83,
+          40,
+          80,
+          82,
+          87,
+          80,
+          32,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          85,
+          80,
+          80,
+          82,
+          81,
+          47,
+          80,
+          83,
+          80,
+          80,
+          85,
+          37,
+          88,
+          85,
+          84,
+          80,
+          88,
+          86,
+          80,
+          80,
+          31
+        ],
+        "baseline": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          87,
+          80,
+          90,
+          80,
+          82,
+          80,
+          86,
+          80,
+          80,
+          80,
+          84,
+          80,
+          88,
+          80,
+          45,
+          87,
+          87,
+          80,
+          87,
+          80,
+          87,
+          45,
+          80,
+          83,
+          80,
+          47,
+          65,
+          80,
+          61,
+          31
+        ]
+      },
+      "trace": [
+        {
+          "player": 1,
+          "move": 29,
+          "depth": 2,
+          "nodes": 182,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 51,
+          "depth": 2,
+          "nodes": 190,
+          "elapsedMs": 83,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 14,
+          "depth": 3,
+          "nodes": 177,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 24,
+          "depth": 3,
+          "nodes": 244,
+          "elapsedMs": 86,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 20,
+          "depth": 2,
+          "nodes": 158,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 10,
+          "depth": 2,
+          "nodes": 171,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 48,
+          "depth": 2,
+          "nodes": 142,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 60,
+          "depth": 2,
+          "nodes": 146,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 56,
+          "depth": 2,
+          "nodes": 137,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 25,
+          "depth": 2,
+          "nodes": 153,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 22,
+          "depth": 2,
+          "nodes": 202,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 67,
+          "depth": 2,
+          "nodes": 171,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 58,
+          "depth": 2,
+          "nodes": 203,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 55,
+          "depth": 2,
+          "nodes": 150,
+          "elapsedMs": 83,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 30,
+          "depth": 2,
+          "nodes": 222,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 12,
+          "depth": 1,
+          "nodes": 67,
+          "elapsedMs": 40,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 42,
+          "depth": 2,
+          "nodes": 191,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 46,
+          "depth": 2,
+          "nodes": 162,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 47,
+          "depth": 2,
+          "nodes": 295,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 37,
+          "depth": 2,
+          "nodes": 106,
+          "elapsedMs": 82,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 27,
+          "depth": 2,
+          "nodes": 174,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 28,
+          "depth": 2,
+          "nodes": 134,
+          "elapsedMs": 87,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 18,
+          "depth": 3,
+          "nodes": 208,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 19,
+          "depth": 2,
+          "nodes": 82,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 43,
+          "depth": 2,
+          "nodes": 116,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 9,
+          "depth": 1,
+          "nodes": 61,
+          "elapsedMs": 32,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 13,
+          "depth": 2,
+          "nodes": 134,
+          "elapsedMs": 90,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 11,
+          "depth": 2,
+          "nodes": 102,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 50,
+          "depth": 2,
+          "nodes": 191,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 69,
+          "depth": 2,
+          "nodes": 139,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 52,
+          "depth": 2,
+          "nodes": 187,
+          "elapsedMs": 82,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 38,
+          "depth": 2,
+          "nodes": 93,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 39,
+          "depth": 2,
+          "nodes": 198,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 23,
+          "depth": 2,
+          "nodes": 141,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 16,
+          "depth": 2,
+          "nodes": 121,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 15,
+          "depth": 2,
+          "nodes": 128,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 66,
+          "depth": 2,
+          "nodes": 194,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 7,
+          "depth": 2,
+          "nodes": 142,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 68,
+          "depth": 2,
+          "nodes": 118,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 75,
+          "depth": 2,
+          "nodes": 140,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 70,
+          "depth": 2,
+          "nodes": 164,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 57,
+          "depth": 2,
+          "nodes": 124,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 61,
+          "depth": 1,
+          "nodes": 36,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 31,
+          "depth": 1,
+          "nodes": 66,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 40,
+          "depth": 1,
+          "nodes": 82,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 5,
+          "depth": 1,
+          "nodes": 92,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 32,
+          "depth": 2,
+          "nodes": 174,
+          "elapsedMs": 88,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 78,
+          "depth": 2,
+          "nodes": 150,
+          "elapsedMs": 82,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 77,
+          "depth": 1,
+          "nodes": 75,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 17,
+          "depth": 2,
+          "nodes": 147,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 79,
+          "depth": 1,
+          "nodes": 30,
+          "elapsedMs": 45,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 66,
+          "depth": 1,
+          "nodes": 40,
+          "elapsedMs": 47,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 64,
+          "depth": 2,
+          "nodes": 212,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 26,
+          "depth": 2,
+          "nodes": 169,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 76,
+          "depth": 2,
+          "nodes": 205,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 73,
+          "depth": 2,
+          "nodes": 186,
+          "elapsedMs": 83,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 74,
+          "depth": 2,
+          "nodes": 131,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 66,
+          "depth": 2,
+          "nodes": 139,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 72,
+          "depth": 1,
+          "nodes": 149,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 63,
+          "depth": 2,
+          "nodes": 96,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 31,
+          "depth": 1,
+          "nodes": 72,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 65,
+          "depth": 2,
+          "nodes": 184,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 35,
+          "depth": 2,
+          "nodes": 228,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 73,
+          "depth": 1,
+          "nodes": 34,
+          "elapsedMs": 37,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 75,
+          "depth": 1,
+          "nodes": 25,
+          "elapsedMs": 45,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 64,
+          "depth": 2,
+          "nodes": 177,
+          "elapsedMs": 88,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 4,
+          "depth": 2,
+          "nodes": 98,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 1,
+          "depth": 1,
+          "nodes": 190,
+          "elapsedMs": 85,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 33,
+          "depth": 2,
+          "nodes": 172,
+          "elapsedMs": 83,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 3,
+          "depth": 2,
+          "nodes": 217,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 80,
+          "depth": 2,
+          "nodes": 134,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 53,
+          "depth": 2,
+          "nodes": 151,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 62,
+          "depth": 1,
+          "nodes": 16,
+          "elapsedMs": 47,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 69,
+          "depth": 2,
+          "nodes": 170,
+          "elapsedMs": 88,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 44,
+          "depth": 1,
+          "nodes": 15,
+          "elapsedMs": 65,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 27,
+          "depth": 2,
+          "nodes": 118,
+          "elapsedMs": 86,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 60,
+          "depth": 2,
+          "nodes": 173,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 2,
+          "move": 67,
+          "depth": 3,
+          "nodes": 156,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": 78,
+          "depth": 1,
+          "nodes": 10,
+          "elapsedMs": 61,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 2,
+          "move": 57,
+          "depth": 2,
+          "nodes": 110,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 1,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 31,
+          "reason": "settled-position"
+        },
+        {
+          "player": 2,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 31,
+          "reason": "settled-position",
+          "localProofs": []
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "opening": "go-v2-opening-04",
+      "currentSide": 1,
+      "startPosition": "{\"version\":2,\"originVersion\":2,\"ruleVersion\":\"go-area-positional-superko-v1\",\"size\":9,\"komi\":6.5,\"board\":[0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,2,0,0,0,0,1,0,0,0,0,0,2,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0],\"turn\":1,\"initial\":{\"board\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"turn\":1},\"history\":[{\"type\":\"play\",\"player\":1,\"index\":45,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":6,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":41,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":65,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":34,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":54,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":36,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":21,\"captured\":[]},{\"type\":\"play\",\"player\":1,\"index\":59,\"captured\":[]},{\"type\":\"play\",\"player\":2,\"index\":71,\"captured\":[]}],\"positions\":[\"000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"000000000000000000000000000000000000000000000100000000000000000000000000000000000\",\"000000200000000000000000000000000000000000000100000000000000000000000000000000000\",\"000000200000000000000000000000000000000001000100000000000000000000000000000000000\",\"000000200000000000000000000000000000000001000100000000000000000002000000000000000\",\"000000200000000000000000000000000010000001000100000000000000000002000000000000000\",\"000000200000000000000000000000000010000001000100000000200000000002000000000000000\",\"000000200000000000000000000000000010100001000100000000200000000002000000000000000\",\"000000200000000000000200000000000010100001000100000000200000000002000000000000000\",\"000000200000000000000200000000000010100001000100000000200001000002000000000000000\",\"000000200000000000000200000000000010100001000100000000200001000002000002000000000\"],\"phase\":\"playing\",\"passes\":0,\"captures\":{\"1\":0,\"2\":0},\"lastMove\":71,\"winner\":null,\"reason\":null,\"result\":null,\"dead\":[],\"proposal\":null,\"forfeitedBy\":null,\"legacyResult\":false}",
+      "plies": 72,
+      "phase": "scoring",
+      "outcome": "win",
+      "reason": "independently-settled-area",
+      "provisionalArea": {
+        "black": 44,
+        "white": 43.5
+      },
+      "unknownGroups": 0,
+      "unsettledPoints": 0,
+      "times": {
+        "current": [
+          80,
+          89,
+          84,
+          42,
+          80,
+          80,
+          80,
+          80,
+          87,
+          86,
+          80,
+          80,
+          80,
+          80,
+          91,
+          80,
+          91,
+          80,
+          80,
+          80,
+          80,
+          80,
+          84,
+          80,
+          89,
+          54,
+          83,
+          80,
+          80,
+          81,
+          80,
+          49,
+          80,
+          80,
+          83,
+          17
+        ],
+        "baseline": [
+          80,
+          80,
+          84,
+          85,
+          80,
+          86,
+          80,
+          90,
+          80,
+          80,
+          80,
+          80,
+          60,
+          80,
+          80,
+          80,
+          64,
+          80,
+          80,
+          80,
+          54,
+          80,
+          86,
+          83,
+          80,
+          90,
+          89,
+          87,
+          81,
+          41,
+          86,
+          81,
+          80,
+          81,
+          88,
+          25
+        ]
+      },
+      "trace": [
+        {
+          "player": 1,
+          "move": 29,
+          "depth": 2,
+          "nodes": 134,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 51,
+          "depth": 2,
+          "nodes": 209,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 14,
+          "depth": 2,
+          "nodes": 120,
+          "elapsedMs": 89,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 24,
+          "depth": 2,
+          "nodes": 202,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 55,
+          "depth": 2,
+          "nodes": 114,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 20,
+          "depth": 2,
+          "nodes": 229,
+          "elapsedMs": 84,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 63,
+          "depth": 1,
+          "nodes": 76,
+          "elapsedMs": 42,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 48,
+          "depth": 2,
+          "nodes": 179,
+          "elapsedMs": 85,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 25,
+          "depth": 3,
+          "nodes": 159,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 60,
+          "depth": 2,
+          "nodes": 145,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 56,
+          "depth": 2,
+          "nodes": 131,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 38,
+          "depth": 2,
+          "nodes": 155,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 57,
+          "depth": 2,
+          "nodes": 108,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 31,
+          "depth": 2,
+          "nodes": 128,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 66,
+          "depth": 2,
+          "nodes": 129,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 50,
+          "depth": 2,
+          "nodes": 168,
+          "elapsedMs": 90,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 40,
+          "depth": 2,
+          "nodes": 131,
+          "elapsedMs": 87,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 42,
+          "depth": 2,
+          "nodes": 130,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 47,
+          "depth": 2,
+          "nodes": 139,
+          "elapsedMs": 86,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 49,
+          "depth": 1,
+          "nodes": 75,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 32,
+          "depth": 1,
+          "nodes": 151,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 39,
+          "depth": 2,
+          "nodes": 106,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 23,
+          "depth": 1,
+          "nodes": 126,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 28,
+          "depth": 2,
+          "nodes": 165,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 15,
+          "depth": 2,
+          "nodes": 105,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 33,
+          "depth": 1,
+          "nodes": 46,
+          "elapsedMs": 60,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 5,
+          "depth": 2,
+          "nodes": 93,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 16,
+          "depth": 1,
+          "nodes": 99,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 10,
+          "depth": 2,
+          "nodes": 113,
+          "elapsedMs": 91,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 13,
+          "depth": 1,
+          "nodes": 85,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 7,
+          "depth": 2,
+          "nodes": 112,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 17,
+          "depth": 2,
+          "nodes": 114,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 43,
+          "depth": 2,
+          "nodes": 180,
+          "elapsedMs": 91,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 30,
+          "depth": 1,
+          "nodes": 40,
+          "elapsedMs": 64,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 52,
+          "depth": 2,
+          "nodes": 174,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 22,
+          "depth": 2,
+          "nodes": 133,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 26,
+          "depth": 2,
+          "nodes": 159,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 4,
+          "depth": 2,
+          "nodes": 135,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 8,
+          "depth": 2,
+          "nodes": 199,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 68,
+          "depth": 2,
+          "nodes": 220,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 16,
+          "depth": 2,
+          "nodes": 166,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 58,
+          "depth": 1,
+          "nodes": 34,
+          "elapsedMs": 54,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 61,
+          "depth": 2,
+          "nodes": 117,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 19,
+          "depth": 2,
+          "nodes": 178,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 70,
+          "depth": 2,
+          "nodes": 178,
+          "elapsedMs": 84,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 69,
+          "depth": 1,
+          "nodes": 132,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 64,
+          "depth": 2,
+          "nodes": 182,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 74,
+          "depth": 2,
+          "nodes": 155,
+          "elapsedMs": 83,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 73,
+          "depth": 2,
+          "nodes": 193,
+          "elapsedMs": 89,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 76,
+          "depth": 2,
+          "nodes": 89,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 75,
+          "depth": 1,
+          "nodes": 36,
+          "elapsedMs": 54,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 1,
+          "depth": 2,
+          "nodes": 103,
+          "elapsedMs": 90,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 2,
+          "depth": 2,
+          "nodes": 156,
+          "elapsedMs": 83,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 11,
+          "depth": 2,
+          "nodes": 118,
+          "elapsedMs": 89,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 0,
+          "depth": 2,
+          "nodes": 140,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 3,
+          "depth": 2,
+          "nodes": 111,
+          "elapsedMs": 87,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 46,
+          "depth": 2,
+          "nodes": 227,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 1,
+          "depth": 2,
+          "nodes": 197,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 18,
+          "depth": 3,
+          "nodes": 223,
+          "elapsedMs": 81,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 2,
+          "depth": 1,
+          "nodes": 19,
+          "elapsedMs": 41,
+          "reason": "reviewed-tactic"
+        },
+        {
+          "player": 1,
+          "move": 62,
+          "depth": 2,
+          "nodes": 144,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 9,
+          "depth": 2,
+          "nodes": 208,
+          "elapsedMs": 86,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 27,
+          "depth": 1,
+          "nodes": 29,
+          "elapsedMs": 49,
+          "reason": "reviewed-priority-fallback",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 10,
+          "depth": 2,
+          "nodes": 172,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 44,
+          "depth": 2,
+          "nodes": 174,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 67,
+          "depth": 2,
+          "nodes": 218,
+          "elapsedMs": 80,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 80,
+          "depth": 2,
+          "nodes": 114,
+          "elapsedMs": 80,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 78,
+          "depth": 2,
+          "nodes": 157,
+          "elapsedMs": 81,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": 79,
+          "depth": 3,
+          "nodes": 296,
+          "elapsedMs": 83,
+          "reason": "budget",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": 37,
+          "depth": 3,
+          "nodes": 252,
+          "elapsedMs": 88,
+          "reason": "budget"
+        },
+        {
+          "player": 1,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 17,
+          "reason": "settled-position",
+          "localProofs": []
+        },
+        {
+          "player": 2,
+          "move": null,
+          "depth": 0,
+          "nodes": 0,
+          "elapsedMs": 25,
+          "reason": "settled-position"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "games": 8,
+    "wins": 5,
+    "losses": 3,
+    "draws": 0,
+    "unresolved": 0
+  },
+  "note": "Same computer and requested budget, colors paired, cases alternate execution order. Runtime modules are frozen at the chosen baseline; the current legal rules engine is shared. Actual clamped budgets are logged per case (5fa0bea caps at 4000ms). Local tactical goals/opening expectations are not full-board WDL. Match area is provisional unless both passed and shared settlement review certifies remaining life and no useful open points; unresolved games are never wins or draws."
+}

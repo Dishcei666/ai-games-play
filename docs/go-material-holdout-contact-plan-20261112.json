@@ -1,0 +1,178 @@
+{
+  "format": 1,
+  "createdAt": "2026-11-12T00:40:59.195Z",
+  "lockSha256": "05af294921c8906896d4558d8652dfdd3a8a0f59bbe2152a785b31cefa9a1f1f",
+  "plans": [
+    {
+      "id": "g19-contact-a",
+      "partition": "holdout",
+      "size": 19,
+      "plies": 112,
+      "easySide": 2,
+      "opening": [
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          14,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "g19-contact-b",
+      "partition": "holdout",
+      "size": 19,
+      "plies": 116,
+      "easySide": 1,
+      "opening": [
+        [
+          15,
+          15
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "g13-contact-a",
+      "partition": "holdout",
+      "size": 13,
+      "plies": 106,
+      "easySide": 2,
+      "opening": [
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "g9-contact-a",
+      "partition": "holdout",
+      "size": 9,
+      "plies": 84,
+      "easySide": 2,
+      "opening": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    }
+  ],
+  "easy": {
+    "difficulty": "easy",
+    "budgetMs": 75,
+    "maxDepth": 1,
+    "nodeLimit": 3000
+  },
+  "policy": "Separate prespecified contact-opening stress sources after the ordinary screening found no tactics. The qualification candidate was not run before this plan was frozen."
+}

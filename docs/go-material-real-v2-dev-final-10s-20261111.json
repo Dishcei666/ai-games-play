@@ -1,0 +1,4023 @@
+{
+  "format": 1,
+  "createdAt": "2026-11-12T00:10:58.143Z",
+  "node": "v24.22.1",
+  "cpu": null,
+  "baseline": "e81fa35",
+  "config": {
+    "dataset": "real-v2",
+    "budgetMs": 10000,
+    "maxDepth": 7,
+    "nodeLimit": 45000,
+    "rounds": 1,
+    "compare": "e81fa35",
+    "output": "docs/go-material-real-v2-dev-final-10s-20261111.json",
+    "currentOptions": {
+      "ladderMaxPlies": 9,
+      "ladderNodeLimit": 30000,
+      "proofRollout": true,
+      "proofRolloutNodeLimit": 4000,
+      "shortForcing": false,
+      "tacticalExtension": 2,
+      "materialPriority": true
+    }
+  },
+  "dataset": {
+    "format": 1,
+    "id": "go-material-real-v2-dev-20261111",
+    "dataset": "material-real-v2.json",
+    "sha256": "c4edd542998297a7ce580e04c124230be3c35a598d25483ae95ff5fba9de9968",
+    "source": {
+      "file": "material-real-v2-source.json",
+      "sha256": "3a77deaae52d8bce6525b0ae5de46f6f9f38808fd60cc5c539cb8d31b04f10c8"
+    },
+    "sourceSha256": "3a77deaae52d8bce6525b0ae5de46f6f9f38808fd60cc5c539cb8d31b04f10c8",
+    "oracle": "material-atari-oracle-v2",
+    "oracleSha256": "ad41e25fa9d4054c4e740b70f90d9c7674b5113403588cb7f4b113cf83cbc80c",
+    "generatorSha256": "b22f16733f1f51497a527e6e4d41fc161d2ef6f4aeec80a83d940edcdf667225",
+    "rulesSha256": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+    "loader": "material-real-v2.cjs",
+    "loaderSha256": "d3c367bc2ce3c50948f306615a368f6b7cd66fba4b9f4d886a4f160d0e3b4c14",
+    "cases": 7,
+    "dev": 7,
+    "holdout": 0,
+    "positive": 6,
+    "negative": 1,
+    "proofPlies": [
+      5,
+      7
+    ],
+    "baseline": "e81fa35",
+    "policy": "All seven positions were inspected during development and are DEV only. Reports supply replay history, never answers. A separate engine-only oracle computes every 3/5/7/9-ply root result. No AI qualification or HOLDOUT was run to create this dataset.",
+    "limitations": [
+      "Real self-play history is representative and replayable, not professional review or whole-board WDL.",
+      "Attack uses current target liberties in the fixed initial-empty region and must capture target stones or leave a target chain in atari; defense enumerates the full board and pass.",
+      "Shortest depths are actual first wins at 3/5/7/9 plies; no node/time truncation is treated as a result. Ko boundaries remain explicit.",
+      "Immediate value is actual captures minus the maximum captures in any one legal opponent reply or pass, with a target-preserving reply required.",
+      "External branches verify actual recaptured stones; they are not substituted for the independent forcing proof.",
+      "Preferred moves compare only declared long proofs and immediate alternatives, not territory, influence, ko value or unlisted moves."
+    ],
+    "partition": "DEV-only; observed historical positions; holdout:0"
+  },
+  "sources": {
+    "baseline": {
+      "ai.js": "3535cf098ce2c3e53f5eed9ca08a669326a081bb20cbeffa6796d0dc17866ea9",
+      "engine.js": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+      "evaluation.js": "d11d83c1c1ccc04b34f7fe324da5705a9dd36f14952fb1f05d4355cdd16e03ca",
+      "local-solver.js": "2e1cb222cb201efc239124c52dfd8e72b31d2814566576cbd972ad2e74c1d3dc",
+      "life-death.js": "60fcc26b6895b13d107eb95146d385d86928223a83eef3dff6aa84674f652a36",
+      "tactics.js": "bdfdf6e33fae96ebf5089e339d7f0480e8aee3fb8d5ffbc9303fafef987a11b2",
+      "candidates.js": "4d47938bacddf70b1bd9ead1b54ab55eb72465524be7d8336831268d1da71194",
+      "strategy.js": "29dc278590893e8dafcb9f5ddbd02bbe88e3cd68bb42026422a83fa6dc861744"
+    },
+    "current": {
+      "engine.js": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+      "ai.js": "873d4491fa5a30c1f7497616d667b22695b56b2c99322c5ec726b6a203dddd2c",
+      "candidates.js": "4d47938bacddf70b1bd9ead1b54ab55eb72465524be7d8336831268d1da71194",
+      "evaluation.js": "d11d83c1c1ccc04b34f7fe324da5705a9dd36f14952fb1f05d4355cdd16e03ca",
+      "tactics.js": "bdfdf6e33fae96ebf5089e339d7f0480e8aee3fb8d5ffbc9303fafef987a11b2",
+      "life-death.js": "60fcc26b6895b13d107eb95146d385d86928223a83eef3dff6aa84674f652a36",
+      "local-solver.js": "2e1cb222cb201efc239124c52dfd8e72b31d2814566576cbd972ad2e74c1d3dc",
+      "strategy.js": "29dc278590893e8dafcb9f5ddbd02bbe88e3cd68bb42026422a83fa6dc861744"
+    },
+    "benchmark": "d6322e1789cbdd2bd5b6a3c4434e7bb03419cd3b26ae75c54413f2b3dec40f7b"
+  },
+  "samples": [
+    {
+      "id": "dev-real-two-five-vs-one",
+      "round": 0,
+      "variant": "baseline",
+      "pass": false,
+      "preferred": false,
+      "proofRequired": true,
+      "selectedMaterialProof": false,
+      "selectedProofPlies": null,
+      "fullLengthMaterialProof": false,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 0,
+      "materialClaims": [],
+      "move": 22,
+      "difficulty": "hard",
+      "strategy": "proof-guided-stable-v6",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 0,
+      "ladderNodeLimit": 0,
+      "shortForcing": false,
+      "tacticalExtension": 1,
+      "materialPriority": false,
+      "proofRollout": false,
+      "proofRolloutNodeLimit": 0,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 485,
+      "ordinaryVisits": 0,
+      "depth": 1,
+      "elapsedMs": 134,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": false,
+      "score": -5.1,
+      "scoreUnit": "points",
+      "reason": "verified-local-priority",
+      "stopReason": "proof",
+      "review": null,
+      "priorityPolicy": {
+        "selected": true,
+        "reason": "verified-local-priority",
+        "move": 22,
+        "value": -5.106805555555555,
+        "alternativeValue": -4.89625,
+        "globalGap": 0.21055555555555472,
+        "uncertaintyAllowance": 2,
+        "minNetCaptureDelta": 1,
+        "materialAtRisk": 0,
+        "maxOwnCaptured": 0,
+        "source": "verified-three-ply",
+        "rating": -3.106805555555555,
+        "evaluated": 53,
+        "scope": "all-legal-root-moves"
+      },
+      "iterations": 0,
+      "extensions": 0,
+      "proofContinuations": 0,
+      "localProofMs": 108,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "escape",
+            "targets": [
+              19,
+              20
+            ],
+            "liberties": 3,
+            "color": 1,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "escape",
+              "targets": [
+                19,
+                20
+              ],
+              "liberties": 3,
+              "color": 1,
+              "minPlies": 3
+            },
+            "attacker": 1,
+            "region": [
+              1,
+              2,
+              9,
+              11,
+              18,
+              22,
+              27,
+              37
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              11,
+              18,
+              22
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 11,
+          "line": [
+            11,
+            0,
+            1
+          ],
+          "solveNodes": 108,
+          "verifyNodes": 108,
+          "solveMs": 33,
+          "verifyMs": 17,
+          "frontierScore": -5.234444444444445,
+          "minNetCaptureDelta": 0,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 50
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              21
+            ],
+            "minNetGain": 1,
+            "color": 1,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                21
+              ],
+              "minNetGain": 1,
+              "color": 1,
+              "minPlies": 3
+            },
+            "attacker": 1,
+            "region": [
+              3,
+              11,
+              22
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              22
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 22,
+          "line": [
+            22,
+            0,
+            3
+          ],
+          "solveNodes": 108,
+          "verifyNodes": 108,
+          "solveMs": 32,
+          "verifyMs": 15,
+          "frontierScore": -5.865694444444443,
+          "minNetCaptureDelta": 1,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 47
+        }
+      ],
+      "candidates": [
+        22,
+        37,
+        56,
+        11,
+        27,
+        46,
+        67,
+        49,
+        14,
+        64,
+        34
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    },
+    {
+      "id": "dev-real-two-five-vs-one",
+      "round": 0,
+      "variant": "current",
+      "pass": true,
+      "preferred": true,
+      "proofRequired": true,
+      "selectedMaterialProof": true,
+      "selectedProofPlies": 5,
+      "fullLengthMaterialProof": true,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 2,
+      "materialClaims": [
+        {
+          "move": 37,
+          "verified": true,
+          "exact": true,
+          "exactScope": false,
+          "valid": true,
+          "leaves": 103,
+          "minNetCaptureDelta": 2,
+          "maxOwnCaptured": 0,
+          "maxPlies": 5
+        },
+        {
+          "move": 27,
+          "verified": true,
+          "exact": true,
+          "exactScope": false,
+          "valid": true,
+          "leaves": 103,
+          "minNetCaptureDelta": 2,
+          "maxOwnCaptured": 0,
+          "maxPlies": 5
+        }
+      ],
+      "move": 27,
+      "difficulty": "hard",
+      "strategy": "material-priority-experiment-v1",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 9,
+      "ladderNodeLimit": 30000,
+      "shortForcing": false,
+      "tacticalExtension": 2,
+      "materialPriority": true,
+      "proofRollout": true,
+      "proofRolloutNodeLimit": 4000,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 1325,
+      "ordinaryVisits": 0,
+      "depth": 1,
+      "elapsedMs": 211,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": false,
+      "score": -5.1,
+      "scoreUnit": "points",
+      "reason": "verified-material-priority",
+      "stopReason": "verified-material-priority",
+      "review": null,
+      "priorityPolicy": {
+        "selected": true,
+        "reason": "verified-material-priority",
+        "move": 27,
+        "value": -5.10125,
+        "alternativeValue": -4.89625,
+        "globalGap": 0.20500000000000007,
+        "uncertaintyAllowance": null,
+        "minNetCaptureDelta": 2,
+        "materialAtRisk": 0,
+        "maxOwnCaptured": 0,
+        "source": "bounded-material-guarantee-v1",
+        "comparison": "all-legal-full-defense-actual-net-capture",
+        "certainty": "bounded-material-not-wdl",
+        "materialGuarantees": [
+          {
+            "move": 22,
+            "kind": "local",
+            "minNetCaptureDelta": 1,
+            "maxOwnCaptured": 0,
+            "maxPlies": 3
+          },
+          {
+            "move": 37,
+            "kind": "ladder",
+            "minNetCaptureDelta": 2,
+            "maxOwnCaptured": 0,
+            "maxPlies": 5
+          },
+          {
+            "move": 27,
+            "kind": "ladder",
+            "minNetCaptureDelta": 2,
+            "maxOwnCaptured": 0,
+            "maxPlies": 5
+          }
+        ],
+        "evaluated": 53,
+        "scope": "all-legal-root-moves"
+      },
+      "iterations": 0,
+      "extensions": 0,
+      "proofContinuations": 0,
+      "localProofMs": 172,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "escape",
+            "targets": [
+              19,
+              20
+            ],
+            "liberties": 3,
+            "color": 1,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "escape",
+              "targets": [
+                19,
+                20
+              ],
+              "liberties": 3,
+              "color": 1,
+              "minPlies": 3
+            },
+            "attacker": 1,
+            "region": [
+              1,
+              2,
+              9,
+              11,
+              18,
+              22,
+              27,
+              37
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              11,
+              18,
+              22
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 11,
+          "line": [
+            11,
+            0,
+            1
+          ],
+          "solveNodes": 108,
+          "verifyNodes": 108,
+          "solveMs": 31,
+          "verifyMs": 28,
+          "frontierScore": -5.234444444444445,
+          "minNetCaptureDelta": 0,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 59
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              21
+            ],
+            "minNetGain": 1,
+            "color": 1,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                21
+              ],
+              "minNetGain": 1,
+              "color": 1,
+              "minPlies": 3
+            },
+            "attacker": 1,
+            "region": [
+              3,
+              11,
+              22
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              22
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 22,
+          "line": [
+            22,
+            0,
+            3
+          ],
+          "solveNodes": 108,
+          "verifyNodes": 108,
+          "solveMs": 32,
+          "verifyMs": 15,
+          "frontierScore": -5.865694444444443,
+          "minNetCaptureDelta": 1,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 48
+        },
+        {
+          "kind": "ladder",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              28,
+              29
+            ],
+            "minNetGain": 1,
+            "color": 1
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                28,
+                29
+              ],
+              "minNetGain": 1,
+              "color": 1
+            },
+            "attacker": 1,
+            "region": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              9,
+              11,
+              14,
+              18,
+              22,
+              24,
+              27,
+              33,
+              34,
+              36,
+              37,
+              40,
+              41,
+              45,
+              46,
+              49,
+              54,
+              56,
+              63,
+              64,
+              73,
+              74
+            ],
+            "defenseScope": "full",
+            "maxPlies": 9,
+            "rootMoves": [
+              37
+            ],
+            "includePass": true,
+            "kind": "region-bounded",
+            "attackPolicy": "target-liberties-atari-v1"
+          },
+          "move": 37,
+          "line": [
+            37,
+            27,
+            18,
+            0,
+            36
+          ],
+          "solveNodes": 210,
+          "verifyNodes": 210,
+          "solveMs": 31,
+          "verifyMs": 7,
+          "frontierScore": -3.79125,
+          "minNetCaptureDelta": 2,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 5,
+          "elapsedMs": 38
+        },
+        {
+          "kind": "ladder",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              28,
+              29
+            ],
+            "minNetGain": 1,
+            "color": 1
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                28,
+                29
+              ],
+              "minNetGain": 1,
+              "color": 1
+            },
+            "attacker": 1,
+            "region": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              9,
+              11,
+              14,
+              18,
+              22,
+              24,
+              27,
+              33,
+              34,
+              36,
+              37,
+              40,
+              41,
+              45,
+              46,
+              49,
+              54,
+              56,
+              63,
+              64,
+              73,
+              74
+            ],
+            "defenseScope": "full",
+            "maxPlies": 9,
+            "rootMoves": [
+              27
+            ],
+            "includePass": true,
+            "kind": "region-bounded",
+            "attackPolicy": "target-liberties-atari-v1"
+          },
+          "move": 27,
+          "line": [
+            27,
+            37,
+            46,
+            0,
+            36
+          ],
+          "solveNodes": 210,
+          "verifyNodes": 210,
+          "solveMs": 4,
+          "verifyMs": 20,
+          "frontierScore": -3.79125,
+          "minNetCaptureDelta": 2,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 5,
+          "elapsedMs": 24
+        }
+      ],
+      "candidates": [
+        22,
+        37,
+        56,
+        11,
+        27,
+        46,
+        67,
+        49,
+        14,
+        64,
+        34
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    },
+    {
+      "id": "dev-real-two-seven-vs-one",
+      "round": 0,
+      "variant": "baseline",
+      "pass": false,
+      "preferred": false,
+      "proofRequired": true,
+      "selectedMaterialProof": false,
+      "selectedProofPlies": null,
+      "fullLengthMaterialProof": false,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 0,
+      "materialClaims": [],
+      "move": 51,
+      "difficulty": "hard",
+      "strategy": "proof-guided-stable-v6",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 0,
+      "ladderNodeLimit": 0,
+      "shortForcing": false,
+      "tacticalExtension": 1,
+      "materialPriority": false,
+      "proofRollout": false,
+      "proofRolloutNodeLimit": 0,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 457,
+      "ordinaryVisits": 0,
+      "depth": 1,
+      "elapsedMs": 108,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": false,
+      "score": -4.5,
+      "scoreUnit": "points",
+      "reason": "verified-local-priority",
+      "stopReason": "proof",
+      "review": null,
+      "priorityPolicy": {
+        "selected": true,
+        "reason": "verified-local-priority",
+        "move": 51,
+        "value": -4.477678571428571,
+        "alternativeValue": -4.48625,
+        "globalGap": -0.008571428571428896,
+        "uncertaintyAllowance": 2,
+        "minNetCaptureDelta": 1,
+        "materialAtRisk": 0,
+        "maxOwnCaptured": 0,
+        "source": "verified-three-ply",
+        "rating": -2.477678571428571,
+        "evaluated": 42,
+        "scope": "all-legal-root-moves"
+      },
+      "iterations": 0,
+      "extensions": 0,
+      "proofContinuations": 0,
+      "localProofMs": 81,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "escape",
+            "targets": [
+              59,
+              68
+            ],
+            "liberties": 3,
+            "color": 1,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "escape",
+              "targets": [
+                59,
+                68
+              ],
+              "liberties": 3,
+              "color": 1,
+              "minPlies": 3
+            },
+            "attacker": 1,
+            "region": [
+              51,
+              61,
+              66,
+              69,
+              76,
+              77
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              51,
+              69,
+              77
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 69,
+          "line": [
+            69,
+            0,
+            51
+          ],
+          "solveNodes": 169,
+          "verifyNodes": 82,
+          "solveMs": 33,
+          "verifyMs": 13,
+          "frontierScore": -5.317678571428572,
+          "minNetCaptureDelta": 0,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 47
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              50
+            ],
+            "minNetGain": 1,
+            "color": 1,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                50
+              ],
+              "minNetGain": 1,
+              "color": 1,
+              "minPlies": 3
+            },
+            "attacker": 1,
+            "region": [
+              40,
+              51,
+              52
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              51
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 51,
+          "line": [
+            51,
+            0,
+            40
+          ],
+          "solveNodes": 82,
+          "verifyNodes": 82,
+          "solveMs": 30,
+          "verifyMs": 3,
+          "frontierScore": -6.022123015873016,
+          "minNetCaptureDelta": 1,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 33
+        }
+      ],
+      "candidates": [
+        51,
+        66,
+        69,
+        76,
+        19,
+        25,
+        61,
+        79,
+        7,
+        16,
+        18
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    },
+    {
+      "id": "dev-real-two-seven-vs-one",
+      "round": 0,
+      "variant": "current",
+      "pass": true,
+      "preferred": true,
+      "proofRequired": true,
+      "selectedMaterialProof": true,
+      "selectedProofPlies": 7,
+      "fullLengthMaterialProof": true,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 1,
+      "materialClaims": [
+        {
+          "move": 66,
+          "verified": true,
+          "exact": true,
+          "exactScope": false,
+          "valid": true,
+          "leaves": 112,
+          "minNetCaptureDelta": 2,
+          "maxOwnCaptured": 0,
+          "maxPlies": 7
+        }
+      ],
+      "move": 66,
+      "difficulty": "hard",
+      "strategy": "material-priority-experiment-v1",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 9,
+      "ladderNodeLimit": 30000,
+      "shortForcing": false,
+      "tacticalExtension": 2,
+      "materialPriority": true,
+      "proofRollout": true,
+      "proofRolloutNodeLimit": 4000,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 998,
+      "ordinaryVisits": 0,
+      "depth": 1,
+      "elapsedMs": 164,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": false,
+      "score": -4.5,
+      "scoreUnit": "points",
+      "reason": "verified-material-priority",
+      "stopReason": "verified-material-priority",
+      "review": null,
+      "priorityPolicy": {
+        "selected": true,
+        "reason": "verified-material-priority",
+        "move": 66,
+        "value": -4.48625,
+        "alternativeValue": -4.477678571428571,
+        "globalGap": 0.008571428571428896,
+        "uncertaintyAllowance": null,
+        "minNetCaptureDelta": 2,
+        "materialAtRisk": 0,
+        "maxOwnCaptured": 0,
+        "source": "bounded-material-guarantee-v1",
+        "comparison": "all-legal-full-defense-actual-net-capture",
+        "certainty": "bounded-material-not-wdl",
+        "materialGuarantees": [
+          {
+            "move": 51,
+            "kind": "local",
+            "minNetCaptureDelta": 1,
+            "maxOwnCaptured": 0,
+            "maxPlies": 3
+          },
+          {
+            "move": 66,
+            "kind": "ladder",
+            "minNetCaptureDelta": 2,
+            "maxOwnCaptured": 0,
+            "maxPlies": 7
+          }
+        ],
+        "evaluated": 42,
+        "scope": "all-legal-root-moves"
+      },
+      "iterations": 0,
+      "extensions": 0,
+      "proofContinuations": 0,
+      "localProofMs": 128,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "escape",
+            "targets": [
+              59,
+              68
+            ],
+            "liberties": 3,
+            "color": 1,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "escape",
+              "targets": [
+                59,
+                68
+              ],
+              "liberties": 3,
+              "color": 1,
+              "minPlies": 3
+            },
+            "attacker": 1,
+            "region": [
+              51,
+              61,
+              66,
+              69,
+              76,
+              77
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              51,
+              69,
+              77
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 69,
+          "line": [
+            69,
+            0,
+            51
+          ],
+          "solveNodes": 169,
+          "verifyNodes": 82,
+          "solveMs": 3,
+          "verifyMs": 15,
+          "frontierScore": -5.317678571428572,
+          "minNetCaptureDelta": 0,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 18
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              50
+            ],
+            "minNetGain": 1,
+            "color": 1,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                50
+              ],
+              "minNetGain": 1,
+              "color": 1,
+              "minPlies": 3
+            },
+            "attacker": 1,
+            "region": [
+              40,
+              51,
+              52
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              51
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 51,
+          "line": [
+            51,
+            0,
+            40
+          ],
+          "solveNodes": 82,
+          "verifyNodes": 82,
+          "solveMs": 29,
+          "verifyMs": 3,
+          "frontierScore": -6.022123015873016,
+          "minNetCaptureDelta": 1,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 31
+        },
+        {
+          "kind": "ladder",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              58,
+              67
+            ],
+            "minNetGain": 1,
+            "color": 1
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                58,
+                67
+              ],
+              "minNetGain": 1,
+              "color": 1
+            },
+            "attacker": 1,
+            "region": [
+              21,
+              37,
+              40,
+              43,
+              51,
+              52,
+              54,
+              55,
+              61,
+              62,
+              66,
+              69,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              79,
+              80
+            ],
+            "defenseScope": "full",
+            "maxPlies": 9,
+            "rootMoves": [
+              76
+            ],
+            "includePass": true,
+            "kind": "region-bounded",
+            "attackPolicy": "target-liberties-atari-v1"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 81,
+          "verifyNodes": 0,
+          "solveMs": 28,
+          "verifyMs": 0
+        },
+        {
+          "kind": "ladder",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              58,
+              67
+            ],
+            "minNetGain": 1,
+            "color": 1
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                58,
+                67
+              ],
+              "minNetGain": 1,
+              "color": 1
+            },
+            "attacker": 1,
+            "region": [
+              21,
+              37,
+              40,
+              43,
+              51,
+              52,
+              54,
+              55,
+              61,
+              62,
+              66,
+              69,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              79,
+              80
+            ],
+            "defenseScope": "full",
+            "maxPlies": 9,
+            "rootMoves": [
+              66
+            ],
+            "includePass": true,
+            "kind": "region-bounded",
+            "attackPolicy": "target-liberties-atari-v1"
+          },
+          "move": 66,
+          "line": [
+            66,
+            76,
+            75,
+            77,
+            69,
+            0,
+            79
+          ],
+          "solveNodes": 230,
+          "verifyNodes": 230,
+          "solveMs": 31,
+          "verifyMs": 18,
+          "frontierScore": -3.4012500000000006,
+          "minNetCaptureDelta": 2,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 7,
+          "elapsedMs": 49
+        }
+      ],
+      "candidates": [
+        51,
+        66,
+        69,
+        76,
+        19,
+        25,
+        61,
+        79,
+        7,
+        16,
+        18
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    },
+    {
+      "id": "dev-real-four-five-external",
+      "round": 0,
+      "variant": "baseline",
+      "pass": false,
+      "preferred": false,
+      "proofRequired": true,
+      "selectedMaterialProof": false,
+      "selectedProofPlies": null,
+      "fullLengthMaterialProof": false,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 0,
+      "materialClaims": [],
+      "move": 64,
+      "difficulty": "hard",
+      "strategy": "proof-guided-stable-v6",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 0,
+      "ladderNodeLimit": 0,
+      "shortForcing": false,
+      "tacticalExtension": 1,
+      "materialPriority": false,
+      "proofRollout": false,
+      "proofRolloutNodeLimit": 0,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 45000,
+      "ordinaryVisits": 44893,
+      "depth": 6,
+      "elapsedMs": 3775,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": true,
+      "score": 29.6,
+      "scoreUnit": "points",
+      "reason": "budget",
+      "stopReason": "node-limit",
+      "review": null,
+      "priorityPolicy": {
+        "selected": false,
+        "reason": "no-verified-material-policy",
+        "evaluated": 0,
+        "scope": "all-legal-root-moves"
+      },
+      "iterations": 6,
+      "extensions": 9132,
+      "proofContinuations": 18,
+      "localProofMs": 65,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              66,
+              75,
+              76,
+              74
+            ],
+            "minNetGain": 1,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                66,
+                75,
+                76,
+                74
+              ],
+              "minNetGain": 1,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              57,
+              64,
+              72,
+              77
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              57
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 51,
+          "verifyNodes": 0,
+          "solveMs": 32,
+          "verifyMs": 0
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "escape",
+            "targets": [
+              73
+            ],
+            "liberties": 3,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "escape",
+              "targets": [
+                73
+              ],
+              "liberties": 3,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              64,
+              72
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              64,
+              72
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 64,
+          "line": [
+            64,
+            5,
+            72
+          ],
+          "solveNodes": 28,
+          "verifyNodes": 28,
+          "solveMs": 31,
+          "verifyMs": 2,
+          "frontierScore": 24.89160714285714,
+          "minNetCaptureDelta": 0,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 33
+        }
+      ],
+      "candidates": [
+        57,
+        64,
+        5,
+        54,
+        18,
+        28,
+        31,
+        40,
+        7,
+        16
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    },
+    {
+      "id": "dev-real-four-five-external",
+      "round": 0,
+      "variant": "current",
+      "pass": true,
+      "preferred": true,
+      "proofRequired": true,
+      "selectedMaterialProof": true,
+      "selectedProofPlies": 5,
+      "fullLengthMaterialProof": true,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 1,
+      "materialClaims": [
+        {
+          "move": 57,
+          "verified": true,
+          "exact": true,
+          "exactScope": true,
+          "valid": true,
+          "leaves": 23,
+          "minNetCaptureDelta": 4,
+          "maxOwnCaptured": 1,
+          "maxPlies": 5
+        }
+      ],
+      "move": 57,
+      "difficulty": "hard",
+      "strategy": "material-priority-experiment-v1",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 9,
+      "ladderNodeLimit": 30000,
+      "shortForcing": false,
+      "tacticalExtension": 2,
+      "materialPriority": true,
+      "proofRollout": true,
+      "proofRolloutNodeLimit": 4000,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 223,
+      "ordinaryVisits": 0,
+      "depth": 1,
+      "elapsedMs": 92,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": false,
+      "score": 26.6,
+      "scoreUnit": "points",
+      "reason": "verified-local-priority",
+      "stopReason": "proof",
+      "review": null,
+      "priorityPolicy": {
+        "selected": true,
+        "reason": "verified-local-priority",
+        "move": 57,
+        "value": 26.607162698412694,
+        "alternativeValue": 27.47535714285714,
+        "globalGap": 0.8681944444444447,
+        "uncertaintyAllowance": 8,
+        "minNetCaptureDelta": 4,
+        "materialAtRisk": 0,
+        "maxOwnCaptured": 1,
+        "source": "verified-three-ply",
+        "rating": 34.607162698412694,
+        "evaluated": 16,
+        "scope": "all-legal-root-moves"
+      },
+      "iterations": 0,
+      "extensions": 0,
+      "proofContinuations": 0,
+      "localProofMs": 90,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              66,
+              75,
+              76,
+              74
+            ],
+            "minNetGain": 1,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                66,
+                75,
+                76,
+                74
+              ],
+              "minNetGain": 1,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              57,
+              64,
+              72,
+              77
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              57
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 51,
+          "verifyNodes": 0,
+          "solveMs": 25,
+          "verifyMs": 0
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "escape",
+            "targets": [
+              73
+            ],
+            "liberties": 3,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "escape",
+              "targets": [
+                73
+              ],
+              "liberties": 3,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              64,
+              72
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              64,
+              72
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 64,
+          "line": [
+            64,
+            5,
+            72
+          ],
+          "solveNodes": 28,
+          "verifyNodes": 28,
+          "solveMs": 30,
+          "verifyMs": 2,
+          "frontierScore": 24.89160714285714,
+          "minNetCaptureDelta": 0,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 32
+        },
+        {
+          "kind": "ladder",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              66,
+              75,
+              76,
+              74
+            ],
+            "minNetGain": 1,
+            "color": 2
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                66,
+                75,
+                76,
+                74
+              ],
+              "minNetGain": 1,
+              "color": 2
+            },
+            "attacker": 2,
+            "region": [
+              31,
+              38,
+              40,
+              54,
+              57,
+              64,
+              71,
+              72,
+              77,
+              80
+            ],
+            "defenseScope": "full",
+            "maxPlies": 9,
+            "rootMoves": [
+              57
+            ],
+            "includePass": true,
+            "kind": "region-bounded",
+            "attackPolicy": "target-liberties-atari-v1"
+          },
+          "move": 57,
+          "line": [
+            57,
+            77,
+            80,
+            5,
+            71
+          ],
+          "solveNodes": 50,
+          "verifyNodes": 50,
+          "solveMs": 29,
+          "verifyMs": 3,
+          "frontierScore": 29.661607142857143,
+          "minNetCaptureDelta": 4,
+          "maxOwnCaptured": 1,
+          "plies": 3,
+          "maxPlies": 5,
+          "elapsedMs": 32
+        }
+      ],
+      "candidates": [
+        57,
+        64,
+        5,
+        54,
+        18,
+        28,
+        31,
+        40,
+        7,
+        16
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    },
+    {
+      "id": "dev-real-three-five-vs-one",
+      "round": 0,
+      "variant": "baseline",
+      "pass": false,
+      "preferred": false,
+      "proofRequired": true,
+      "selectedMaterialProof": false,
+      "selectedProofPlies": null,
+      "fullLengthMaterialProof": false,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 0,
+      "materialClaims": [],
+      "move": 17,
+      "difficulty": "hard",
+      "strategy": "proof-guided-stable-v6",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 0,
+      "ladderNodeLimit": 0,
+      "shortForcing": false,
+      "tacticalExtension": 1,
+      "materialPriority": false,
+      "proofRollout": false,
+      "proofRolloutNodeLimit": 0,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 45000,
+      "ordinaryVisits": 44855,
+      "depth": 6,
+      "elapsedMs": 3708,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": true,
+      "score": -0.6,
+      "scoreUnit": "points",
+      "reason": "budget",
+      "stopReason": "node-limit",
+      "review": null,
+      "priorityPolicy": null,
+      "iterations": 6,
+      "extensions": 9691,
+      "proofContinuations": 0,
+      "localProofMs": 62,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              34,
+              43,
+              42,
+              26
+            ],
+            "mode": "any",
+            "minNetGain": 1,
+            "color": 1,
+            "minPlies": 3
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                34,
+                43,
+                42,
+                26
+              ],
+              "mode": "any",
+              "minNetGain": 1,
+              "color": 1,
+              "minPlies": 3
+            },
+            "attacker": 1,
+            "region": [
+              8,
+              17,
+              35,
+              44
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              35
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 85,
+          "verifyNodes": 0,
+          "solveMs": 31,
+          "verifyMs": 0
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              34,
+              43,
+              42,
+              53
+            ],
+            "mode": "any",
+            "minNetGain": 1,
+            "color": 1,
+            "minPlies": 3
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                34,
+                43,
+                42,
+                53
+              ],
+              "mode": "any",
+              "minNetGain": 1,
+              "color": 1,
+              "minPlies": 3
+            },
+            "attacker": 1,
+            "region": [
+              35,
+              44,
+              62,
+              71
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              44
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 60,
+          "verifyNodes": 0,
+          "solveMs": 31,
+          "verifyMs": 0
+        }
+      ],
+      "candidates": [
+        17,
+        3,
+        47,
+        36,
+        6,
+        77,
+        31,
+        39,
+        76,
+        75,
+        0,
+        1
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    },
+    {
+      "id": "dev-real-three-five-vs-one",
+      "round": 0,
+      "variant": "current",
+      "pass": true,
+      "preferred": true,
+      "proofRequired": true,
+      "selectedMaterialProof": true,
+      "selectedProofPlies": 5,
+      "fullLengthMaterialProof": true,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 1,
+      "materialClaims": [
+        {
+          "move": 44,
+          "verified": true,
+          "exact": true,
+          "exactScope": false,
+          "valid": true,
+          "leaves": 53,
+          "minNetCaptureDelta": 3,
+          "maxOwnCaptured": 1,
+          "maxPlies": 5
+        }
+      ],
+      "move": 44,
+      "difficulty": "hard",
+      "strategy": "material-priority-experiment-v1",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 9,
+      "ladderNodeLimit": 30000,
+      "shortForcing": false,
+      "tacticalExtension": 2,
+      "materialPriority": true,
+      "proofRollout": true,
+      "proofRolloutNodeLimit": 4000,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 506,
+      "ordinaryVisits": 0,
+      "depth": 1,
+      "elapsedMs": 168,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": false,
+      "score": 0.1,
+      "scoreUnit": "points",
+      "reason": "verified-local-priority",
+      "stopReason": "proof",
+      "review": null,
+      "priorityPolicy": {
+        "selected": true,
+        "reason": "verified-local-priority",
+        "move": 44,
+        "value": 0.05720238095238295,
+        "alternativeValue": 0.05720238095238295,
+        "globalGap": 0,
+        "uncertaintyAllowance": 6,
+        "minNetCaptureDelta": 3,
+        "materialAtRisk": 0,
+        "maxOwnCaptured": 1,
+        "source": "verified-three-ply",
+        "rating": 6.057202380952383,
+        "evaluated": 30,
+        "scope": "all-legal-root-moves"
+      },
+      "iterations": 0,
+      "extensions": 0,
+      "proofContinuations": 0,
+      "localProofMs": 140,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              34,
+              43,
+              42,
+              26
+            ],
+            "mode": "any",
+            "minNetGain": 1,
+            "color": 1,
+            "minPlies": 3
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                34,
+                43,
+                42,
+                26
+              ],
+              "mode": "any",
+              "minNetGain": 1,
+              "color": 1,
+              "minPlies": 3
+            },
+            "attacker": 1,
+            "region": [
+              8,
+              17,
+              35,
+              44
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              35
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 85,
+          "verifyNodes": 0,
+          "solveMs": 31,
+          "verifyMs": 0
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              34,
+              43,
+              42,
+              53
+            ],
+            "mode": "any",
+            "minNetGain": 1,
+            "color": 1,
+            "minPlies": 3
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                34,
+                43,
+                42,
+                53
+              ],
+              "mode": "any",
+              "minNetGain": 1,
+              "color": 1,
+              "minPlies": 3
+            },
+            "attacker": 1,
+            "region": [
+              35,
+              44,
+              62,
+              71
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              44
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 60,
+          "verifyNodes": 0,
+          "solveMs": 31,
+          "verifyMs": 0
+        },
+        {
+          "kind": "ladder",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              34,
+              43,
+              42
+            ],
+            "minNetGain": 1,
+            "color": 1
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                34,
+                43,
+                42
+              ],
+              "minNetGain": 1,
+              "color": 1
+            },
+            "attacker": 1,
+            "region": [
+              6,
+              8,
+              17,
+              31,
+              35,
+              37,
+              39,
+              44,
+              47,
+              59,
+              62,
+              71,
+              77,
+              79,
+              80
+            ],
+            "defenseScope": "full",
+            "maxPlies": 9,
+            "rootMoves": [
+              35
+            ],
+            "includePass": true,
+            "kind": "region-bounded",
+            "attackPolicy": "target-liberties-atari-v1"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 111,
+          "verifyNodes": 0,
+          "solveMs": 31,
+          "verifyMs": 0
+        },
+        {
+          "kind": "ladder",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              34,
+              43,
+              42
+            ],
+            "minNetGain": 1,
+            "color": 1
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                34,
+                43,
+                42
+              ],
+              "minNetGain": 1,
+              "color": 1
+            },
+            "attacker": 1,
+            "region": [
+              6,
+              8,
+              17,
+              31,
+              35,
+              37,
+              39,
+              44,
+              47,
+              59,
+              62,
+              71,
+              77,
+              79,
+              80
+            ],
+            "defenseScope": "full",
+            "maxPlies": 9,
+            "rootMoves": [
+              44
+            ],
+            "includePass": true,
+            "kind": "region-bounded",
+            "attackPolicy": "target-liberties-atari-v1"
+          },
+          "move": 44,
+          "line": [
+            44,
+            35,
+            17,
+            0,
+            44
+          ],
+          "solveNodes": 110,
+          "verifyNodes": 110,
+          "solveMs": 31,
+          "verifyMs": 15,
+          "frontierScore": 1.1116468253968237,
+          "minNetCaptureDelta": 3,
+          "maxOwnCaptured": 1,
+          "plies": 3,
+          "maxPlies": 5,
+          "elapsedMs": 46
+        }
+      ],
+      "candidates": [
+        17,
+        3,
+        47,
+        36,
+        6,
+        77,
+        31,
+        39,
+        76,
+        75,
+        0,
+        1,
+        44
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    },
+    {
+      "id": "dev-real-two-five-external",
+      "round": 0,
+      "variant": "baseline",
+      "pass": false,
+      "preferred": false,
+      "proofRequired": true,
+      "selectedMaterialProof": false,
+      "selectedProofPlies": null,
+      "fullLengthMaterialProof": false,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 0,
+      "materialClaims": [],
+      "move": 65,
+      "difficulty": "hard",
+      "strategy": "proof-guided-stable-v6",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 0,
+      "ladderNodeLimit": 0,
+      "shortForcing": false,
+      "tacticalExtension": 1,
+      "materialPriority": false,
+      "proofRollout": false,
+      "proofRolloutNodeLimit": 0,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 37108,
+      "ordinaryVisits": 36902,
+      "depth": 7,
+      "elapsedMs": 3284,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": false,
+      "score": 13.4,
+      "scoreUnit": "points",
+      "reason": "search",
+      "stopReason": "depth-cap",
+      "review": null,
+      "priorityPolicy": {
+        "selected": false,
+        "reason": "no-verified-material-policy",
+        "evaluated": 0,
+        "scope": "all-legal-root-moves"
+      },
+      "iterations": 7,
+      "extensions": 4613,
+      "proofContinuations": 35,
+      "localProofMs": 66,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              63,
+              72
+            ],
+            "minNetGain": 1,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                63,
+                72
+              ],
+              "minNetGain": 1,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              45,
+              54,
+              65,
+              73
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              54,
+              73
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 130,
+          "verifyNodes": 0,
+          "solveMs": 31,
+          "verifyMs": 0
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "escape",
+            "targets": [
+              64
+            ],
+            "liberties": 3,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "escape",
+              "targets": [
+                64
+              ],
+              "liberties": 3,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              54,
+              65,
+              66,
+              73
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              65,
+              73
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 65,
+          "line": [
+            65,
+            0,
+            54
+          ],
+          "solveNodes": 38,
+          "verifyNodes": 38,
+          "solveMs": 32,
+          "verifyMs": 2,
+          "frontierScore": 14.298511904761904,
+          "minNetCaptureDelta": 0,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 34
+        }
+      ],
+      "candidates": [
+        73,
+        65,
+        66,
+        76,
+        34,
+        4,
+        5,
+        45,
+        52,
+        53
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    },
+    {
+      "id": "dev-real-two-five-external",
+      "round": 0,
+      "variant": "current",
+      "pass": true,
+      "preferred": true,
+      "proofRequired": true,
+      "selectedMaterialProof": true,
+      "selectedProofPlies": 5,
+      "fullLengthMaterialProof": true,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 1,
+      "materialClaims": [
+        {
+          "move": 54,
+          "verified": true,
+          "exact": false,
+          "exactScope": false,
+          "valid": true,
+          "leaves": 35,
+          "minNetCaptureDelta": 1,
+          "maxOwnCaptured": 1,
+          "maxPlies": 5
+        },
+        {
+          "move": 73,
+          "verified": true,
+          "exact": true,
+          "exactScope": false,
+          "valid": true,
+          "leaves": 35,
+          "minNetCaptureDelta": 2,
+          "maxOwnCaptured": 1,
+          "maxPlies": 5
+        }
+      ],
+      "move": 73,
+      "difficulty": "hard",
+      "strategy": "material-priority-experiment-v1",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 9,
+      "ladderNodeLimit": 30000,
+      "shortForcing": false,
+      "tacticalExtension": 2,
+      "materialPriority": true,
+      "proofRollout": true,
+      "proofRolloutNodeLimit": 4000,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 556,
+      "ordinaryVisits": 0,
+      "depth": 1,
+      "elapsedMs": 156,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": false,
+      "score": 15.3,
+      "scoreUnit": "points",
+      "reason": "verified-material-priority",
+      "stopReason": "verified-material-priority",
+      "review": null,
+      "priorityPolicy": {
+        "selected": true,
+        "reason": "verified-material-priority",
+        "move": 73,
+        "value": 15.323511904761903,
+        "alternativeValue": 16.653511904761906,
+        "globalGap": 1.3300000000000036,
+        "uncertaintyAllowance": null,
+        "minNetCaptureDelta": 2,
+        "materialAtRisk": 0,
+        "maxOwnCaptured": 1,
+        "source": "bounded-material-guarantee-v1",
+        "comparison": "all-legal-full-defense-actual-net-capture",
+        "certainty": "bounded-material-not-wdl",
+        "materialGuarantees": [
+          {
+            "move": 54,
+            "kind": "ladder",
+            "minNetCaptureDelta": 1,
+            "maxOwnCaptured": 1,
+            "maxPlies": 5
+          },
+          {
+            "move": 73,
+            "kind": "ladder",
+            "minNetCaptureDelta": 2,
+            "maxOwnCaptured": 1,
+            "maxPlies": 5
+          }
+        ],
+        "evaluated": 20,
+        "scope": "all-legal-root-moves"
+      },
+      "iterations": 0,
+      "extensions": 0,
+      "proofContinuations": 0,
+      "localProofMs": 128,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              63,
+              72
+            ],
+            "minNetGain": 1,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                63,
+                72
+              ],
+              "minNetGain": 1,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              45,
+              54,
+              65,
+              73
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              54,
+              73
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 130,
+          "verifyNodes": 0,
+          "solveMs": 32,
+          "verifyMs": 0
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "escape",
+            "targets": [
+              64
+            ],
+            "liberties": 3,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "escape",
+              "targets": [
+                64
+              ],
+              "liberties": 3,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              54,
+              65,
+              66,
+              73
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              65,
+              73
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 65,
+          "line": [
+            65,
+            0,
+            54
+          ],
+          "solveNodes": 38,
+          "verifyNodes": 38,
+          "solveMs": 31,
+          "verifyMs": 2,
+          "frontierScore": 14.298511904761904,
+          "minNetCaptureDelta": 0,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 33
+        },
+        {
+          "kind": "ladder",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              63,
+              72
+            ],
+            "minNetGain": 1,
+            "color": 2
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                63,
+                72
+              ],
+              "minNetGain": 1,
+              "color": 2
+            },
+            "attacker": 2,
+            "region": [
+              36,
+              45,
+              54,
+              65,
+              66,
+              68,
+              73,
+              76
+            ],
+            "defenseScope": "full",
+            "maxPlies": 9,
+            "rootMoves": [
+              54
+            ],
+            "includePass": true,
+            "kind": "region-bounded",
+            "attackPolicy": "target-liberties-atari-v1"
+          },
+          "move": 54,
+          "line": [
+            54,
+            45,
+            73,
+            0,
+            54
+          ],
+          "solveNodes": 74,
+          "verifyNodes": 74,
+          "solveMs": 28,
+          "verifyMs": 3,
+          "frontierScore": 14.837956349206348,
+          "minNetCaptureDelta": 1,
+          "maxOwnCaptured": 1,
+          "plies": 3,
+          "maxPlies": 5,
+          "elapsedMs": 31
+        },
+        {
+          "kind": "ladder",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              63,
+              72
+            ],
+            "minNetGain": 1,
+            "color": 2
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                63,
+                72
+              ],
+              "minNetGain": 1,
+              "color": 2
+            },
+            "attacker": 2,
+            "region": [
+              36,
+              45,
+              54,
+              65,
+              66,
+              68,
+              73,
+              76
+            ],
+            "defenseScope": "full",
+            "maxPlies": 9,
+            "rootMoves": [
+              73
+            ],
+            "includePass": true,
+            "kind": "region-bounded",
+            "attackPolicy": "target-liberties-atari-v1"
+          },
+          "move": 73,
+          "line": [
+            73,
+            54,
+            36,
+            0,
+            45
+          ],
+          "solveNodes": 108,
+          "verifyNodes": 74,
+          "solveMs": 28,
+          "verifyMs": 3,
+          "frontierScore": 16.317956349206348,
+          "minNetCaptureDelta": 2,
+          "maxOwnCaptured": 1,
+          "plies": 3,
+          "maxPlies": 5,
+          "elapsedMs": 31
+        }
+      ],
+      "candidates": [
+        73,
+        65,
+        66,
+        76,
+        34,
+        4,
+        5,
+        45,
+        52,
+        53,
+        54
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    },
+    {
+      "id": "dev-real-eight-five-vs-one",
+      "round": 0,
+      "variant": "baseline",
+      "pass": false,
+      "preferred": true,
+      "proofRequired": true,
+      "selectedMaterialProof": false,
+      "selectedProofPlies": null,
+      "fullLengthMaterialProof": false,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 0,
+      "materialClaims": [],
+      "move": 42,
+      "difficulty": "hard",
+      "strategy": "proof-guided-stable-v6",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 0,
+      "ladderNodeLimit": 0,
+      "shortForcing": false,
+      "tacticalExtension": 1,
+      "materialPriority": false,
+      "proofRollout": false,
+      "proofRolloutNodeLimit": 0,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 45000,
+      "ordinaryVisits": 44701,
+      "depth": 6,
+      "elapsedMs": 3724,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": true,
+      "score": 21.9,
+      "scoreUnit": "points",
+      "reason": "budget",
+      "stopReason": "node-limit",
+      "review": null,
+      "priorityPolicy": null,
+      "iterations": 6,
+      "extensions": 9431,
+      "proofContinuations": 0,
+      "localProofMs": 64,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              35,
+              44,
+              53,
+              52,
+              51,
+              50,
+              49,
+              62,
+              70
+            ],
+            "mode": "any",
+            "minNetGain": 1,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                35,
+                44,
+                53,
+                52,
+                51,
+                50,
+                49,
+                62,
+                70
+              ],
+              "mode": "any",
+              "minNetGain": 1,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              32,
+              39,
+              42,
+              71,
+              78,
+              79,
+              80
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              71
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 100,
+          "verifyNodes": 0,
+          "solveMs": 32,
+          "verifyMs": 0
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              35,
+              44,
+              53,
+              52,
+              51,
+              50,
+              49,
+              62
+            ],
+            "minNetGain": 1,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                35,
+                44,
+                53,
+                52,
+                51,
+                50,
+                49,
+                62
+              ],
+              "minNetGain": 1,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              32,
+              39,
+              42,
+              71,
+              80
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              42,
+              71
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 199,
+          "verifyNodes": 0,
+          "solveMs": 31,
+          "verifyMs": 0
+        }
+      ],
+      "candidates": [
+        77,
+        42,
+        73,
+        63,
+        38,
+        39,
+        79,
+        13,
+        21,
+        4,
+        5,
+        75,
+        8
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    },
+    {
+      "id": "dev-real-eight-five-vs-one",
+      "round": 0,
+      "variant": "current",
+      "pass": true,
+      "preferred": true,
+      "proofRequired": true,
+      "selectedMaterialProof": true,
+      "selectedProofPlies": 7,
+      "fullLengthMaterialProof": true,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 1,
+      "materialClaims": [
+        {
+          "move": 42,
+          "verified": true,
+          "exact": true,
+          "exactScope": false,
+          "valid": true,
+          "leaves": 67,
+          "minNetCaptureDelta": 8,
+          "maxOwnCaptured": 1,
+          "maxPlies": 7
+        },
+        {
+          "move": 71,
+          "verified": true,
+          "exact": false,
+          "exactScope": false,
+          "valid": true,
+          "leaves": 47,
+          "minNetCaptureDelta": 7,
+          "maxOwnCaptured": 1,
+          "maxPlies": 5
+        }
+      ],
+      "move": 42,
+      "difficulty": "hard",
+      "strategy": "material-priority-experiment-v1",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 9,
+      "ladderNodeLimit": 30000,
+      "shortForcing": false,
+      "tacticalExtension": 2,
+      "materialPriority": true,
+      "proofRollout": true,
+      "proofRolloutNodeLimit": 4000,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 802,
+      "ordinaryVisits": 0,
+      "depth": 1,
+      "elapsedMs": 171,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": false,
+      "score": 19.4,
+      "scoreUnit": "points",
+      "reason": "verified-material-priority",
+      "stopReason": "verified-material-priority",
+      "review": null,
+      "priorityPolicy": {
+        "selected": true,
+        "reason": "verified-material-priority",
+        "move": 42,
+        "value": 19.401111111111106,
+        "alternativeValue": 19.50236111111111,
+        "globalGap": 0.10125000000000384,
+        "uncertaintyAllowance": null,
+        "minNetCaptureDelta": 8,
+        "materialAtRisk": 0,
+        "maxOwnCaptured": 1,
+        "source": "bounded-material-guarantee-v1",
+        "comparison": "all-legal-full-defense-actual-net-capture",
+        "certainty": "bounded-material-not-wdl",
+        "materialGuarantees": [
+          {
+            "move": 42,
+            "kind": "ladder",
+            "minNetCaptureDelta": 8,
+            "maxOwnCaptured": 1,
+            "maxPlies": 7
+          },
+          {
+            "move": 71,
+            "kind": "ladder",
+            "minNetCaptureDelta": 7,
+            "maxOwnCaptured": 1,
+            "maxPlies": 5
+          }
+        ],
+        "evaluated": 27,
+        "scope": "all-legal-root-moves"
+      },
+      "iterations": 0,
+      "extensions": 0,
+      "proofContinuations": 0,
+      "localProofMs": 139,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              35,
+              44,
+              53,
+              52,
+              51,
+              50,
+              49,
+              62,
+              70
+            ],
+            "mode": "any",
+            "minNetGain": 1,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                35,
+                44,
+                53,
+                52,
+                51,
+                50,
+                49,
+                62,
+                70
+              ],
+              "mode": "any",
+              "minNetGain": 1,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              32,
+              39,
+              42,
+              71,
+              78,
+              79,
+              80
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              71
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 100,
+          "verifyNodes": 0,
+          "solveMs": 32,
+          "verifyMs": 0
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              35,
+              44,
+              53,
+              52,
+              51,
+              50,
+              49,
+              62
+            ],
+            "minNetGain": 1,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "unknown",
+          "verified": false,
+          "reason": "depth-limit",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                35,
+                44,
+                53,
+                52,
+                51,
+                50,
+                49,
+                62
+              ],
+              "minNetGain": 1,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              32,
+              39,
+              42,
+              71,
+              80
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              42,
+              71
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": null,
+          "line": [],
+          "solveNodes": 199,
+          "verifyNodes": 0,
+          "solveMs": 30,
+          "verifyMs": 0
+        },
+        {
+          "kind": "ladder",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              35,
+              44,
+              53,
+              52,
+              51,
+              50,
+              49,
+              62
+            ],
+            "minNetGain": 1,
+            "color": 2
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                35,
+                44,
+                53,
+                52,
+                51,
+                50,
+                49,
+                62
+              ],
+              "minNetGain": 1,
+              "color": 2
+            },
+            "attacker": 2,
+            "region": [
+              4,
+              5,
+              6,
+              8,
+              13,
+              21,
+              32,
+              36,
+              38,
+              39,
+              42,
+              45,
+              54,
+              56,
+              71,
+              75,
+              77,
+              78,
+              79,
+              80
+            ],
+            "defenseScope": "full",
+            "maxPlies": 9,
+            "rootMoves": [
+              42
+            ],
+            "includePass": true,
+            "kind": "region-bounded",
+            "attackPolicy": "target-liberties-atari-v1"
+          },
+          "move": 42,
+          "line": [
+            42,
+            71,
+            80,
+            79,
+            78,
+            1,
+            80
+          ],
+          "solveNodes": 140,
+          "verifyNodes": 140,
+          "solveMs": 3,
+          "verifyMs": 27,
+          "frontierScore": 22.69083333333333,
+          "minNetCaptureDelta": 8,
+          "maxOwnCaptured": 1,
+          "plies": 3,
+          "maxPlies": 7,
+          "elapsedMs": 30
+        },
+        {
+          "kind": "ladder",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              35,
+              44,
+              53,
+              52,
+              51,
+              50,
+              49,
+              62
+            ],
+            "minNetGain": 1,
+            "color": 2
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                35,
+                44,
+                53,
+                52,
+                51,
+                50,
+                49,
+                62
+              ],
+              "minNetGain": 1,
+              "color": 2
+            },
+            "attacker": 2,
+            "region": [
+              4,
+              5,
+              6,
+              8,
+              13,
+              21,
+              32,
+              36,
+              38,
+              39,
+              42,
+              45,
+              54,
+              56,
+              71,
+              75,
+              77,
+              78,
+              79,
+              80
+            ],
+            "defenseScope": "full",
+            "maxPlies": 9,
+            "rootMoves": [
+              71
+            ],
+            "includePass": true,
+            "kind": "region-bounded",
+            "attackPolicy": "target-liberties-atari-v1"
+          },
+          "move": 71,
+          "line": [
+            71,
+            80,
+            42,
+            1,
+            71
+          ],
+          "solveNodes": 98,
+          "verifyNodes": 98,
+          "solveMs": 32,
+          "verifyMs": 4,
+          "frontierScore": 21.81583333333333,
+          "minNetCaptureDelta": 7,
+          "maxOwnCaptured": 1,
+          "plies": 3,
+          "maxPlies": 5,
+          "elapsedMs": 35
+        }
+      ],
+      "candidates": [
+        77,
+        42,
+        73,
+        63,
+        38,
+        39,
+        79,
+        13,
+        21,
+        4,
+        5,
+        75,
+        8,
+        71
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    },
+    {
+      "id": "dev-real-immediate-four-control",
+      "round": 0,
+      "variant": "baseline",
+      "pass": true,
+      "preferred": true,
+      "proofRequired": false,
+      "selectedMaterialProof": false,
+      "selectedProofPlies": null,
+      "fullLengthMaterialProof": false,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 0,
+      "materialClaims": [],
+      "move": 76,
+      "difficulty": "hard",
+      "strategy": "proof-guided-stable-v6",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 0,
+      "ladderNodeLimit": 0,
+      "shortForcing": false,
+      "tacticalExtension": 1,
+      "materialPriority": false,
+      "proofRollout": false,
+      "proofRolloutNodeLimit": 0,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 467,
+      "ordinaryVisits": 0,
+      "depth": 1,
+      "elapsedMs": 95,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": false,
+      "score": 7.7,
+      "scoreUnit": "points",
+      "reason": "verified-local-priority",
+      "stopReason": "proof",
+      "review": null,
+      "priorityPolicy": {
+        "selected": true,
+        "reason": "verified-local-priority",
+        "move": 76,
+        "value": 7.729464285714286,
+        "alternativeValue": 4.114861111111111,
+        "globalGap": -3.6146031746031753,
+        "uncertaintyAllowance": 8,
+        "minNetCaptureDelta": 4,
+        "materialAtRisk": 0,
+        "maxOwnCaptured": 0,
+        "source": "verified-three-ply",
+        "rating": 15.729464285714286,
+        "evaluated": 49,
+        "scope": "all-legal-root-moves"
+      },
+      "iterations": 0,
+      "extensions": 0,
+      "proofContinuations": 0,
+      "localProofMs": 67,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "escape",
+            "targets": [
+              32,
+              33,
+              41,
+              50,
+              49
+            ],
+            "liberties": 3,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "escape",
+              "targets": [
+                32,
+                33,
+                41,
+                50,
+                49
+              ],
+              "liberties": 3,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              14,
+              15,
+              23,
+              25,
+              34,
+              35,
+              39,
+              43,
+              52,
+              76
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              23,
+              34,
+              76
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 23,
+          "line": [
+            23,
+            0,
+            14
+          ],
+          "solveNodes": 102,
+          "verifyNodes": 100,
+          "solveMs": 17,
+          "verifyMs": 14,
+          "frontierScore": 3.4607142857142863,
+          "minNetCaptureDelta": 0,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 31
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              58,
+              59,
+              68,
+              77
+            ],
+            "minNetGain": 1,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                58,
+                59,
+                68,
+                77
+              ],
+              "minNetGain": 1,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              61,
+              66,
+              70,
+              75,
+              76,
+              79
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              76
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 76,
+          "line": [
+            76,
+            0,
+            61
+          ],
+          "solveNodes": 108,
+          "verifyNodes": 108,
+          "solveMs": 31,
+          "verifyMs": 4,
+          "frontierScore": 6.240555555555555,
+          "minNetCaptureDelta": 4,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 34
+        }
+      ],
+      "candidates": [
+        76,
+        66,
+        43,
+        52,
+        34,
+        55,
+        11,
+        61,
+        15,
+        25,
+        12,
+        23
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    },
+    {
+      "id": "dev-real-immediate-four-control",
+      "round": 0,
+      "variant": "current",
+      "pass": true,
+      "preferred": true,
+      "proofRequired": false,
+      "selectedMaterialProof": false,
+      "selectedProofPlies": null,
+      "fullLengthMaterialProof": false,
+      "scopeConflict": false,
+      "verifiedMaterialProofs": 2,
+      "materialClaims": [
+        {
+          "move": 43,
+          "verified": true,
+          "exact": true,
+          "exactScope": false,
+          "valid": true,
+          "leaves": 139,
+          "minNetCaptureDelta": 2,
+          "maxOwnCaptured": 0,
+          "maxPlies": 7
+        },
+        {
+          "move": 52,
+          "verified": true,
+          "exact": true,
+          "exactScope": false,
+          "valid": true,
+          "leaves": 139,
+          "minNetCaptureDelta": 2,
+          "maxOwnCaptured": 0,
+          "maxPlies": 7
+        }
+      ],
+      "move": 76,
+      "difficulty": "hard",
+      "strategy": "material-priority-experiment-v1",
+      "global": false,
+      "useCandidateSummary": true,
+      "ladderMaxPlies": 9,
+      "ladderNodeLimit": 30000,
+      "shortForcing": false,
+      "tacticalExtension": 2,
+      "materialPriority": true,
+      "proofRollout": true,
+      "proofRolloutNodeLimit": 4000,
+      "proofRolloutNodes": 0,
+      "proofRolloutAttempts": 0,
+      "proofRolloutCompleted": 0,
+      "nodes": 1603,
+      "ordinaryVisits": 0,
+      "depth": 1,
+      "elapsedMs": 196,
+      "budgetMs": 10000,
+      "nodeLimit": 45000,
+      "budgetReached": false,
+      "nodeReached": false,
+      "score": 7.7,
+      "scoreUnit": "points",
+      "reason": "verified-material-priority",
+      "stopReason": "verified-material-priority",
+      "review": null,
+      "priorityPolicy": {
+        "selected": true,
+        "reason": "verified-material-priority",
+        "move": 76,
+        "value": 7.729464285714286,
+        "alternativeValue": 4.114861111111111,
+        "globalGap": -3.6146031746031753,
+        "uncertaintyAllowance": null,
+        "minNetCaptureDelta": 4,
+        "materialAtRisk": 0,
+        "maxOwnCaptured": 0,
+        "source": "bounded-material-guarantee-v1",
+        "comparison": "all-legal-full-defense-actual-net-capture",
+        "certainty": "bounded-material-not-wdl",
+        "materialGuarantees": [
+          {
+            "move": 76,
+            "kind": "local",
+            "minNetCaptureDelta": 4,
+            "maxOwnCaptured": 0,
+            "maxPlies": 3
+          },
+          {
+            "move": 43,
+            "kind": "ladder",
+            "minNetCaptureDelta": 2,
+            "maxOwnCaptured": 0,
+            "maxPlies": 7
+          },
+          {
+            "move": 52,
+            "kind": "ladder",
+            "minNetCaptureDelta": 2,
+            "maxOwnCaptured": 0,
+            "maxPlies": 7
+          }
+        ],
+        "evaluated": 49,
+        "scope": "all-legal-root-moves"
+      },
+      "iterations": 0,
+      "extensions": 0,
+      "proofContinuations": 0,
+      "localProofMs": 167,
+      "localProofs": [
+        {
+          "kind": "local",
+          "goal": {
+            "type": "escape",
+            "targets": [
+              32,
+              33,
+              41,
+              50,
+              49
+            ],
+            "liberties": 3,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "escape",
+              "targets": [
+                32,
+                33,
+                41,
+                50,
+                49
+              ],
+              "liberties": 3,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              14,
+              15,
+              23,
+              25,
+              34,
+              35,
+              39,
+              43,
+              52,
+              76
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              23,
+              34,
+              76
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 23,
+          "line": [
+            23,
+            0,
+            14
+          ],
+          "solveNodes": 102,
+          "verifyNodes": 100,
+          "solveMs": 32,
+          "verifyMs": 15,
+          "frontierScore": 3.4607142857142863,
+          "minNetCaptureDelta": 0,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 47
+        },
+        {
+          "kind": "local",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              58,
+              59,
+              68,
+              77
+            ],
+            "minNetGain": 1,
+            "color": 2,
+            "minPlies": 3
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                58,
+                59,
+                68,
+                77
+              ],
+              "minNetGain": 1,
+              "color": 2,
+              "minPlies": 3
+            },
+            "attacker": 2,
+            "region": [
+              61,
+              66,
+              70,
+              75,
+              76,
+              79
+            ],
+            "defenseScope": "full",
+            "maxPlies": 3,
+            "rootMoves": [
+              76
+            ],
+            "includePass": true,
+            "kind": "region-bounded"
+          },
+          "move": 76,
+          "line": [
+            76,
+            0,
+            61
+          ],
+          "solveNodes": 108,
+          "verifyNodes": 108,
+          "solveMs": 31,
+          "verifyMs": 3,
+          "frontierScore": 6.240555555555555,
+          "minNetCaptureDelta": 4,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 3,
+          "elapsedMs": 34
+        },
+        {
+          "kind": "ladder",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              42,
+              51
+            ],
+            "minNetGain": 1,
+            "color": 2
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                42,
+                51
+              ],
+              "minNetGain": 1,
+              "color": 2
+            },
+            "attacker": 2,
+            "region": [
+              5,
+              6,
+              7,
+              13,
+              14,
+              15,
+              17,
+              21,
+              23,
+              25,
+              26,
+              29,
+              34,
+              35,
+              38,
+              39,
+              43,
+              44,
+              52,
+              53,
+              61,
+              62,
+              66,
+              70,
+              71,
+              76,
+              79,
+              80
+            ],
+            "defenseScope": "full",
+            "maxPlies": 9,
+            "rootMoves": [
+              43
+            ],
+            "includePass": true,
+            "kind": "region-bounded",
+            "attackPolicy": "target-liberties-atari-v1"
+          },
+          "move": 43,
+          "line": [
+            43,
+            52,
+            61,
+            53,
+            44,
+            0,
+            62
+          ],
+          "solveNodes": 284,
+          "verifyNodes": 284,
+          "solveMs": 28,
+          "verifyMs": 18,
+          "frontierScore": 5.868333333333333,
+          "minNetCaptureDelta": 2,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 7,
+          "elapsedMs": 46
+        },
+        {
+          "kind": "ladder",
+          "goal": {
+            "type": "capture",
+            "targets": [
+              42,
+              51
+            ],
+            "minNetGain": 1,
+            "color": 2
+          },
+          "status": "win",
+          "verified": true,
+          "reason": "verified-local-goal",
+          "scope": {
+            "goal": {
+              "type": "capture",
+              "targets": [
+                42,
+                51
+              ],
+              "minNetGain": 1,
+              "color": 2
+            },
+            "attacker": 2,
+            "region": [
+              5,
+              6,
+              7,
+              13,
+              14,
+              15,
+              17,
+              21,
+              23,
+              25,
+              26,
+              29,
+              34,
+              35,
+              38,
+              39,
+              43,
+              44,
+              52,
+              53,
+              61,
+              62,
+              66,
+              70,
+              71,
+              76,
+              79,
+              80
+            ],
+            "defenseScope": "full",
+            "maxPlies": 9,
+            "rootMoves": [
+              52
+            ],
+            "includePass": true,
+            "kind": "region-bounded",
+            "attackPolicy": "target-liberties-atari-v1"
+          },
+          "move": 52,
+          "line": [
+            52,
+            43,
+            34,
+            44,
+            35,
+            0,
+            53
+          ],
+          "solveNodes": 284,
+          "verifyNodes": 284,
+          "solveMs": 28,
+          "verifyMs": 9,
+          "frontierScore": 5.868333333333333,
+          "minNetCaptureDelta": 2,
+          "maxOwnCaptured": 0,
+          "plies": 3,
+          "maxPlies": 7,
+          "elapsedMs": 37
+        }
+      ],
+      "candidates": [
+        76,
+        66,
+        43,
+        52,
+        34,
+        55,
+        11,
+        61,
+        15,
+        25,
+        12,
+        23
+      ],
+      "maxDepth": 7,
+      "cacheHits": 0
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "passed": 1,
+      "total": 7,
+      "longWins": 0,
+      "shortControls": 1,
+      "selectedMaterialProofs": 0,
+      "shorterMaterialProofs": 0,
+      "scopeConflicts": 0,
+      "meanMs": 2118.29
+    },
+    "current": {
+      "passed": 7,
+      "total": 7,
+      "longWins": 6,
+      "shortControls": 1,
+      "selectedMaterialProofs": 6,
+      "shorterMaterialProofs": 0,
+      "scopeConflicts": 0,
+      "meanMs": 165.43
+    }
+  },
+  "note": "DEV only. A positive pass requires the frozen preferred long root and a verified certificate meeting its declared actual-net threshold. proofPlies is the minimum required five/seven/nine-ply depth, not the solver cap; a sound longer certificate still qualifies. The attack region may be wider; an off-answer wider proof is reported as scopeConflict, not reclassified as a pass. shorterMaterialProofs are separate. A control pass requires the independently preferred immediate capture. This bounded comparison is not full-board WDL. No HOLDOUT is read or run."
+}

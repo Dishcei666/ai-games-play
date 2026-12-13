@@ -25,7 +25,7 @@
       <nav class="site-nav" id="siteNav" aria-label="主导航"><a href="${url('index.html')}" ${page === 'home' ? 'aria-current="page"' : ''}>游戏大厅</a>${games.map(g => `<a href="${gameUrl(g.id)}" ${page === g.id ? 'aria-current="page"' : ''}>${g.name}${g.ready ? '' : '<span class="nav-soon">筹备</span>'}</a>`).join('')}</nav>
       <button class="site-nav-step" id="navNext" type="button" aria-label="向右浏览游戏" aria-controls="siteNav" hidden><span aria-hidden="true">›</span></button>
     </div>
-    <div class="site-header-end"><button class="site-menu-button" type="button" id="allGamesButton" aria-haspopup="dialog" aria-controls="collectionMenu" aria-expanded="false">全部游戏 <span aria-hidden="true">⌄</span></button></div>`;
+    <div class="site-header-end"><button class="site-menu-button" type="button" id="allGamesButton" aria-haspopup="dialog" aria-controls="collectionMenu" aria-expanded="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="5" height="5" rx="1"/><rect x="10" y="1" width="5" height="5" rx="1"/><rect x="1" y="10" width="5" height="5" rx="1"/><rect x="10" y="10" width="5" height="5" rx="1"/></svg>全部游戏</button></div>`;
   const navigation = host.querySelector('.site-nav'), activeLink = navigation.querySelector('[aria-current="page"]');
   const rail = document.getElementById('siteNavRail');
   const previous = document.getElementById('navPrevious'), next = document.getElementById('navNext');
@@ -52,7 +52,7 @@
   next.addEventListener('click', () => scrollNavigation(1));
   navigation.addEventListener('scroll', updateNavigation, { passive: true });
   navigation.addEventListener('wheel', event => {
-    if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
     const direction = Math.sign(event.deltaY);
     if (!direction || (direction < 0 ? previous.disabled : next.disabled)) return;
     const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? navigation.clientWidth : 1;
@@ -72,8 +72,9 @@
   dialog.id = 'collectionMenu';
   dialog.className = 'collection-dialog';
   dialog.setAttribute('aria-labelledby', 'collectionMenuTitle');
-  dialog.innerHTML = `<div class="collection-dialog-head"><div><h2 id="collectionMenuTitle">选一款，开始一局</h2><p>${readyCount} 款已开放 · ${games.length - readyCount} 款筹备中</p></div><button class="collection-close" type="button" aria-label="关闭游戏菜单">×</button></div>
-    <div class="collection-menu-grid">${games.map(g => `<a class="collection-menu-item" href="${gameUrl(g.id)}" ${page === g.id ? 'aria-current="page"' : ''}><img src="${url('assets/' + g.id + '-preview.svg')}" alt="" width="104" height="74"><div><strong>${g.name}</strong><small>${g.summary}</small><small class="collection-item-status">${g.ready ? '进入游戏 →' : '筹备中 · 查看说明'}</small></div></a>`).join('')}</div>`;
+  const pending = games.length - readyCount;
+  dialog.innerHTML = `<div class="collection-dialog-head"><div><h2 id="collectionMenuTitle">全部游戏</h2><p>${readyCount} 款已开放${pending ? ` · ${pending} 款筹备中` : ''}</p></div><button class="collection-close" type="button" aria-label="关闭游戏菜单">×</button></div>
+    <div class="collection-menu-grid">${games.map(g => `<a class="collection-menu-item" href="${gameUrl(g.id)}" ${page === g.id ? 'aria-current="page"' : ''}><img src="${url('assets/' + g.id + '-preview.svg')}" alt="" width="68" height="54"><div><strong>${g.name}</strong><small>${!g.ready ? '筹备中' : page === g.id ? '当前游戏' : g.category}</small></div></a>`).join('')}</div>`;
   document.body.append(dialog);
   const button = document.getElementById('allGamesButton');
   button.addEventListener('click', () => { document.dispatchEvent(new CustomEvent('collection-menu-change', { detail: { open: true } })); dialog.showModal(); button.setAttribute('aria-expanded', 'true'); });

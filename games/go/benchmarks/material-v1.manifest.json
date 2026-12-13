@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "id": "go-material-dev-v1-20261111",
+  "dataset": "material-v1.json",
+  "sha256": "574cb1a6ebfde122eb94db460a29a4fb45372c3d05f27d50b4c9065c45dd3161",
+  "oracle": "material-finite-oracle-v1",
+  "oracleSha256": "b43468d0d27c096303345e259cdabb6c61f0c5f7550c734e0e42c623460d6675",
+  "generatorSha256": "6ad44a0304933982cefc334f0e32814332506c9f1f4e00f6b40585c11c631345",
+  "sourceSha256": "c8b51f2ae1ea1a86a71b81a790514e4e073e84ded2fac72ea96ab5a45fb9b393",
+  "rulesSha256": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+  "cases": 4,
+  "dev": 4,
+  "holdout": 0,
+  "positive": 2,
+  "negative": 2
+}

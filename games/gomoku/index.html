@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f1efe7">
   <title>五子棋 · AI 游戏集</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/site.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="../../assets/shared/new-game.css">
-</head>
+  <link rel="stylesheet" href="../../assets/shared/chess.css"></head>
 <body data-page="gomoku">
   <div id="siteHeader"></div>
   <main class="play-layout" aria-label="五子棋对战">
     <section class="play-stage gomoku-stage" aria-label="五子棋棋盘区域">
       <div class="board-surface">
         <div class="board-caption"><span>五子棋</span><span id="boardThinking" class="board-thinking" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><span id="boardThinkingText">AI Thinking...</span></span><span id="boardSizeLabel">19 × 19</span></div>
-        <div class="board-area game-pause-region"><div class="board-wrap" id="boardFrame" data-pause-blur><div id="board" class="board" role="grid" aria-label="15乘15五子棋棋盘"></div></div><div id="pauseCover" class="board-pause game-pause-cover" role="region" aria-label="棋局已暂停" hidden><div class="pause-card game-pause-card"><span class="pause-symbol game-pause-symbol" aria-hidden="true">Ⅱ</span><h2>棋局已暂停</h2><p>计时与电脑思考均已暂停。</p><button id="resumeBtn" class="button primary" type="button">继续对局</button><small>P / Esc 继续</small></div></div></div>
+        <div class="board-area game-pause-region"><div class="board-wrap" id="boardFrame" data-pause-blur><div id="board" class="board" role="grid" aria-label="19乘19五子棋棋盘"></div></div><div id="pauseCover" class="board-pause game-pause-cover" role="region" aria-label="棋局已暂停" hidden><div class="pause-card game-pause-card"><span class="pause-symbol game-pause-symbol" aria-hidden="true">Ⅱ</span><h2>棋局已暂停</h2><p>计时与电脑思考均已暂停。</p><button id="resumeBtn" class="button primary" type="button">继续对局</button><small>P / Esc 继续</small></div></div></div>
         <div class="board-legend"><span><i class="mini-stone black"></i><span id="blackLabel">你 · 黑子</span></span><span><i class="mini-stone white"></i><span id="whiteLabel">Nova · 白子</span></span><span class="board-instruction">点击交叉点落子</span></div>
       </div>
     </section>
@@ -26,7 +27,7 @@
         <p class="status-text" id="statusText">你的回合</p><p class="status-detail" id="statusDetail">黑子先行，连续五子即可获胜。</p>
         <div class="player-clock" id="playerClock" hidden><div><span class="player-clock-title">你的本手倒计时</span><span id="playerClockStatus" class="player-clock-status">每手 15 秒 · 首次超时警告</span></div><strong id="playerTimeLeft" role="timer" aria-live="off" aria-label="本手剩余时间">15.0<span> 秒</span></strong></div>
         <p class="timeout-warning" id="playerTimeoutWarning" role="status" aria-live="polite" hidden>⚠ 已用 1 次超时警告 · 本局再次超时将判负。</p>
-        <div class="match-metrics"><span>落子 <b id="moveCount">0</b></span><span>回合 <b id="turnCount">1</b></span><span>AI <b id="aiState">READY</b></span></div>
+        <div class="match-metrics"><span>落子 <b id="moveCount">0</b></span><span>回合 <b id="turnCount">1</b></span><span id="aiMetric">AI <b id="aiState">READY</b></span></div>
         <div class="match-actions"><button class="button primary" id="resetBtn" type="button">新对局</button><button class="button" id="pauseBtn" type="button" aria-pressed="false" aria-controls="pauseCover">Ⅱ 暂停</button><button class="button" id="hintBtn" type="button" title="即时参考：优先成五或挡五，其余按局部棋形评分，不保证最优">提示</button><button class="button" id="undoBtn" type="button">悔棋</button></div>
       </section>
       <section class="sidebar-section game-settings" aria-labelledby="settingsTitle">

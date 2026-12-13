@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f1efe7">
   <title>军棋 · AI 游戏集</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/site.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="../../assets/shared/new-game.css">
-</head>
+  <link rel="stylesheet" href="../../assets/shared/chess.css"></head>
 <body data-page="junqi" class="theme-classic">
   <div id="siteHeader"></div>
   <main class="play-layout junqi-layout">
@@ -41,7 +42,7 @@
         <div class="control-group"><label for="opponentSelect">对战方式</label><select id="opponentSelect"><option value="ai">人机对战</option><option value="local">双人同屏</option></select></div>
         <div class="control-group"><label for="difficultySelect">AI 难度</label><select id="difficultySelect" class="native-segment"><option value="easy">入门</option><option value="medium" selected>进阶</option><option value="hard">高手</option></select><div class="segment game-segment" data-select="difficultySelect"><button type="button" data-value="easy">入门</button><button type="button" data-value="medium">进阶</button><button type="button" data-value="hard">高手</button></div></div>
         <button id="setupBtn" class="button ghost-btn">布阵编辑</button>
-        <p class="control-note">切换规则模式会立即开始新对局；调整对战方式或难度后，点击“新对局”生效。</p>
+        <p class="control-note">切换规则、对战方式或难度时，确认后才会开始新对局。取消可继续当前局。</p>
       </section>
       <details class="sidebar-section sidebar-details"><summary>AI 详情</summary><div class="sidebar-details-body"><p id="aiMetrics" class="control-note" role="status"></p></div></details>
       <details class="sidebar-section sidebar-details army-panel"><summary>兵力与战损</summary><div class="sidebar-details-body">

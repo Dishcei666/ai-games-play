@@ -1,0 +1,80 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {runtime,summary,main,matches,readSuite,tactics}=require('../scripts/benchmark-ai.cjs');
+(async()=>{
+  assert.throws(()=>runtime('unknown'));assert.throws(()=>runtime('xiangqi','--bad'));
+  await assert.rejects(main(['--budget','0']));await assert.rejects(main(['--pairs','1']));await assert.rejects(main(['--unknown','1']));
+  for(const args of [['--mode','unknown'],['--suite','unknown'],['--rounds','0'],['--seed','-1'],['--output','../outside.json']])await assert.rejects(main(args));
+  assert.throws(()=>readSuite('unknown'));assert.throws(()=>readSuite('gomoku','unknown'));
+  assert.equal(readSuite('gomoku').cases.length,16);
+  assert.equal(readSuite('gomoku','holdout').cases.length,13);
+  const strength=readSuite('gomoku','strength');assert(strength.cases.length>=6,'Strength measurements need independent additional positions');
+  const forcing=readSuite('gomoku','forcing');assert(forcing.cases.length>=6,'Recursive attack and defense need new independently certified cases');
+  const deep=readSuite('gomoku','deep');assert.equal(deep.cases.length,5);assert.equal(deep.cases.filter(c=>c.partition==='holdout').length,2);
+  assert.equal(readSuite('gomoku','all').cases.length,29+strength.cases.length+forcing.cases.length+deep.cases.length);
+  assert.throws(()=>readSuite('xiangqi','strength'));await assert.rejects(main(['--suite','strength']));
+  assert.throws(()=>readSuite('junqi','forcing'));await assert.rejects(main(['--suite','forcing']));
+  await assert.rejects(main(['--game','gomoku','--budget','15001']));await assert.rejects(main(['--game','xiangqi','--budget','10001']));
+  const globals=['GomokuEngine','NovaEngine'].map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]);
+  const first=runtime('gomoku'),second=runtime('gomoku');
+  for(const[key,descriptor]of globals)assert.deepEqual(Object.getOwnPropertyDescriptor(globalThis,key),descriptor,'Native CommonJS compilation must not publish or overwrite browser APIs');
+  first.reset();
+  const controlled=await second.search(second.initial(),100,{maxDepth:1});
+  assert.equal(controlled.decision.targetDepth,1,'Depth ablation controls must reach the actual engine');
+  assert(second.apply(second.initial(),controlled.decision));
+  const fiveSecond=await first.search(first.initial(),5000,{maxDepth:0});
+  assert.equal(fiveSecond.decision.budgetMs,5000,'Explicit old-budget comparison remains available');
+  const fifteenSecond=await first.search(first.initial(),15000,{maxDepth:0});assert.equal(fifteenSecond.decision.budgetMs,15000);
+  assert.equal(readSuite('junqi','holdout').openings.length,3,'holdout matches must actually use the frozen hidden endings');
+  const rows=[{pass:true,wallMs:10,depth:1},{pass:false,wallMs:50,depth:3}];assert.deepEqual(summary(rows),{cases:2,passed:1,meanMs:30,p95Ms:50,maxMs:50,meanDepth:2});
+  assert.equal(summary([{pass:true,wallMs:1,depth:null}]).meanDepth,null,'Unknown completed depth must not be replaced by a configured maximum');
+  const fake=()=>({reset(){},initial:()=>({turn:'red',ply:0}),legal:()=>[{from:0,to:1}],side:g=>g.turn,other:s=>s==='red'?'black':'red',apply:(g,r)=>r.move?{turn:g.turn==='red'?'black':'red',ply:g.ply+1}:null,outcome:g=>g.ply>=6?{winner:'red',reason:'fixture'}:null,search:async()=>({decision:{move:{from:0,to:1}},wallMs:1,depth:1})});
+  const paired=await matches('xiangqi',fake(),fake(),{pairs:1,maxPlies:10,budget:10});assert.equal(paired.wins,1);assert.equal(paired.losses,1);assert.equal(paired.played,2);assert.deepEqual(paired.games[0].opening,paired.games[1].opening);assert.equal(paired.games[0].actions.length,paired.games[0].plies);
+  const truncated=await matches('xiangqi',fake(),fake(),{pairs:1,maxPlies:1,budget:10});assert.equal(truncated.unfinished,2);assert.equal(truncated.draws,0,'Ply-limited games must never be counted as draws');
+  const repeated=await matches('xiangqi',fake(),fake(),{pairs:2,rounds:3,maxPlies:1,budget:10,seed:91});
+  assert.equal(repeated.played,12);assert.equal(repeated.pairs,2);assert.equal(repeated.rounds,3);assert.equal(repeated.byRound.length,3);
+  assert(repeated.byRound.every(r=>r.played===4));assert.deepEqual(repeated.games.filter(g=>g.pair===0).map(g=>g.swap),[false,true,true,false,false,true]);
+  assert.equal(repeated.timing.candidate.cases+repeated.timing.baseline.cases,repeated.games.reduce((n,g)=>n+g.samples.length,0));
+  const curated=await matches('xiangqi',fake(),fake(),{pairs:2,maxPlies:1,budget:10,openings:[{id:'middle',name:'independent position',createGame:()=>({turn:'red',ply:2})}]});
+  assert.equal(curated.games[0].opening.ply,2);assert.equal(curated.games[0].openingSource.type,'curated-position');assert.equal(curated.games[2].openingSource.type,'seeded-legal-opening');
+  for(const id of ['xiangqi','gomoku','junqi']){
+    const current=runtime(id),game=current.initial(71),before=JSON.stringify(game),result=await current.search(game,40);
+    assert.equal(JSON.stringify(game),before,id+' benchmark must not mutate fixture');
+    assert(current.apply(game,result.decision),id+' candidate must produce a legal action');
+    assert(result.wallMs>=0&&Number.isFinite(result.wallMs));assert(Object.keys(current.fingerprints).length>=2);
+    if(id==='gomoku')assert(Array.isArray(result.decision.candidateMoves)&&result.decision.candidateMoves.length>0,'benchmark must capture the actual root candidates');
+  }
+  const military=runtime('junqi');
+  assert.equal(military.initial(71).mode,'暗棋','Default Junqi match coverage must exercise hidden information');
+  for(const mode of ['open','dark','flip']){
+    let game=military.initial(71,mode);
+    for(let ply=0;ply<6;ply++){
+      const request=military.publicRequest(game);assert.equal(request.state.publicHistoryComplete,true);
+      if(mode==='dark')assert(request.state.pieces.some(p=>p.kind==='unknown'));
+      if(mode==='flip')assert(request.state.pieces.filter(p=>!p.revealed).every(p=>p.kind==='unknown'&&p.side==='unassigned'));
+      const action=military.legal(game).find(m=>m.flipPosition)||military.legal(game)[0];assert(action);
+      const before=JSON.stringify(game),next=military.apply(game,action.flipPosition?{flipPosition:action.flipPosition}:{move:action});assert(next);
+      assert.equal(JSON.stringify(game),before);assert.equal(next.replay.length,ply+1);assert.equal(next.moveCount,ply+1);assert.equal(next.replay.at(-1).turn,game.turn);game=next;
+    }
+    const decision=await military.search(game,40);assert(military.apply(game,decision.decision));assert.equal(decision.decision.publicInformationOnly,true);
+  }
+  assert.equal(military.apply(military.initial(1,'dark'),{flipPosition:'r01c01'}),null);
+  const attackGame=military.initial(91,'dark'),attacker=attackGame.pieces.find(p=>p.side==='red'&&p.kind==='engineer'),displaced=attackGame.pieces.find(p=>p.position==='r07c01');
+  [attacker.position,displaced.position]=[displaced.position,attacker.position];
+  const attack=military.legal(attackGame).find(m=>m.from==='r07c01'&&m.to==='r06c01');assert(attack);
+  const fought=military.apply(attackGame,{move:attack});assert.equal(fought.replay[0].action,'attack');assert(['attacker','defender','both'].includes(fought.replay[0].result));assert.equal(military.publicRequest(fought).state.publicHistoryComplete,true);
+  const fixtures=require('../scripts/chess-fixtures.cjs');
+  const controls=require('../scripts/benchmark-chess-controls.cjs');
+  const frozen=fixtures.read();
+  assert.equal(frozen.fixtures.length,24);
+  assert.equal(new Set(frozen.fixtures.map(x=>x.id)).size,24);
+  assert.deepEqual(fixtures.generate().fixtures,frozen.fixtures,'The same seeds must reconstruct the frozen legal ledgers');
+  for(const item of frozen.fixtures)assert.equal(fixtures.replay(item).turn,item.turn);
+  const capped=controls.parse(['--mode','nodes','--nodes','80','--depth','2']);
+  assert.equal(controls.rootControls('gomoku',capped).maxNodes,80);
+  assert.equal(controls.rootControls('xiangqi',capped).nodeLimit,80);
+  assert.equal(controls.rootControls('go',capped).nodeLimit,80);
+  assert.throws(()=>controls.parse(['--output','docs/../../outside.json']));
+  assert.throws(()=>controls.parse(['--nodes','0']));
+  console.log('AI benchmark tooling passed: validated options, frozen legal ledgers, honest timing summaries, source fingerprints, isolated runtimes and legal real actions.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

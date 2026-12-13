@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "go-ladder-v3-20261111",
+  "dataset": "ladder-v3.json",
+  "sha256": "d121d90827c2d5c3baeb531c609e0782b3b1f845e04c61af6d383f0a32908b52",
+  "oracle": "ladder-finite-oracle-v2",
+  "oracleSha256": "53b643af87ca0e3d91be64651eaa6303e389cbc4a10498f5fcc8befd6f0b78f5",
+  "generatorSha256": "35488f42068b0765763bffe9064bb4aaa2577778697ff904eb295833145b5c91",
+  "rulesSha256": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+  "cases": 9,
+  "dev": 5,
+  "holdout": 4
+}

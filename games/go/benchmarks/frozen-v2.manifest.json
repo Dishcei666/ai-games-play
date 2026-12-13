@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "id": "go-frozen-v2-20261107",
+  "createdAt": "2026-11-07T01:32:38.010Z",
+  "caseCount": 6,
+  "openingCount": 8,
+  "policy": "Prepared without importing AI, candidate, evaluation, puzzle or V1 modules. No AI outputs were used to accept/reject positions. Frozen before V5 evaluation. Only finite stated goals are solved; none is full-board WDL.",
+  "expectedScope": "Capture targets within declared one/three plies; all legal replies and pass. Rescue is one-ply liberty count. Material is two-ply worst-case capture balance, not area or long-term value. Color-paired matches are control pairs, not additional independent positions.",
+  "sha256": {
+    "data": "67ec20b665e16c18625ceae0974489ed251554f5c6cac389f6f2e8606702adeb",
+    "loader": "324fd4cdb048b5991d17a6c526221164ba3159afea75157effec952a3ee71947",
+    "generator": "b4a1c97cff17834e47b0c0ec416120c18467d205741c9a88708b36c8c216f1e8",
+    "oracle": "52228ff25e6f520b5abc3ab863489ee498bc2d033f5dfd5c2c07e696e7f57e25",
+    "rules": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60"
+  },
+  "hashTextEncoding": "UTF-8 with CRLF normalized to LF"
+}

@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "dataset": "frozen-v1.json",
+  "sha256": "8c3f0ac6a9649a4228039a4a78a9285063ffa4127905ea7e3c48ecd8c21d8c88",
+  "oracleSha256": "52228ff25e6f520b5abc3ab863489ee498bc2d033f5dfd5c2c07e696e7f57e25",
+  "generatorSha256": "ec45ec978cb307a9c0f5496842408ec0a62f0ea7969dc28029fe4759c42d32af",
+  "cases": 5,
+  "openings": 8
+}

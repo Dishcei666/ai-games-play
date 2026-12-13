@@ -9,11 +9,11 @@
   const count = document.getElementById('carouselCount');
   const announcement = document.getElementById('carouselAnnouncement');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const compact = window.matchMedia('(max-width: 720px)');
   const cards = games.map(game => {
     const link = document.createElement('a');
     link.className = 'carousel-card';
     link.href = `games/${game.id}/index.html`;
+    link.setAttribute('aria-label', game.name);
 
     const preview = document.createElement('img');
     preview.src = `assets/${game.id}-preview.svg`;
@@ -24,7 +24,7 @@
     const name = document.createElement('span');
     name.textContent = game.name;
     const action = document.createElement('small');
-    action.textContent = '游玩 →';
+    action.textContent = `${game.action} →`;
     action.setAttribute('aria-hidden', 'true');
     caption.append(name, action);
     link.append(preview, caption);
@@ -42,14 +42,14 @@
 
   function schedule() {
     clearTimeout(timer);
-    if (!motion.matches && inView && !document.hidden && !pointerOver && !stage.contains(document.activeElement)) {
+    if (!motion.matches && inView && !document.hidden && !pointerOver && !carousel.contains(document.activeElement) && !document.querySelector('dialog[open]')) {
       timer = setTimeout(() => advance(1), 2000);
     }
   }
 
   function render() {
     const half = Math.floor(games.length / 2);
-    const visibleDistance = compact.matches ? 1 : 2;
+    const visibleDistance = 1;
     const focused = document.activeElement;
     cards.forEach((card, index) => {
       const slot = (index - current + games.length + half) % games.length - half;
@@ -59,7 +59,7 @@
       else card.removeAttribute('aria-current');
     });
     if (cards.includes(focused) && focused.inert) cards[current].focus({ preventScroll: true });
-    count.textContent = `${current + 1} / ${games.length}`;
+    count.textContent = `${String(current + 1).padStart(2, '0')} / ${games.length}`;
   }
 
   function advance(direction, manual = false) {
@@ -115,11 +115,11 @@
     wheelTotal = 0;
     schedule();
   });
-  stage.addEventListener('focusin', schedule);
-  stage.addEventListener('focusout', () => queueMicrotask(schedule));
+  carousel.addEventListener('focusin', schedule);
+  carousel.addEventListener('focusout', () => queueMicrotask(schedule));
+  document.addEventListener('collection-menu-change', () => queueMicrotask(schedule));
   document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', schedule);
-  compact.addEventListener('change', render);
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;

@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "go-material-real-v2-dev-20261111",
+  "dataset": "material-real-v2.json",
+  "sha256": "c4edd542998297a7ce580e04c124230be3c35a598d25483ae95ff5fba9de9968",
+  "source": "material-real-v2-source.json",
+  "sourceSha256": "3a77deaae52d8bce6525b0ae5de46f6f9f38808fd60cc5c539cb8d31b04f10c8",
+  "oracle": "material-atari-oracle-v2",
+  "oracleSha256": "ad41e25fa9d4054c4e740b70f90d9c7674b5113403588cb7f4b113cf83cbc80c",
+  "generatorSha256": "b22f16733f1f51497a527e6e4d41fc161d2ef6f4aeec80a83d940edcdf667225",
+  "rulesSha256": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+  "loader": "material-real-v2.cjs",
+  "loaderSha256": "d3c367bc2ce3c50948f306615a368f6b7cd66fba4b9f4d886a4f160d0e3b4c14",
+  "cases": 7,
+  "dev": 7,
+  "holdout": 0,
+  "positive": 6,
+  "negative": 1,
+  "proofPlies": [
+    5,
+    7
+  ],
+  "baseline": "e81fa35"
+}

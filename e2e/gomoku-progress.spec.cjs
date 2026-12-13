@@ -1,0 +1,27 @@
+'use strict';
+const {test,expect}=require('@playwright/test');
+const path=require('node:path'),{pathToFileURL}=require('node:url');
+const E=require('../games/gomoku/engine.js');
+const ROOT=path.resolve(__dirname,'..');
+for(const protocol of ['http','file'])test(`gomoku ${protocol}：真实阶段进度、进攻深度与暂停取消`,async({page},info)=>{
+  await page.setViewportSize({width:1366,height:768});
+  const moves=[[9,9],[9,10],[10,9],[8,9],[10,10],[8,8],[9,8],[10,8],[8,10],[11,9],[7,9],[11,10]].map(([r,c],i)=>({r,c,piece:i%2+1,no:i+1}));
+  const raw=E.serializeState(E.replay(19,moves),{mode:'ai',playerSide:'black',difficulty:'sharp',elapsed:0,round:1,openingIndex:0});
+  await page.addInitScript(raw=>localStorage.setItem('ai-collection.gomoku.game.v1',raw),raw);
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(protocol==='file'?pathToFileURL(path.join(ROOT,'games/gomoku/index.html')).href:'/games/gomoku/index.html');
+  await page.locator('#board [data-row="7"][data-col="8"]').click();
+  await expect(page.locator('#boardThinking')).toBeVisible();
+  await expect(page.locator('#boardThinkingText')).toHaveText('AI Thinking...');
+  await expect(page.locator('#searchStats')).toContainText('普通搜索完成');
+  const rect=await page.locator('#boardThinking').boundingBox();
+  expect(rect.x).toBeGreaterThanOrEqual(0);expect(rect.x+rect.width).toBeLessThanOrEqual(1366);
+  await page.screenshot({path:info.outputPath('forcing-progress.png')});
+  await page.keyboard.press('p');
+  await expect(page.locator('#boardThinking')).toBeHidden();
+  await expect(page.locator('#moveCount')).toHaveText('13');
+  await page.waitForTimeout(300);await expect(page.locator('#moveCount')).toHaveText('13');
+  await page.keyboard.press('p');
+  await expect(page.locator('#moveCount')).toHaveText('14',{timeout:17000});
+  expect(errors).toEqual([]);
+});

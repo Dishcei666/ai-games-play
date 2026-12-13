@@ -1,0 +1,154 @@
+{
+  "format": 1,
+  "createdAt": "2026-11-12T00:39:36.799Z",
+  "sourceSha256": "1c7a4f71c7b4c0bc9f697d4c597008511b0c447c6ac30e0792e3ff144a2d9eb2",
+  "rulesSha256": "e880f6da5f11f43a7d859493ee8f74aa7d1c603fe218b67bb493ea72a5f76b60",
+  "oracleSha256": "ad41e25fa9d4054c4e740b70f90d9c7674b5113403588cb7f4b113cf83cbc80c",
+  "selectorSha256": "de4d4e1e349df1de89ab063530a14d9a7c17a8bb46f665fd8ab2e78083c45f60",
+  "oracleLimit": 50000,
+  "policy": "First rules-qualified material and urgent control per whole source game, selected before either qualification arm. Attack restricted to continuous atari in the fixed region. At most 50,000 rule transitions per target; an interrupted oracle is unknown and never scored. Urgent controls verify survival against all immediate captures only. Ordinary observations have no scored answer.",
+  "scanned": [
+    {
+      "id": "g19-a",
+      "size": 19,
+      "partition": "development",
+      "examined": 104,
+      "oracleTrials": 0,
+      "unknownTrials": 0,
+      "positive": false,
+      "urgent": false
+    },
+    {
+      "id": "g19-b",
+      "size": 19,
+      "partition": "holdout",
+      "examined": 110,
+      "oracleTrials": 0,
+      "unknownTrials": 0,
+      "positive": false,
+      "urgent": false
+    },
+    {
+      "id": "g19-c",
+      "size": 19,
+      "partition": "holdout",
+      "examined": 108,
+      "oracleTrials": 0,
+      "unknownTrials": 0,
+      "positive": false,
+      "urgent": false
+    },
+    {
+      "id": "g19-d",
+      "size": 19,
+      "partition": "holdout",
+      "examined": 108,
+      "oracleTrials": 1,
+      "unknownTrials": 0,
+      "positive": false,
+      "urgent": false
+    },
+    {
+      "id": "g19-e",
+      "size": 19,
+      "partition": "holdout",
+      "examined": 108,
+      "oracleTrials": 0,
+      "unknownTrials": 0,
+      "positive": false,
+      "urgent": false
+    },
+    {
+      "id": "g13-a",
+      "size": 13,
+      "partition": "development",
+      "examined": 86,
+      "oracleTrials": 0,
+      "unknownTrials": 0,
+      "positive": false,
+      "urgent": false
+    },
+    {
+      "id": "g13-b",
+      "size": 13,
+      "partition": "holdout",
+      "examined": 88,
+      "oracleTrials": 0,
+      "unknownTrials": 0,
+      "positive": false,
+      "urgent": false
+    },
+    {
+      "id": "g9-a",
+      "size": 9,
+      "partition": "holdout",
+      "examined": 61,
+      "oracleTrials": 1,
+      "unknownTrials": 0,
+      "positive": false,
+      "urgent": false
+    }
+  ],
+  "positions": [
+    {
+      "control": "ordinary-observation",
+      "id": "g19-b-ordinary",
+      "sourceId": "g19-b",
+      "sourcePartition": "holdout",
+      "ply": 48,
+      "size": 19,
+      "turn": 1,
+      "positionSha256": "4fc1639276b4b7b8d940c9a4c97ce2dee51ee2e7722fc6e7d5d90affe0e2aef0"
+    },
+    {
+      "control": "ordinary-observation",
+      "id": "g19-c-ordinary",
+      "sourceId": "g19-c",
+      "sourcePartition": "holdout",
+      "ply": 48,
+      "size": 19,
+      "turn": 1,
+      "positionSha256": "b9805faa5b6faae614cad1ff62d28a935ee1e95b16437ac33db901c6bf4c8a08"
+    },
+    {
+      "control": "ordinary-observation",
+      "id": "g19-d-ordinary",
+      "sourceId": "g19-d",
+      "sourcePartition": "holdout",
+      "ply": 48,
+      "size": 19,
+      "turn": 1,
+      "positionSha256": "5e04dce6b920b287f00a280c16196208d5969d40ac167209583ab27311ab4e7a"
+    },
+    {
+      "control": "ordinary-observation",
+      "id": "g19-e-ordinary",
+      "sourceId": "g19-e",
+      "sourcePartition": "holdout",
+      "ply": 48,
+      "size": 19,
+      "turn": 1,
+      "positionSha256": "005a512c2a49068328b0cd2a75a93de91732fc7dd5fa305db6bfbaa0a28689a3"
+    },
+    {
+      "control": "ordinary-observation",
+      "id": "g13-b-ordinary",
+      "sourceId": "g13-b",
+      "sourcePartition": "holdout",
+      "ply": 48,
+      "size": 13,
+      "turn": 1,
+      "positionSha256": "0c3edccf5c037fbe72c56416a2c52a386e3416a2c36c72158f5347f3c1455633"
+    },
+    {
+      "control": "ordinary-observation",
+      "id": "g9-a-ordinary",
+      "sourceId": "g9-a",
+      "sourcePartition": "holdout",
+      "ply": 48,
+      "size": 9,
+      "turn": 1,
+      "positionSha256": "6e2b31590e3bd3397ed3d007d8bd47bb07e461af9daa6d470b0d56da18becdca"
+    }
+  ]
+}
