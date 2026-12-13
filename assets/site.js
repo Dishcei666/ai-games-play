@@ -77,10 +77,29 @@
     <div class="collection-menu-grid">${games.map(g => `<a class="collection-menu-item" href="${gameUrl(g.id)}" ${page === g.id ? 'aria-current="page"' : ''}><img src="${url('assets/' + g.id + '-preview.svg')}" alt="" width="68" height="54"><div><strong>${g.name}</strong><small>${!g.ready ? '筹备中' : page === g.id ? '当前游戏' : g.category}</small></div></a>`).join('')}</div>`;
   document.body.append(dialog);
   const button = document.getElementById('allGamesButton');
-  button.addEventListener('click', () => { document.dispatchEvent(new CustomEvent('collection-menu-change', { detail: { open: true } })); dialog.showModal(); button.setAttribute('aria-expanded', 'true'); });
-  dialog.querySelector('.collection-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', e => { if (e.target === dialog) { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); } });
-  dialog.addEventListener('close', () => { button.setAttribute('aria-expanded', 'false'); document.dispatchEvent(new CustomEvent('collection-menu-change', { detail: { open: false } })); button.focus(); });
+  let menuActive = false;
+  button.addEventListener('click', () => {
+    if (dialog.open) return;
+    menuActive = true;
+    document.dispatchEvent(new CustomEvent('collection-menu-change', { detail: { open: true } }));
+    dialog.showModal();
+    button.setAttribute('aria-expanded', 'true');
+  });
+  function finishMenuClose() {
+    // Native close events can arrive after a new focus or a subsequent open.
+    if (dialog.open || !menuActive) return;
+    menuActive = false;
+    button.setAttribute('aria-expanded', 'false');
+    document.dispatchEvent(new CustomEvent('collection-menu-change', { detail: { open: false } }));
+    if (!document.activeElement || document.activeElement === document.body) button.focus();
+  }
+  function closeMenu() {
+    dialog.close();
+    finishMenuClose();
+  }
+  dialog.querySelector('.collection-close').addEventListener('click', closeMenu);
+  dialog.addEventListener('click', e => { if (e.target === dialog) { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeMenu(); } });
+  dialog.addEventListener('close', finishMenuClose);
   for (const cover of document.querySelectorAll('.game-pause-cover')) {
     const targets = cover.parentElement.querySelectorAll('[data-pause-blur]');
     let paused = false, previousFocus = null;

@@ -51,7 +51,10 @@ test('俄罗斯方块：经典键盘、单次暂存、连续移动、菜单与�
   await page.locator('#resumeButton').click();await page.locator('#allGamesButton').click();await expect(page.locator('#collectionMenu')).toBeVisible();const menuSave=(await snapshot(page)).session;
   await delay(600);expect((await snapshot(page)).session).toEqual(menuSave);await page.locator('.collection-close').click();
   await page.locator('#board1').focus();for(let i=0;i<6;i++){await page.keyboard.press(i%2?'ArrowRight':'ArrowLeft');await page.keyboard.press('Space');}
-  await page.screenshot({path:info.outputPath('tetris-classic.png'),fullPage:true});await pause(page);
+  await expect(page.locator('#collectionMenu')).toBeHidden();
+  await expect(page.locator('#board1')).toBeFocused();
+  await page.screenshot({path:info.outputPath('tetris-classic.png'),fullPage:true});
+  expect((await pause(page)).session.games[0].pieces).toBe(7);
   const canvas=await page.locator('#board1').evaluate(el=>({width:el.width,height:el.height,rect:{width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}}));
   expect(canvas.width).toBeLessThanOrEqual(640);expect(canvas.height).toBeLessThanOrEqual(1280);expect(canvas.rect.height).toBeGreaterThan(500);expect(found).toEqual([]);
 });

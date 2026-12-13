@@ -115,6 +115,15 @@ for (const page of ['home',...gameIds]) {
   assert.equal(dialog.open,false);
   assert.equal(button.attrs['aria-expanded'],'false');
   assert.equal(button.focused,true,'Closing the menu must restore keyboard focus');
+  button.focused=false;
+  document.activeElement={id:'board1'};
+  dialog.events.close();
+  assert.equal(button.focused,false,'A delayed close must not steal focus from the game');
   assert.deepEqual(lifecycle,['event:open:closed','dialog:open','dialog:closed','event:close:closed'],'Menu must pause games before opening and resume them after closing: '+page);
+  button.events.click();
+  dialog.events.close();
+  assert.equal(button.attrs['aria-expanded'],'true','A stale close cannot resume a game under a reopened menu');
+  dialog.close();
+  assert.equal(button.focused,false,'Keep a newly focused board when the native close event arrives');
 }
 console.log(`Site checks passed: ${links} local references, ${scripts} JS files, ${gameIds.length} game routes, unique IDs, offline navigation and game menu.`);
